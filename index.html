@@ -14,25 +14,27 @@
       padding: 0; 
       box-sizing: border-box; 
     }
+    html { scroll-behavior: smooth; }
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: #0b0b0d;      /* Latar belakang hitam pekat */
-      color: #e8e8ea;           /* Putih keabu */
+      background: #0b0b0d;
+      color: #e8e8ea;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden; /* Mencegah scroll horizontal yang tidak perlu */
     }
     a { color: inherit; text-decoration: none; }
     .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
 
     /* =========================================
-       2. NAVBAR (Tema Gelap)
+       2. NAVBAR (Responsive dengan Hamburger)
        ========================================= */
     .navbar {
-      background: rgba(17,17,19,.9);
+      background: rgba(17,17,19,.95);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid #26262a;
-      position: sticky; top: 0; z-index: 100;
-      height: 85px;
+      position: sticky; top: 0; z-index: 1000;
+      height: 80px;
       display: flex; align-items: center;
     }
     .nav-inner {
@@ -40,46 +42,56 @@
       width: 100%;
     }
     
-    .logo { display: flex; align-items: center; }
+    .logo { display: flex; align-items: center; z-index: 1001; }
     
-    /* Gambar Logo Navbar */
     .logo-img {
-      height: 80px; 
+      height: 70px; 
       width: auto;
       object-fit: contain;
-      transform: scale(1.15); 
+      transform: scale(1.1); 
       transform-origin: left center;
     }
 
-    /* Menu Tengah */
-    .navbar nav { display: flex; gap: 28px; align-items: center; }
-    .navbar nav a {
+    /* Menu Desktop */
+    .nav-links { 
+      display: flex; gap: 28px; align-items: center; 
+    }
+    .nav-links a {
       color: #9a9aa2; font-size: 0.95rem; font-weight: 500;
       transition: color 0.2s; position: relative; padding-bottom: 4px;
     }
-    .navbar nav a:hover, .navbar nav a.active { color: #fff; }
-    .navbar nav a.active::after {
+    .nav-links a:hover, .nav-links a.active { color: #fff; }
+    .nav-links a.active::after {
       content: ''; position: absolute; bottom: -6px; left: 0; right: 0;
       height: 3px; background: #fff; border-radius: 2px;
     }
     
-    /* Tombol Kanan */
     .btn-nav {
       background: #fff; color: #0b0b0d;
       padding: 10px 24px; border-radius: 30px;
       font-weight: 700; font-size: 0.9rem;
       transition: all 0.2s;
+      white-space: nowrap;
     }
     .btn-nav:hover { background: #d4d4d6; transform: translateY(-1px); }
 
+    /* Hamburger Menu (Sembunyi di Desktop) */
+    .hamburger {
+      display: none; cursor: pointer; flex-direction: column; gap: 5px; z-index: 1001;
+    }
+    .hamburger span {
+      width: 25px; height: 3px; background: #fff; border-radius: 3px;
+      transition: all 0.3s;
+    }
+
     /* =========================================
-       3. HERO BANNER (Kotak Melengkung + Mobil Hitam Putih)
+       3. HERO BANNER
        ========================================= */
     .hero-banner {
       position: relative;
       border: 1px solid #333;
       border-radius: 24px;
-      padding: 120px 40px;
+      padding: 100px 40px;
       text-align: center;
       margin-top: 30px;
       overflow: hidden;
@@ -87,7 +99,6 @@
       background: #000;
     }
     
-    /* Background Mobil Supercar Hitam Putih */
     .hero-banner::before {
       content: "";
       position: absolute;
@@ -99,7 +110,6 @@
       z-index: 1;
     }
 
-    /* Overlay Gradient untuk Kontras Teks */
     .hero-banner::after {
       content: "";
       position: absolute;
@@ -108,13 +118,10 @@
       z-index: 2;
     }
 
-    .hero-content {
-      position: relative;
-      z-index: 3;
-    }
+    .hero-content { position: relative; z-index: 3; }
 
     .hero-banner h1 {
-      font-size: 4rem;
+      font-size: clamp(2.5rem, 5vw, 4rem); /* Responsive font size */
       line-height: 1.1;
       font-weight: 800;
       color: #fff;
@@ -125,14 +132,14 @@
     .hero-banner h1 span { display: inline; color: #aaa; }
     .hero-banner p { 
       color: #ddd; 
-      font-size: 1.3rem; 
+      font-size: clamp(1rem, 2vw, 1.3rem); 
       margin-top: 16px; 
       font-weight: 500;
       text-shadow: 0 2px 8px rgba(0,0,0,0.8);
     }
 
     /* =========================================
-       4. QUICK MENU & STATISTIK (Ikon Hitam Putih)
+       4. QUICK MENU & STATISTIK
        ========================================= */
     .quick-menu {
       display: grid;
@@ -148,30 +155,29 @@
       border: 1px solid #26262a;
       border-radius: 16px;
       padding: 24px 20px;
-      text-align: center; /* Teks & ikon ke tengah seperti brosur */
-      transition: all 0.2s;
+      text-align: center;
+      transition: all 0.3s ease;
       box-shadow: 0 10px 20px rgba(0,0,0,0.3);
       display: flex; flex-direction: column; align-items: center;
+      height: 100%; /* Agar sama tinggi */
     }
-    .quick-card:hover { border-color: #555; transform: translateY(-5px); }
+    .quick-card:hover { border-color: #555; transform: translateY(-8px); }
     
-    /* Desain Ikon Monokrom (Hitam Putih) */
     .quick-icon {
       width: 55px; height: 55px;
       background: #1f1f23; 
-      color: #e8e8ea; /* Warna ikon putih/abu */
+      color: #e8e8ea; 
       border-radius: 14px;
       display: flex; justify-content: center; align-items: center;
       margin-bottom: 16px;
+      transition: background 0.3s;
     }
-    /* SVG di dalam ikon */
+    .quick-card:hover .quick-icon { background: #333; }
+    
     .quick-icon svg {
       width: 26px; height: 26px;
-      stroke: currentColor;
-      stroke-width: 2;
-      fill: none;
-      stroke-linecap: round;
-      stroke-linejoin: round;
+      stroke: currentColor; stroke-width: 2; fill: none;
+      stroke-linecap: round; stroke-linejoin: round;
     }
 
     .quick-card h3 { font-size: 1.05rem; color: #fff; margin-bottom: 6px; }
@@ -179,7 +185,8 @@
 
     .stats-banner {
       display: flex; justify-content: center; gap: 20px;
-      margin-top: 30px; margin-bottom: 50px;
+      margin-top: 40px; margin-bottom: 50px;
+      flex-wrap: wrap; /* Agar turun ke bawah jika layar sempit */
     }
     .stat-pill {
       background: #121214;
@@ -192,13 +199,14 @@
     .stat-pill p { font-size: 0.85rem; color: #888; margin: 0; }
 
     /* =========================================
-       5. GALERI & KARTU UMUM
+       5. GALERI
        ========================================= */
     .gallery-strip {
       display: flex; gap: 12px;
       overflow-x: auto;
       padding: 10px 0 30px 0;
       scrollbar-width: none;
+      scroll-snap-type: x mandatory; /* Membuat scroll terasa lebih halus di HP */
     }
     .gallery-strip::-webkit-scrollbar { display: none; }
     .gallery-item {
@@ -210,34 +218,39 @@
       object-fit: cover;
       filter: grayscale(100%);
       transition: filter 0.3s, transform 0.3s;
+      scroll-snap-align: start;
     }
     .gallery-item:hover { filter: grayscale(0%); transform: scale(1.05); }
 
+    /* =========================================
+       6. CARA SEWA & FAQ
+       ========================================= */
     .grid-3 {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 20px;
     }
     .card {
       background: #121214; border: 1px solid #26262a;
-      border-radius: 12px; padding: 24px;
-      transition: border-color 0.2s, transform 0.2s;
+      border-radius: 12px; padding: 30px;
+      transition: all 0.3s ease;
+      text-align: center;
     }
-    .card:hover { border-color: #3f3f46; transform: translateY(-3px); }
+    .card:hover { border-color: #555; transform: translateY(-5px); }
 
     .center-title { text-align: center; margin-top: 40px; margin-bottom: 40px; }
-    .center-title h2 { font-size: 2.2rem; color: #fff; font-weight: 800; line-height: 1.2; letter-spacing: -1px; }
+    .center-title h2 { font-size: clamp(1.8rem, 3vw, 2.2rem); color: #fff; font-weight: 800; line-height: 1.2; letter-spacing: -1px; }
     .center-title span { color: #888; }
     .center-title p { color: #888; font-size: 0.95rem; margin-top: 10px; }
 
-    /* =========================================
-       6. FAQ ACCORDION
-       ========================================= */
     .faq-container { max-width: 800px; margin: 0 auto 80px auto; }
     .faq-item {
       background: #121214; border: 1px solid #26262a;
       border-radius: 12px; margin-bottom: 12px;
       overflow: hidden;
+      transition: border-color 0.3s;
     }
+    .faq-item:hover { border-color: #444; }
     .faq-item summary {
       padding: 20px 24px; font-weight: 600; color: #fff;
       cursor: pointer; list-style: none;
@@ -277,9 +290,7 @@
       color: #fff; font-size: 0.85rem; font-weight: 700;
       letter-spacing: 1px; margin-bottom: 20px;
     }
-    .footer-links ul {
-      list-style: none; display: flex; flex-direction: column; gap: 12px;
-    }
+    .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
     .footer-links a { color: #888; font-size: 0.9rem; transition: color 0.2s; }
     .footer-links a:hover { color: #fff; }
 
@@ -292,9 +303,8 @@
     .footer-legal a { color: #666; transition: color 0.2s; }
     .footer-legal a:hover { color: #fff; }
 
-    /* Gambar Logo Footer */
     .logo-img-footer {
-      height: 90px; 
+      height: 80px; 
       width: auto;
       object-fit: contain;
       transform: scale(1.1);
@@ -302,26 +312,49 @@
     }
 
     /* =========================================
-       8. RESPONSIVE
+       8. MEDIA QUERIES (RESPONSIVE DESIGN)
        ========================================= */
+    
+    /* Tablet & HP (Layar < 900px) */
     @media (max-width: 900px) {
-      .navbar nav { display: none; }
-      .quick-menu { grid-template-columns: repeat(2, 1fr); }
-      .hero-banner h1 { font-size: 2.8rem; }
+      .quick-menu { grid-template-columns: repeat(2, 1fr); margin-top: 20px; }
+      .hero-banner { padding: 80px 20px; }
+      .grid-3 { grid-template-columns: 1fr; }
     }
+
+    /* HP Kecil (Layar < 768px) */
     @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      
+      /* Sembunyikan menu desktop, ubah jadi dropdown */
+      .nav-links {
+        position: absolute;
+        top: 80px; left: 0; width: 100%;
+        background: #121214;
+        flex-direction: column;
+        padding: 20px 0;
+        gap: 16px;
+        border-bottom: 1px solid #333;
+        clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); /* Animasi tertutup */
+        transition: clip-path 0.3s ease-in-out;
+      }
+      .nav-links.active {
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+      }
+
+      /* Sembunyikan tombol order di HP agar navbar tidak sesak */
+      .btn-nav { display: none; }
+      
       .footer-content { grid-template-columns: 1fr; gap: 32px; }
       .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
       .footer-legal { justify-content: center; }
     }
-    @media (max-width: 600px) {
-      .quick-menu { grid-template-columns: 1fr; margin-top: 20px; }
-      .hero-banner { padding: 80px 20px; }
-      .hero-banner h1 { font-size: 2rem; }
-      .hero-banner p { font-size: 1rem; }
-      .stat-pill { padding: 10px 20px; }
-      .logo-img { height: 50px; transform: scale(1); }
-      .logo-img-footer { height: 70px; transform: scale(1); }
+
+    /* HP Sangat Kecil (Layar < 480px) */
+    @media (max-width: 480px) {
+      .quick-menu { grid-template-columns: 1fr; }
+      .stat-pill { width: 100%; justify-content: center; }
+      .logo-img { height: 50px; }
     }
   </style>
 </head>
@@ -334,13 +367,22 @@
         <img src="/img/Pulangjamberapa.png" alt="PulangJamBerapa.id" class="logo-img" />
       </a>
       
-      <nav>
+      <!-- Tombol Hamburger untuk HP -->
+      <div class="hamburger" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <!-- Menu Navigasi -->
+      <nav class="nav-links" id="navLinks">
         <a href="/index.html" class="active">Beranda</a>
         <a href="/talents.html">Pilih Talent</a>
         <a href="/layanan.html">Layanan</a>
         <a href="/panduan.html">Panduan</a>
         <a href="#sosial-media">Sosial Media</a>
       </nav>
+      
       <a href="/order.html" class="btn-nav">Order Sekarang</a>
     </div>
   </header>
@@ -349,49 +391,39 @@
     <!-- HERO BANNER -->
     <section class="hero-banner">
       <div class="hero-content">
-        <h1>
-          PulangJamBerapa<span>.id</span>
-        </h1>
+        <h1>PulangJamBerapa<span>.id</span></h1>
         <p>Jasa Sewa Pacar & Partner Sosial</p>
       </div>
     </section>
 
-    <!-- 4 QUICK MENU (Ikon Hitam Putih / SVG) -->
+    <!-- 4 QUICK MENU -->
     <section class="quick-menu">
-      <!-- 1. Antar Jemput (DIARAHKAN KE HALAMAN BARU) -->
       <a href="/antar-jemput.html" class="quick-card">
         <div class="quick-icon">
-          <!-- Ikon Mobil -->
           <svg viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"></path><circle cx="7" cy="17" r="2"></circle><path d="M9 17h6"></path><circle cx="17" cy="17" r="2"></circle></svg>
         </div>
         <h3>Antar Jemput</h3>
         <p>Kota / Luar Kota</p>
       </a>
       
-      <!-- 2. Nemenin -->
       <a href="/layanan.html" class="quick-card">
         <div class="quick-icon">
-          <!-- Ikon Orang Banyak -->
           <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
         </div>
         <h3>Nemenin</h3>
         <p>Teman kegiatan & nongkrong</p>
       </a>
       
-      <!-- 3. Konser -->
       <a href="/panduan.html" class="quick-card">
         <div class="quick-icon">
-          <!-- Ikon Tiket -->
           <svg viewBox="0 0 24 24"><path d="M15 5v2m0 4v2m0 4v2M5 5h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7a2 2 0 0 1 2-2z"></path></svg>
         </div>
         <h3>Konser</h3>
         <p>Teman nonton event musik</p>
       </a>
       
-      <!-- 4. Trip -->
       <a href="/join.html" class="quick-card">
         <div class="quick-icon">
-          <!-- Ikon Pin Lokasi -->
           <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
         </div>
         <h3>Trip</h3>
@@ -434,22 +466,22 @@
           <div class="quick-icon" style="margin: 0 auto 16px auto;">
             <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
           </div>
-          <h3 style="margin-bottom:8px; color:#fff; text-align:center;">Pilih partner yang cocok</h3>
-          <p style="color:#888; font-size:0.9rem; text-align:center;">Pilih talent berdasarkan personality, karakter, vibe, dan layanan yang tersedia.</p>
+          <h3 style="margin-bottom:8px; color:#fff;">Pilih partner yang cocok</h3>
+          <p style="color:#888; font-size:0.9rem;">Pilih talent berdasarkan personality, karakter, vibe, dan layanan yang tersedia.</p>
         </div>
         <div class="card">
           <div class="quick-icon" style="margin: 0 auto 16px auto;">
             <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
           </div>
-          <h3 style="margin-bottom:8px; color:#fff; text-align:center;">Pilih sesi sesuai kebutuhan</h3>
-          <p style="color:#888; font-size:0.9rem; text-align:center;">Melalui chatting, voice call, video call atau waktu bersama secara langsung.</p>
+          <h3 style="margin-bottom:8px; color:#fff;">Pilih sesi sesuai kebutuhan</h3>
+          <p style="color:#888; font-size:0.9rem;">Melalui chatting, voice call, video call atau waktu bersama secara langsung.</p>
         </div>
         <div class="card">
           <div class="quick-icon" style="margin: 0 auto 16px auto;">
             <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
           </div>
-          <h3 style="margin-bottom:8px; color:#fff; text-align:center;">Dipandu oleh Admin</h3>
-          <p style="color:#888; font-size:0.9rem; text-align:center;">Mulai dari memilih talent sampai proses order, Admin siap membantu.</p>
+          <h3 style="margin-bottom:8px; color:#fff;">Dipandu oleh Admin</h3>
+          <p style="color:#888; font-size:0.9rem;">Mulai dari memilih talent sampai proses order, Admin siap membantu.</p>
         </div>
       </div>
     </section>
@@ -530,5 +562,12 @@
     </div>
   </footer>
 
+  <!-- Script untuk Toggle Menu Mobile -->
+  <script>
+    function toggleMenu() {
+      const navLinks = document.getElementById('navLinks');
+      navLinks.classList.toggle('active');
+    }
+  </script>
 </body>
 </html>

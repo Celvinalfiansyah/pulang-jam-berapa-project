@@ -126,7 +126,7 @@
     .location-input-wrapper {
       display: flex; align-items: center; background: #1a1a1c;
       border: 1px solid #333; border-radius: 8px; padding: 0 16px;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s; margin-bottom: 10px;
     }
     .location-input-wrapper:focus-within { border-color: #fff; }
     .location-icon { font-size: 1.2rem; margin-right: 12px; }
@@ -147,13 +147,13 @@
     .btn-remove-loc {
       background: transparent; border: none; color: #ff4d4d;
       font-size: 1.2rem; cursor: pointer; padding: 0 10px;
+      display: none; /* Default sembunyi, muncul jika > 1 lokasi */
     }
     .btn-add-loc {
       background: transparent; border: 1px dashed #555; color: #ccc;
       width: 100%; padding: 12px; border-radius: 8px;
       cursor: pointer; font-weight: 600; font-family: inherit;
       transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px;
-      margin-top: 10px;
     }
     .btn-add-loc:hover { border-color: #fff; color: #fff; }
 
@@ -243,9 +243,11 @@
           <div class="form-group">
             <label>Rute Perjalanan</label>
             <div id="locations-container">
+              <!-- Lokasi 0 (Awal) -->
               <div class="location-input-wrapper" id="loc-0">
                 <span class="location-icon">🟢</span>
                 <input type="text" class="form-control" id="loc-input-0" placeholder="Klik peta / cari lokasi..." readonly required>
+                <button type="button" class="btn-remove-loc" onclick="removeLocation(0)">&times;</button>
               </div>
             </div>
             
@@ -255,16 +257,22 @@
             <p style="font-size: 0.75rem; color: #666; margin-top: 8px;">*Klik pada peta atau gunakan kolom pencarian di pojok kiri atas peta.</p>
           </div>
 
-          <!-- DETAIL JEMPUT -->
+          <!-- DETAIL TANGGAL & JEMPUT -->
           <div class="input-row" style="margin-top: 30px;">
+            <div style="flex: 1;">
+              <label>Tanggal</label>
+              <input type="date" class="form-control" id="tanggalJemput" required>
+            </div>
             <div style="flex: 1;">
               <label>Jam Jemput</label>
               <input type="time" class="form-control" id="jamJemput" required>
             </div>
-            <div style="flex: 1;">
-              <label>Jumlah Orang</label>
-              <input type="number" class="form-control" id="jumlahOrang" min="1" max="15" placeholder="Contoh: 2" required>
-            </div>
+          </div>
+
+          <!-- JUMLAH ORANG -->
+          <div class="form-group" style="margin-top: 15px;">
+            <label>Jumlah Orang</label>
+            <input type="number" class="form-control" id="jumlahOrang" min="1" max="15" placeholder="Contoh: 2" required>
           </div>
 
           <!-- OPSI PP -->
@@ -363,10 +371,13 @@
     // =========================================
     // LOGIKA PETA & FORM
     // =========================================
-    let markers = [];
+    let markers = {}; // Gunakan object untuk mapping berdasarkan ID/Index
     let polyline = null;
-    let locationCount = 1; 
-    let koordinatArray = []; 
+    let lokasiData = {}; // Menyimpan { id: { lat, lng, alamat } }
+    let locationCounter = 1; // Penghitung ID unik (mulai dari 1 karena 0 dipakai untuk yg awal)
+
+    // Set Tanggal Minimal hari ini
+    document.getElementById('tanggalJemput').min = new Date().toISOString().split("T")[0];
 
     async function getAddress(lat, lng) {
       try {
@@ -389,34 +400,46 @@
       const lat = e.latlng.lat;
       const lng = e.latlng.lng;
       
-      let targetIndex = -1;
-      for (let i = 0; i < locationCount; i++) {
-        const input = document.getElementById(`loc-input-${i}`);
-        if (input && input.value === '') { targetIndex = i; break; }
+      // Cari input kosong pertama
+      let targetId = null;
+      const inputs = document.querySelectorAll('.location-input-wrapper');
+      for (const wrapper of inputs) {
+        const id = wrapper.id.replace('loc-', '');
+        const input = document.getElementById(`loc-input-${id}`);
+        if (input && input.value === '') { targetId = parseInt(id); break; }
       }
 
-      if (targetIndex === -1) {
+      if (targetId === null) {
         alert("Semua titik sudah terisi. Klik 'Tambah Lokasi' jika ingin menambah titik baru.");
         return;
       }
 
-      const input = document.getElementById(`loc-input-${targetIndex}`);
+      const input = document.getElementById(`loc-input-${targetId}`);
       input.value = "Mencari alamat...";
 
       const address = await getAddress(lat, lng);
       input.value = address;
 
-      koordinatArray[targetIndex] = { lat, lng };
+      // Simpan data
+      lokasiData[targetId] = { lat, lng, alamat: address };
 
-      let color = targetIndex === 0 ? '🟢' : (targetIndex === 1 ? '🔴' : '🔵');
+      // Hapus marker lama jika ada
+      if (markers[targetId]) {
+        map.removeLayer(markers[targetId]);
+      }
+
+      let color = '🟢';
+      if (document.querySelectorAll('.location-input-wrapper').length > 1) {
+          // Logika warna (bisa disesuaikan)
+          color = targetId === 0 ? '🟢' : (targetId === 1 ? '🔴' : '🔵');
+      }
+
       const marker = L.marker([lat, lng], { icon: createIcon(color) }).addTo(map).bindPopup(address).openPopup();
-      
-      marker.customIndex = targetIndex;
-      markers.push(marker);
+      markers[targetId] = marker;
 
       drawRoute();
       
-      const latLngs = markers.map(m => m.getLatLng());
+      const latLngs = Object.values(markers).map(m => m.getLatLng());
       if (latLngs.length > 1) map.fitBounds(L.latLngBounds(latLngs), { padding: [50, 50] });
     });
 
@@ -429,14 +452,29 @@
 
     function drawRoute() {
       if (polyline) map.removeLayer(polyline);
-      const latLngs = markers.map(m => m.getLatLng());
+      
+      // Urutkan marker berdasarkan DOM urutan
+      const inputs = document.querySelectorAll('.location-input-wrapper');
+      let latLngs = [];
+      inputs.forEach(wrapper => {
+        const id = parseInt(wrapper.id.replace('loc-', ''));
+        if (markers[id]) {
+          latLngs.push(markers[id].getLatLng());
+        }
+      });
+
       if (latLngs.length > 1) {
         polyline = L.polyline(latLngs, { color: 'white', dashArray: '5, 10', weight: 3 }).addTo(map);
       }
     }
 
     function addLocation() {
-      const lastInput = document.getElementById(`loc-input-${locationCount - 1}`);
+      // Cek apakah input terakhir sudah diisi
+      const inputs = document.querySelectorAll('.location-input-wrapper');
+      const lastWrapper = inputs[inputs.length - 1];
+      const lastId = lastWrapper.id.replace('loc-', '');
+      const lastInput = document.getElementById(`loc-input-${lastId}`);
+      
       if (lastInput.value === '' || lastInput.value === 'Mencari alamat...') {
         alert("Harap isi titik lokasi sebelumnya di peta terlebih dahulu.");
         return;
@@ -445,28 +483,47 @@
       const container = document.getElementById('locations-container');
       const newLoc = document.createElement('div');
       newLoc.className = 'location-input-wrapper';
-      newLoc.id = `loc-${locationCount}`;
-      newLoc.style.marginTop = '10px';
+      newLoc.id = `loc-${locationCounter}`;
       newLoc.innerHTML = `
         <span class="location-icon">🔵</span>
-        <input type="text" class="form-control" id="loc-input-${locationCount}" placeholder="Klik peta / cari lokasi tambahan..." readonly required>
-        <button type="button" class="btn-remove-loc" onclick="removeLocation(${locationCount})">&times;</button>
+        <input type="text" class="form-control" id="loc-input-${locationCounter}" placeholder="Klik peta / cari lokasi tambahan..." readonly required>
+        <button type="button" class="btn-remove-loc" onclick="removeLocation(${locationCounter})" style="display: block;">&times;</button>
       `;
       
       container.appendChild(newLoc);
-      locationCount++;
+      locationCounter++;
+      
+      updateRemoveButtons();
     }
 
-    function removeLocation(index) {
-      const el = document.getElementById(`loc-${index}`);
+    function removeLocation(id) {
+      // Hapus elemen HTML
+      const el = document.getElementById(`loc-${id}`);
       if (el) el.remove();
       
-      const markerIndex = markers.findIndex(m => m.customIndex === index);
-      if (markerIndex !== -1) {
-        map.removeLayer(markers[markerIndex]);
-        markers.splice(markerIndex, 1);
+      // Hapus marker peta
+      if (markers[id]) {
+        map.removeLayer(markers[id]);
+        delete markers[id];
       }
+      
+      // Hapus data
+      delete lokasiData[id];
+      
       drawRoute();
+      updateRemoveButtons();
+    }
+
+    function updateRemoveButtons() {
+      const wrappers = document.querySelectorAll('.location-input-wrapper');
+      const buttons = document.querySelectorAll('.btn-remove-loc');
+      
+      // Sembunyikan tombol X jika hanya ada 1 lokasi tersisa
+      if (wrappers.length <= 1) {
+        buttons.forEach(btn => btn.style.display = 'none');
+      } else {
+        buttons.forEach(btn => btn.style.display = 'block');
+      }
     }
 
     function toggleOpsiTunggu() {
@@ -496,19 +553,29 @@
     function handleOrder(e) {
       e.preventDefault();
 
-      if (markers.length < 2) {
+      const wrappers = document.querySelectorAll('.location-input-wrapper');
+      if (wrappers.length < 2) {
         alert("Harap tentukan minimal 2 titik (Jemput dan Tujuan) di peta!");
         return;
       }
 
       const nama = document.getElementById('namaCustomer').value;
 
+      // Ambil data rute berurutan sesuai DOM
       let ruteArray = [];
-      for (let i = 0; i < locationCount; i++) {
-        const input = document.getElementById(`loc-input-${i}`);
-        if (input && input.value && input.value !== 'Mencari alamat...') {
-          ruteArray.push(input.value);
+      let validCoords = [];
+      
+      wrappers.forEach(wrapper => {
+        const id = parseInt(wrapper.id.replace('loc-', ''));
+        if (lokasiData[id] && lokasiData[id].alamat) {
+          ruteArray.push(lokasiData[id].alamat);
+          validCoords.push(lokasiData[id]);
         }
+      });
+
+      if (ruteArray.length < 2) {
+        alert("Pastikan semua kolom lokasi sudah terisi alamatnya.");
+        return;
       }
 
       let pesanRute = "";
@@ -516,11 +583,6 @@
         if (i === 0) pesanRute += `dari *${ruteArray[i]}*`;
         else if (i === ruteArray.length - 1) pesanRute += ` ke *${ruteArray[i]}*`;
         else pesanRute += ` lewat *${ruteArray[i]}*`;
-      }
-
-      let validCoords = [];
-      for (let i = 0; i < locationCount; i++) {
-        if (koordinatArray[i]) validCoords.push(koordinatArray[i]);
       }
 
       let linkGmaps = "";
@@ -544,11 +606,12 @@
         });
       }
 
+      const tanggal = document.getElementById('tanggalJemput').value;
       const jam = document.getElementById('jamJemput').value;
       const orang = document.getElementById('jumlahOrang').value;
       const isPP = document.getElementById('isPulangPergi').checked;
       
-      let detail = `\n\n⏰ *Jam Jemput:* ${jam}\n👥 *Jumlah Orang:* ${orang} orang`;
+      let detail = `\n\n📅 *Tanggal:* ${tanggal}\n⏰ *Jam Jemput:* ${jam}\n👥 *Jumlah Orang:* ${orang} orang`;
       
       if (isPP) {
         const status = document.getElementById('statusTunggu').value;
