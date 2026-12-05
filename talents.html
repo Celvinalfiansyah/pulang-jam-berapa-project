@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pilih Talent — Pulang Jam Berapa ID</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="/index.html" class="logo">
+        <div class="logo-icon">🤍</div>
+        PulangJamBerapa
+      </a>
+      <nav>
+        <a href="/index.html">Beranda</a>
+        <a href="/talents.html" class="active">Pilih Talent</a>
+        <a href="/layanan.html">Layanan</a>
+        <a href="/panduan.html">Panduan</a>
+        <a href="#sosial-media">Sosial Media</a>
+      </nav>
+      <a href="/order.html" class="btn-nav">Order Sekarang</a>
+    </div>
+  </header>
+
+  <!-- KONTEN UTAMA -->
+  <section class="container page-section" style="padding-top: 60px; min-height: 70vh;">
+    <h1 class="section-title">Pilih Talent</h1>
+    <p class="subtitle">Temukan partner sesuai personality dan vibe-mu.</p>
+
+    <!-- Filter & Search -->
+    <div class="filters" style="display: flex; gap: 16px; margin-bottom: 32px; flex-wrap: wrap;">
+      <select id="filterLayanan" class="input-filter">
+        <option value="">Semua Layanan</option>
+        <option value="Online">Online</option>
+        <option value="Offline">Offline</option>
+      </select>
+      <input type="text" id="searchTalent" class="input-filter" placeholder="Cari nama talent..." />
+    </div>
+
+    <!-- Grid Talent -->
+    <div id="talentGrid" class="grid-3"></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container"><p>© 2026 Pulang Jam Berapa ID. All rights reserved.</p></div>
+  </footer>
+
+  <script type="module" src="/src/talents.js"></script>
+</body>
+</html>
