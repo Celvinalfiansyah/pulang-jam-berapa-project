@@ -6,7 +6,6 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),
-        antarJemput: resolve(__dirname, 'antar-jemput.html'),
         konser: resolve(__dirname, 'konser.html'),
         layanan: resolve(__dirname, 'layanan.html'),
         panduan: resolve(__dirname, 'panduan.html'),

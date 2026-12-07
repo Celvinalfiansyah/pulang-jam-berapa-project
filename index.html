@@ -101,6 +101,7 @@
     .slide-3::before { background-image: url('https://images.unsplash.com/photo-1459749411175-04bf5292ceea?q=80&w=2000&auto=format&fit=crop'); } 
     .slide-4::before { background-image: url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=2000&auto=format&fit=crop'); } 
     .slide-5::before { background-image: url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&w=2000&auto=format&fit=crop'); } 
+    .slide-6::before { background-image: url('https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=2000&auto=format&fit=crop'); } 
 
     .slide::after {
       content: "";
@@ -169,7 +170,7 @@
        4. QUICK MENU & STATISTIK
        ========================================= */
     .quick-menu {
-      display: grid; grid-template-columns: repeat(5, 1fr);
+      display: grid; grid-template-columns: repeat(6, 1fr);
       gap: 16px; margin-top: -60px; position: relative; z-index: 10;
       max-width: 1100px; margin-left: auto; margin-right: auto; padding: 0 20px;
     }
@@ -256,7 +257,7 @@
     .faq-item p { padding: 0 24px 20px 24px; color: #9a9aa2; font-size: 0.95rem; line-height: 1.6; }
 
     /* =========================================
-       6. MODAL FORM (NEMENIN, TRIP, TRAVEL)
+       6. MODAL FORM
        ========================================= */
     .modal-overlay {
       position: fixed; top: 0; left: 0; width: 100%; height: 100%;
@@ -283,12 +284,14 @@
       display: block; font-size: 0.85rem; color: #aaa; margin-bottom: 6px; font-weight: 600;
     }
     
-    .modal-input, .modal-select {
+    .modal-input, .modal-select, .modal-textarea {
       width: 100%; background: #1a1a1c; border: 1px solid #444; color: #fff;
       padding: 12px 14px; border-radius: 8px; font-family: inherit; font-size: 0.95rem;
       outline: none; transition: border-color 0.2s;
     }
-    .modal-input:focus, .modal-select:focus { border-color: #e81c7a; }
+    .modal-input:focus, .modal-select:focus, .modal-textarea:focus { border-color: #e81c7a; }
+    
+    .modal-textarea { resize: vertical; min-height: 80px; }
 
     .modal-select {
       cursor: pointer; appearance: none;
@@ -315,6 +318,22 @@
     .catatan-text {
       font-size: 0.75rem; color: #666; margin-top: 8px; line-height: 1.4;
     }
+
+    /* Custom style untuk multi-titik */
+    .titik-group {
+      background: #1a1a1c; border: 1px solid #333; border-radius: 8px;
+      padding: 12px; margin-bottom: 10px; position: relative;
+    }
+    .btn-remove-titik {
+      position: absolute; top: 8px; right: 8px; background: transparent;
+      border: none; color: #ff4d4d; font-size: 1.2rem; cursor: pointer;
+    }
+    .btn-add-titik {
+      background: transparent; border: 1px dashed #555; color: #ccc;
+      width: 100%; padding: 10px; border-radius: 8px; font-family: inherit;
+      cursor: pointer; font-weight: 600; transition: 0.2s; margin-bottom: 16px;
+    }
+    .btn-add-titik:hover { border-color: #fff; color: #fff; }
 
     /* =========================================
        7. FOOTER & COVERAGE AREA
@@ -370,8 +389,10 @@
     /* =========================================
        8. MEDIA QUERIES
        ========================================= */
-    @media (max-width: 900px) {
+    @media (max-width: 1024px) {
       .quick-menu { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 900px) {
       .grid-3 { grid-template-columns: 1fr; }
       .footer-content { grid-template-columns: 1fr; gap: 32px; }
     }
@@ -426,7 +447,7 @@
         <span class="subtitle-en">Wherever You're Going.</span>
         <p>Perjalanan dalam kota maupun luar kota, tersedia pilihan transportasi yang bisa disesuaikan dengan kebutuhanmu.</p>
         <div class="hero-buttons">
-          <a href="/antar-jemput.html" class="btn-hero-primary">Pesan Antar Jemput &rarr;</a>
+          <button onclick="openAntarJemputModal()" class="btn-hero-primary">Pesan Antar Jemput &rarr;</button>
           <a href="/talents.html" class="btn-hero-outline">Lihat Talent</a>
         </div>
       </div>
@@ -484,6 +505,19 @@
       </div>
     </div>
 
+    <!-- Slide 6: Jasa Minta Tolong -->
+    <div class="slide slide-6">
+      <div class="hero-content">
+        <h1>Jasa Minta Tolong</h1>
+        <span class="subtitle-en">Need a Hand?</span>
+        <p>Punya kebutuhan atau permintaan di luar layanan yang tersedia? Sampaikan request-mu kepada kita. Kami akan bantu mencari solusi sesuai kebutuhanmu.</p>
+        <div class="hero-buttons">
+          <button onclick="openMintaTolongModal()" class="btn-hero-primary">Minta Tolong Sekarang &rarr;</button>
+          <a href="/layanan.html" class="btn-hero-outline">Lihat Layanan</a>
+        </div>
+      </div>
+    </div>
+
     <!-- Indikator Slider (Dots) -->
     <div class="slider-dots">
       <div class="dot active" onclick="currentSlide(0)"></div>
@@ -491,19 +525,20 @@
       <div class="dot" onclick="currentSlide(2)"></div>
       <div class="dot" onclick="currentSlide(3)"></div>
       <div class="dot" onclick="currentSlide(4)"></div>
+      <div class="dot" onclick="currentSlide(5)"></div>
     </div>
   </section>
 
   <main>
-    <!-- 5 QUICK MENU -->
+    <!-- 6 QUICK MENU -->
     <section class="quick-menu">
-      <a href="/antar-jemput.html" class="quick-card">
+      <button onclick="openAntarJemputModal()" class="quick-card" style="font-family: inherit;">
         <div class="quick-icon">
           <svg viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"></path><circle cx="7" cy="17" r="2"></circle><path d="M9 17h6"></path><circle cx="17" cy="17" r="2"></circle></svg>
         </div>
         <h3>Antar Jemput</h3>
         <p>Kota / Luar Kota</p>
-      </a>
+      </button>
       
       <button onclick="openNemeninModal()" class="quick-card" style="font-family: inherit;">
         <div class="quick-icon">
@@ -535,6 +570,14 @@
         </div>
         <h3>Travel Kota</h3>
         <p>Antar kota / provinsi</p>
+      </button>
+
+      <button onclick="openMintaTolongModal()" class="quick-card" style="font-family: inherit;">
+        <div class="quick-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg>
+        </div>
+        <h3>Minta Tolong</h3>
+        <p>Request khusus & bantuan</p>
       </button>
     </section>
 
@@ -627,7 +670,83 @@
     </div>
   </main>
 
-  <!-- MODAL NEMENIN -->
+  <!-- MODAL ANTAR JEMPUT (MULTI-TITIK) -->
+  <div class="modal-overlay" id="modalAntarJemput">
+    <div class="modal-content">
+      <h3>Form Antar Jemput</h3>
+      <p>Isi detail perjalananmu.</p>
+      
+      <div class="form-group">
+        <label>Nama Customer</label>
+        <input type="text" class="modal-input" id="namaAntarJemput" placeholder="Masukkan nama..." required>
+      </div>
+
+      <div class="form-group">
+        <label>Titik Jemput</label>
+        <input type="text" class="modal-input" id="jemputAntarJemput" placeholder="Contoh: Stasiun Banyuwangi" required>
+      </div>
+
+      <!-- TITIK ANTAR (MULTI-TITIK) -->
+      <div class="form-group">
+        <label>Titik Antar (Tujuan)</label>
+        <div id="antarAntarJemputContainer">
+          <div class="titik-group">
+            <input type="text" class="modal-input titik-antar-jemput" placeholder="Contoh: Bandara Ngurah Rai" required>
+          </div>
+        </div>
+        <button type="button" class="btn-add-titik" onclick="addTitikAntarJemput()">+ Tambah Titik Antar</button>
+      </div>
+
+      <div class="input-row">
+        <div class="form-group">
+          <label>Tanggal Jemput</label>
+          <input type="date" class="modal-input" id="tanggalAntarJemput" required>
+        </div>
+        <div class="form-group">
+          <label>Jam Jemput</label>
+          <input type="time" class="modal-input" id="jamAntarJemput" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Pilih Kendaraan</label>
+        <select class="modal-select" id="mobilAntarJemput" required>
+          <option value="" disabled selected>-- Pilih Mobil --</option>
+          <optgroup label="Unit 2">
+            <option value="BMW M3 (Only Jakarta)">BMW M3 (Only Jakarta)</option>
+            <option value="BMW F30 (Only Yogya)">BMW F30 (Only Yogya)</option>
+            <option value="BMW E30 (Only Jakarta)">BMW E30 (Only Jakarta)</option>
+            <option value="HRV">HRV</option>
+            <option value="BYD Atto 1">BYD Atto 1</option>
+            <option value="Ayla New">Ayla New</option>
+            <option value="Brio">Brio</option>
+            <option value="Jazz">Jazz</option>
+            <option value="Ignis">Ignis</option>
+          </optgroup>
+          <optgroup label="Unit 3">
+            <option value="Alphard (Only Bali)">Alphard (Only Bali)</option>
+            <option value="Fortuner">Fortuner</option>
+            <option value="Rebborn">Rebborn</option>
+            <option value="Zenix">Zenix</option>
+            <option value="Aletra">Aletra</option>
+            <option value="BYD M6">BYD M6</option>
+            <option value="Xpander">Xpander</option>
+            <option value="Terios">Terios</option>
+            <option value="Avanza / Xenia / Veloz New">Avanza / Xenia / Veloz New</option>
+            <option value="Mobilio">Mobilio</option>
+            <option value="Calya / Sigra">Calya / Sigra</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <div class="modal-buttons">
+        <button class="btn-modal-close" onclick="closeAntarJemputModal()">Batal</button>
+        <button class="btn-modal-submit" onclick="kirimAntarJemputWA()">Pesan Sekarang</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL NEMENIN (Dengan Fitur Multi-Titik & Gmaps) -->
   <div class="modal-overlay" id="modalNemenin">
     <div class="modal-content">
       <h3>Form Nemenin</h3>
@@ -638,9 +757,26 @@
         <input type="text" class="modal-input" id="namaNemenin" placeholder="Masukkan nama..." required>
       </div>
 
+      <!-- TITIK JEMPUT -->
       <div class="form-group">
-        <label>Lokasi Jemput</label>
-        <input type="text" class="modal-input" id="lokasiNemenin" placeholder="Contoh: Stasiun Sudirman" required>
+        <label>Titik Jemput (Bisa lebih dari 1)</label>
+        <div id="jemputContainer">
+          <div class="titik-group">
+            <input type="text" class="modal-input titik-jemput" placeholder="Contoh: Stasiun Sudirman" required>
+          </div>
+        </div>
+        <button type="button" class="btn-add-titik" onclick="addTitik('jemput')">+ Tambah Titik Jemput</button>
+      </div>
+
+      <!-- TITIK ANTAR -->
+      <div class="form-group">
+        <label>Titik Antar (Bisa lebih dari 1)</label>
+        <div id="antarContainer">
+          <div class="titik-group">
+            <input type="text" class="modal-input titik-antar" placeholder="Contoh: Mall Grand Indonesia" required>
+          </div>
+        </div>
+        <button type="button" class="btn-add-titik" onclick="addTitik('antar')">+ Tambah Titik Antar</button>
       </div>
 
       <div class="input-row">
@@ -659,11 +795,6 @@
           <label>Jam Pulang</label>
           <input type="time" class="modal-input" id="jamPulangNemenin" required>
         </div>
-      </div>
-
-      <div class="form-group">
-        <label>Mau Kemana? (Opsional)</label>
-        <input type="text" class="modal-input" id="tujuanNemenin" placeholder="Kosongkan jika bingung">
       </div>
 
       <div class="modal-buttons">
@@ -772,7 +903,6 @@
         </div>
         <div class="form-group">
           <label>Waktu Jemput</label>
-          <!-- Dropdown Waktu Jemput -->
           <select class="modal-select" id="waktuTravel" required>
             <option value="" disabled selected>-- Pilih Waktu --</option>
             <option value="Pagi">Pagi</option>
@@ -781,7 +911,6 @@
         </div>
       </div>
 
-      <!-- Catatan Waktu -->
       <div class="catatan-text" id="catatanWaktu">
         *Untuk rute Malang & Surabaya, hanya tersedia waktu **Malam**.
       </div>
@@ -794,7 +923,6 @@
       <div class="form-group">
         <label>Titik Jemput</label>
         <input type="text" class="modal-input" id="titikJemputTravel" placeholder="Contoh: Stasiun Banyuwangi" required>
-        <!-- Catatan Titik Jemput -->
         <div class="catatan-text" id="catatanJemput">
           *Penjemputan bisa dari seluruh kota/kabupaten yang dilewati (khusus rute Malang & Surabaya).
         </div>
@@ -812,6 +940,29 @@
     </div>
   </div>
 
+  <!-- MODAL JASA MINTA TOLONG -->
+  <div class="modal-overlay" id="modalMintaTolong">
+    <div class="modal-content">
+      <h3>Jasa Minta Tolong</h3>
+      <p>Punya request khusus? Sampaikan di sini.</p>
+      
+      <div class="form-group">
+        <label>Nama Kamu</label>
+        <input type="text" class="modal-input" id="namaMintaTolong" placeholder="Masukkan nama..." required>
+      </div>
+
+      <div class="form-group">
+        <label>Request / Kebutuhan Kamu</label>
+        <textarea class="modal-textarea" id="requestMintaTolong" placeholder="Contoh: Tolong beliin tiket konser, atau butuh bantuan pindahan barang..." required></textarea>
+      </div>
+
+      <div class="modal-buttons">
+        <button class="btn-modal-close" onclick="closeMintaTolongModal()">Batal</button>
+        <button class="btn-modal-submit" onclick="kirimMintaTolongWA()">Info Lanjut</button>
+      </div>
+    </div>
+  </div>
+
   <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container footer-content">
@@ -821,24 +972,26 @@
         </a>
         <p>Temukan Teman Cerita, Partner Sosial & Dukungan Positif Sesuai Kebutuhanmu.</p>
       </div>
-      <div class="footer-links">
-        <h4>QUICK LINKS</h4>
-        <ul>
-          <li><a href="/index.html">Beranda</a></li>
-          <li><a href="/talents.html">Pilih Talent</a></li>
-          <li><a href="/layanan.html">Layanan</a></li>
-          <li><a href="/panduan.html">Panduan</a></li>
-          <li><a href="/tentang.html">Tentang Kami</a></li>
-        </ul>
-      </div>
-      <div class="footer-links">
-        <h4>DISCOVER</h4>
-        <ul>
-          <li><a href="/join.html">Join Talent</a></li>
-          <li><a href="#sosial-media">Sosial Media</a></li>
-          <li><a href="#">Ide Ngedate</a></li>
-          <li><a href="#">Artikel</a></li>
-        </ul>
+      
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
+        <div class="footer-links">
+          <h4>QUICK LINKS</h4>
+          <ul>
+            <li><a href="/index.html">Beranda</a></li>
+            <li><a href="/talents.html">Pilih Talent</a></li>
+            <li><a href="/layanan.html">Layanan</a></li>
+            <li><a href="/konser.html">Konser</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>&nbsp;</h4>
+          <ul>
+            <li><a href="#" onclick="event.preventDefault(); openAntarJemputModal();">Antar Jemput</a></li>
+            <li><a href="#" onclick="event.preventDefault(); openNemeninModal();">Nemenin</a></li>
+            <li><a href="/panduan.html">Panduan</a></li>
+            <li><a href="/tentang.html">Tentang Kami</a></li>
+          </ul>
+        </div>
       </div>
     </div>
 
@@ -846,10 +999,6 @@
     <div class="container coverage-area">
       <div class="coverage-title">OUR SERVICE COVERAGE</div>
       <div class="coverage-grid">
-        <div class="coverage-item">
-          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-          Jabodetabek
-        </div>
         <div class="coverage-item">
           <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
           Bandung
@@ -922,7 +1071,85 @@
     }
 
     // =========================================
-    // LOGIKA MODAL NEMENIN
+    // LOGIKA MODAL ANTAR JEMPUT (MULTI-TITIK)
+    // =========================================
+    function openAntarJemputModal() {
+      document.getElementById('modalAntarJemput').classList.add('active');
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('tanggalAntarJemput').min = today;
+    }
+
+    function closeAntarJemputModal() {
+      document.getElementById('modalAntarJemput').classList.remove('active');
+    }
+
+    function addTitikAntarJemput() {
+      const container = document.getElementById('antarAntarJemputContainer');
+      const newGroup = document.createElement('div');
+      newGroup.className = 'titik-group';
+      newGroup.innerHTML = `
+        <input type="text" class="modal-input titik-antar-jemput" placeholder="Masukkan titik antar tambahan..." required>
+        <button type="button" class="btn-remove-titik" onclick="this.parentElement.remove()">&times;</button>
+      `;
+      container.appendChild(newGroup);
+    }
+
+    function kirimAntarJemputWA() {
+      const nama = document.getElementById('namaAntarJemput').value;
+      const jemput = document.getElementById('jemputAntarJemput').value;
+      const tanggal = document.getElementById('tanggalAntarJemput').value;
+      const jam = document.getElementById('jamAntarJemput').value;
+      const mobil = document.getElementById('mobilAntarJemput').value;
+
+      const antarInputs = document.querySelectorAll('.titik-antar-jemput');
+      let listAntar = [];
+
+      antarInputs.forEach(input => {
+        if (input.value.trim() !== '') listAntar.push(input.value.trim());
+      });
+
+      if (!nama || !jemput || listAntar.length === 0 || !tanggal || !jam || !mobil) {
+        alert("Harap isi semua kolom yang wajib (Nama, Titik Jemput, Minimal 1 Titik Antar, Tanggal, Jam, dan Mobil)!");
+        return;
+      }
+
+      let origin = jemput;
+      let destination = listAntar[listAntar.length - 1];
+      let waypoints = [];
+
+      if (listAntar.length > 1) {
+        waypoints.push(...listAntar.slice(0, -1));
+      }
+
+      let linkGmaps = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}&travelmode=driving`;
+      if (waypoints.length > 0) {
+        linkGmaps += `&waypoints=${waypoints.map(w => encodeURIComponent(w)).join('|')}`;
+      }
+
+      let pesanAntar = listAntar.map((loc, i) => `  ${i+1}. ${loc}`).join('\n');
+
+      const pesan = `Halo Kak, nama saya *${nama}*. Aku mau order layanan *Antar Jemput* nih.\n\n📍 *Titik Jemput:* ${jemput}\n🏁 *Titik Antar:*\n${pesanAntar}\n📅 *Tanggal:* ${tanggal}\n⏰ *Jam Jemput:* ${jam}\n🚗 *Mobil:* ${mobil}\n\n🗺️ *Rute Google Maps:*\n${linkGmaps}\n\nMohon info selanjutnya ya kak.`;
+      
+      const nomorWA = "6285196907574";
+      const urlWA = `https://wa.me/${nomorWA}?text=${encodeURIComponent(pesan)}`;
+      window.open(urlWA, '_blank');
+      
+      closeAntarJemputModal();
+      document.getElementById('namaAntarJemput').value = '';
+      document.getElementById('jemputAntarJemput').value = '';
+      document.getElementById('tanggalAntarJemput').value = '';
+      document.getElementById('jamAntarJemput').value = '';
+      document.getElementById('mobilAntarJemput').value = '';
+      
+      document.getElementById('antarAntarJemputContainer').innerHTML = `
+        <div class="titik-group">
+          <input type="text" class="modal-input titik-antar-jemput" placeholder="Contoh: Bandara Ngurah Rai" required>
+        </div>
+      `;
+    }
+
+    // =========================================
+    // LOGIKA MODAL NEMENIN & MULTI-TITIK
     // =========================================
     function openNemeninModal() {
       document.getElementById('modalNemenin').classList.add('active');
@@ -934,26 +1161,62 @@
       document.getElementById('modalNemenin').classList.remove('active');
     }
 
+    function addTitik(type) {
+      const container = document.getElementById(type + 'Container');
+      const newGroup = document.createElement('div');
+      newGroup.className = 'titik-group';
+      newGroup.innerHTML = `
+        <input type="text" class="modal-input titik-${type}" placeholder="Masukkan titik ${type}..." required>
+        <button type="button" class="btn-remove-titik" onclick="this.parentElement.remove()">&times;</button>
+      `;
+      container.appendChild(newGroup);
+    }
+
     function kirimNemeninWA() {
       const nama = document.getElementById('namaNemenin').value;
-      const lokasi = document.getElementById('lokasiNemenin').value;
       const tanggal = document.getElementById('tanggalNemenin').value;
       const jamJemput = document.getElementById('jamJemputNemenin').value;
       const jamPulang = document.getElementById('jamPulangNemenin').value;
-      let tujuan = document.getElementById('tujuanNemenin').value;
 
-      if (!nama || !lokasi || !tanggal || !jamJemput || !jamPulang) {
-        alert("Harap isi semua kolom yang wajib!");
+      const jemputInputs = document.querySelectorAll('.titik-jemput');
+      const antarInputs = document.querySelectorAll('.titik-antar');
+      
+      let listJemput = [];
+      let listAntar = [];
+
+      jemputInputs.forEach(input => {
+        if (input.value.trim() !== '') listJemput.push(input.value.trim());
+      });
+      
+      antarInputs.forEach(input => {
+        if (input.value.trim() !== '') listAntar.push(input.value.trim());
+      });
+
+      if (!nama || !tanggal || !jamJemput || !jamPulang || listJemput.length === 0 || listAntar.length === 0) {
+        alert("Harap isi semua kolom yang wajib (Nama, Tanggal, Jam, dan Minimal 1 Titik Jemput & Antar)!");
         return;
       }
 
-      if (tujuan.trim() === "") {
-        tujuan = "Ada tempat recommended ga kak?";
-      } else {
-        tujuan = `Mau ke: *${tujuan}*`;
+      let origin = listJemput[0];
+      let destination = listAntar[listAntar.length - 1];
+      let waypoints = [];
+
+      if (listJemput.length > 1) {
+        waypoints.push(...listJemput.slice(1));
+      }
+      if (listAntar.length > 1) {
+        waypoints.push(...listAntar.slice(0, -1));
       }
 
-      const pesan = `Halo Kak, nama saya *${nama}*. Aku mau order layanan *Nemenin* nih.\n\n📍 *Lokasi Jemput:* ${lokasi}\n📅 *Tanggal:* ${tanggal}\n⏰ *Jam Jemput:* ${jamJemput}\n⏰ *Jam Pulang:* ${jamPulang}\n🗺️ ${tujuan}\n\nMohon info selanjutnya ya kak.`;
+      let linkGmaps = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}&travelmode=driving`;
+      if (waypoints.length > 0) {
+        linkGmaps += `&waypoints=${waypoints.map(w => encodeURIComponent(w)).join('|')}`;
+      }
+
+      let pesanJemput = listJemput.map((loc, i) => `  ${i+1}. ${loc}`).join('\n');
+      let pesanAntar = listAntar.map((loc, i) => `  ${i+1}. ${loc}`).join('\n');
+
+      const pesan = `Halo Kak, nama saya *${nama}*. Aku mau order layanan *Nemenin* nih.\n\n📍 *Titik Jemput:*\n${pesanJemput}\n\n🏁 *Titik Antar:*\n${pesanAntar}\n\n📅 *Tanggal:* ${tanggal}\n⏰ *Jam Jemput:* ${jamJemput}\n⏰ *Jam Pulang:* ${jamPulang}\n\n🗺️ *Rute Google Maps:*\n${linkGmaps}\n\nMohon info selanjutnya ya kak.`;
       
       const nomorWA = "6285196907574";
       const urlWA = `https://wa.me/${nomorWA}?text=${encodeURIComponent(pesan)}`;
@@ -961,11 +1224,20 @@
       
       closeNemeninModal();
       document.getElementById('namaNemenin').value = '';
-      document.getElementById('lokasiNemenin').value = '';
       document.getElementById('tanggalNemenin').value = '';
       document.getElementById('jamJemputNemenin').value = '';
       document.getElementById('jamPulangNemenin').value = '';
-      document.getElementById('tujuanNemenin').value = '';
+      
+      document.getElementById('jemputContainer').innerHTML = `
+        <div class="titik-group">
+          <input type="text" class="modal-input titik-jemput" placeholder="Contoh: Stasiun Sudirman" required>
+        </div>
+      `;
+      document.getElementById('antarContainer').innerHTML = `
+        <div class="titik-group">
+          <input type="text" class="modal-input titik-antar" placeholder="Contoh: Mall Grand Indonesia" required>
+        </div>
+      `;
     }
 
     // =========================================
@@ -1034,18 +1306,15 @@
       document.getElementById('modalTravel').classList.remove('active');
     }
 
-    // Logika Dropdown Waktu
     function updateWaktuTravel() {
       const rute = document.getElementById('ruteTravel').value;
       const selectWaktu = document.getElementById('waktuTravel');
       const catatan = document.getElementById('catatanWaktu');
 
       if (rute === 'Banyuwangi - Malang' || rute === 'Malang - Banyuwangi' || rute === 'Banyuwangi - Surabaya' || rute === 'Surabaya - Banyuwangi') {
-        // Rute Malang/Surabaya: Hanya Malam
         selectWaktu.innerHTML = '<option value="Malam" selected>Malam</option>';
         catatan.innerText = "*Untuk rute Malang & Surabaya, hanya tersedia waktu Malam.";
       } else {
-        // Rute Bali: Pagi atau Malam
         selectWaktu.innerHTML = `
           <option value="" disabled selected>-- Pilih Waktu --</option>
           <option value="Pagi">Pagi</option>
@@ -1069,7 +1338,6 @@
         return;
       }
 
-      // Link Google Maps
       const linkGmaps = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(jemput)}&destination=${encodeURIComponent(antar)}&travelmode=driving`;
 
       let catatanTambahan = "";
@@ -1090,11 +1358,44 @@
       document.getElementById('jumlahOrangTravel').value = '';
       document.getElementById('titikJemputTravel').value = '';
       document.getElementById('titikAntarTravel').value = '';
-      // Reset waktu form ke default
       document.getElementById('waktuTravel').innerHTML = '<option value="" disabled selected>-- Pilih Waktu --</option>';
     }
 
+    // =========================================
+    // LOGIKA MODAL JASA MINTA TOLONG
+    // =========================================
+    function openMintaTolongModal() {
+      document.getElementById('modalMintaTolong').classList.add('active');
+    }
+
+    function closeMintaTolongModal() {
+      document.getElementById('modalMintaTolong').classList.remove('active');
+    }
+
+    function kirimMintaTolongWA() {
+      const nama = document.getElementById('namaMintaTolong').value;
+      const request = document.getElementById('requestMintaTolong').value;
+
+      if (!nama || !request) {
+        alert("Harap isi Nama dan Request kamu!");
+        return;
+      }
+
+      const pesan = `Halo Kak, nama saya *${nama}*. Aku mau request *Jasa Minta Tolong* nih.\n\n📝 *Request:* ${request}\n\nMohon info lebih lanjut ya kak.`;
+      
+      const nomorWA = "6285196907574";
+      const urlWA = `https://wa.me/${nomorWA}?text=${encodeURIComponent(pesan)}`;
+      window.open(urlWA, '_blank');
+      
+      closeMintaTolongModal();
+      document.getElementById('namaMintaTolong').value = '';
+      document.getElementById('requestMintaTolong').value = '';
+    }
+
     // Menutup modal jika klik di luar kotak
+    document.getElementById('modalAntarJemput').addEventListener('click', function(e) {
+      if (e.target === this) closeAntarJemputModal();
+    });
     document.getElementById('modalNemenin').addEventListener('click', function(e) {
       if (e.target === this) closeNemeninModal();
     });
@@ -1103,6 +1404,9 @@
     });
     document.getElementById('modalTravel').addEventListener('click', function(e) {
       if (e.target === this) closeTravelModal();
+    });
+    document.getElementById('modalMintaTolong').addEventListener('click', function(e) {
+      if (e.target === this) closeMintaTolongModal();
     });
   </script>
 </body>

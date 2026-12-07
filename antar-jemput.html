@@ -58,8 +58,6 @@
       position: sticky;
       top: 100px;
     }
-    /* Filter Peta Gelap */
-    .leaflet-layer { filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%); }
     
     /* Styling Kotak Pencarian Geocoder */
     .leaflet-control-geocoder {
@@ -289,7 +287,7 @@
             <div id="locations-container">
               <div class="location-input-wrapper" id="loc-0">
                 <span class="location-icon">🟢</span>
-                <input type="text" class="form-control" id="loc-input-0" placeholder="Klik peta / cari lokasi..." readonly required>
+                <input type="text" class="form-control" id="loc-input-0" placeholder="Ketik alamat atau klik peta..." required>
                 <button type="button" class="btn-remove-loc" onclick="removeLocation(0)">&times;</button>
               </div>
             </div>
@@ -297,7 +295,7 @@
             <button type="button" class="btn-add-loc" onclick="addLocation()" id="btn-add-loc">
               <span>+</span> Tambah Lokasi Tujuan / Transit
             </button>
-            <p style="font-size: 0.75rem; color: #666; margin-top: 8px;">*Klik pada peta atau gunakan kolom pencarian di pojok kiri atas peta.</p>
+            <p style="font-size: 0.75rem; color: #666; margin-top: 8px;">*Ketik alamat lalu tekan Enter, atau klik langsung pada peta.</p>
           </div>
 
           <!-- DETAIL TANGGAL & JEMPUT -->
@@ -462,8 +460,11 @@
 
   <script>
     const map = L.map('map').setView([-6.175392, 106.827153], 13);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '© OpenStreetMap', maxZoom: 19
+    
+    // Menggunakan CartoDB Dark Matter dengan API KEY kamu
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key=cb1_5mjo_1_ee61202ea2c832918670d38e', {
+      attribution: '&copy; OpenStreetMap &copy; CARTO', 
+      maxZoom: 19
     }).addTo(map);
 
     // =========================================
@@ -495,9 +496,73 @@
 
     document.getElementById('tanggalJemput').min = new Date().toISOString().split("T")[0];
 
+    // FUNGSI UNTUK MENDAPATKAN KOORDINAT DARI TEKS (LEBIH STABIL)
+    async function searchLocationByText(id, addressText) {
+      // Abaikan jika kosong atau sedang loading
+      if (!addressText || addressText === 'Mencari alamat...' || addressText === 'Mencari lokasi...') return;
+      
+      const input = document.getElementById(`loc-input-${id}`);
+      if (!input) return;
+      
+      const originalValue = input.value;
+      
+      try {
+        input.value = "Mencari lokasi...";
+        
+        const response = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(addressText)}&limit=1&addressdetails=1`, {
+          headers: { 'Accept-Language': 'id' }
+        });
+        const data = await response.json();
+        
+        if (data && data.length > 0) {
+          const lat = parseFloat(data[0].lat);
+          const lng = parseFloat(data[0].lon);
+          const displayName = data[0].display_name;
+          
+          // Simpan alamat asli yang diketik user (tidak dipotong)
+          let finalAddr = displayName;
+          if (finalAddr.length > 50) finalAddr = finalAddr.substring(0, 50) + '...';
+          
+          // Update UI
+          input.value = finalAddr;
+          lokasiData[id] = { lat, lng, alamat: finalAddr };
+          
+          // Hapus marker lama jika ada
+          if (markers[id]) {
+            map.removeLayer(markers[id]);
+          }
+          
+          // Tentukan warna ikon
+          let color = '🟢';
+          if (document.querySelectorAll('.location-input-wrapper').length > 1) {
+              color = id === 0 ? '🟢' : (id === 1 ? '🔴' : '🔵');
+          }
+          
+          // Tambah marker baru
+          const marker = L.marker([lat, lng], { icon: createIcon(color) }).addTo(map).bindPopup(finalAddr).openPopup();
+          markers[id] = marker;
+          
+          // Geser peta ke lokasi baru
+          map.setView([lat, lng], 16);
+          
+          // Gambar ulang rute
+          drawRoute();
+          
+        } else {
+          alert("Lokasi tidak ditemukan. Coba ketik alamat yang lebih spesifik.");
+          input.value = originalValue; // Kembalikan teks asli jika gagal
+        }
+      } catch (error) {
+        console.error(error);
+        alert("Gagal mencari lokasi. Periksa koneksi internet.");
+        input.value = originalValue;
+      }
+    }
+
+    // FUNGSI UNTUK MENDAPATKAN ALAMAT DARI KOORDINAT (REVERSE GEOCODING)
     async function getAddress(lat, lng) {
       try {
-        const response = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1`, {
+        const response = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=16&addressdetails=1`, {
           headers: { 'Accept-Language': 'id' }
         });
         const data = await response.json();
@@ -512,6 +577,7 @@
       }
     }
 
+    // EVENT LISTENER SAAT PETA DIKLIK
     map.on('click', async function(e) {
       const lat = e.latlng.lat;
       const lng = e.latlng.lng;
@@ -579,14 +645,16 @@
       }
     }
 
+    // FUNGSI MENAMBAH LOKASI BARU
     function addLocation() {
       const inputs = document.querySelectorAll('.location-input-wrapper');
       const lastWrapper = inputs[inputs.length - 1];
       const lastId = lastWrapper.id.replace('loc-', '');
       const lastInput = document.getElementById(`loc-input-${lastId}`);
       
-      if (lastInput.value === '' || lastInput.value === 'Mencari alamat...') {
-        alert("Harap isi titik lokasi sebelumnya di peta terlebih dahulu.");
+      // Validasi input terakhir
+      if (lastInput.value === '' || lastInput.value === 'Mencari alamat...' || lastInput.value === 'Mencari lokasi...') {
+        alert("Harap isi titik lokasi sebelumnya terlebih dahulu.");
         return;
       }
 
@@ -596,15 +664,62 @@
       newLoc.id = `loc-${locationCounter}`;
       newLoc.innerHTML = `
         <span class="location-icon">🔵</span>
-        <input type="text" class="form-control" id="loc-input-${locationCounter}" placeholder="Klik peta / cari lokasi tambahan..." readonly required>
+        <input type="text" class="form-control" id="loc-input-${locationCounter}" placeholder="Ketik alamat atau klik peta..." required>
         <button type="button" class="btn-remove-loc" onclick="removeLocation(${locationCounter})" style="display: block;">&times;</button>
       `;
       
       container.appendChild(newLoc);
+      
+      // DAPATKAN ELEMEN INPUT BARU DAN PASANG EVENT LISTENER
+      const newInput = document.getElementById(`loc-input-${locationCounter}`);
+      const currentId = locationCounter; // Simpan ID saat ini untuk closure
+      
+      // Event saat menekan tombol Enter
+      newInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+          e.preventDefault(); // Mencegah form submit
+          searchLocationByText(currentId, this.value);
+        }
+      });
+      
+      // Event saat input kehilangan fokus (blur)
+      newInput.addEventListener('blur', function() {
+        const currentVal = this.value.trim();
+        const savedData = lokasiData[currentId];
+        
+        // Jika teks berubah dan tidak kosong, cari lokasi baru
+        if (currentVal && (!savedData || savedData.alamat !== currentVal)) {
+           searchLocationByText(currentId, currentVal);
+        }
+      });
+
       locationCounter++;
       
       updateRemoveButtons();
     }
+
+    // FUNGSI UNTUK MEMASANG EVENT LISTENER PADA INPUT PERTAMA
+    function attachFirstInputListener() {
+        const firstInput = document.getElementById('loc-input-0');
+        if (firstInput) {
+            firstInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    searchLocationByText(0, this.value);
+                }
+            });
+            firstInput.addEventListener('blur', function() {
+                const currentVal = this.value.trim();
+                const savedData = lokasiData[0];
+                if (currentVal && (!savedData || savedData.alamat !== currentVal)) {
+                    searchLocationByText(0, currentVal);
+                }
+            });
+        }
+    }
+
+    // Panggil fungsi pemasangan listener saat dokumen siap
+    document.addEventListener('DOMContentLoaded', attachFirstInputListener);
 
     function removeLocation(id) {
       const el = document.getElementById(`loc-${id}`);

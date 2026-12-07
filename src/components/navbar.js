@@ -9,7 +9,6 @@ export function renderNavbar() {
   if (path.includes('konser.html')) activePage = 'konser';
   if (path.includes('panduan.html')) activePage = 'panduan';
   if (path.includes('tentang.html')) activePage = 'tentang';
-  if (path.includes('antar-jemput.html')) activePage = 'antar-jemput';
 
   const isActive = (page) => activePage === page ? 'active' : '';
 
@@ -29,7 +28,7 @@ export function renderNavbar() {
           <a href="/talents.html" class="${isActive('talent')}">Pilih Talent</a>
           <a href="/layanan.html" class="${isActive('layanan')}">Layanan</a>
           <a href="/konser.html" class="${isActive('konser')}">Konser</a>
-          <a href="/antar-jemput.html" class="${isActive('antar-jemput')}">Antar Jemput</a>
+          <!-- LINK ANTAR JEMPUT DIHAPUS DARI SINI -->
           <a href="/panduan.html" class="${isActive('panduan')}">Panduan</a>
           <a href="/tentang.html" class="${isActive('tentang')}">Tentang Kami</a>
         </nav>
