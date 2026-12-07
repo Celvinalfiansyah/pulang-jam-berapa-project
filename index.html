@@ -7,13 +7,13 @@
   
   <style>
     /* =========================================
-       1. RESET & BASE STYLES (Tema Gelap)
+       1. RESET & BASE STYLES (Tema Gelap Harmony)
        ========================================= */
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: #0b0b0d; /* Latar belakang hitam pekat */
+      background: #0b0b0d;
       color: #e8e8ea;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
@@ -26,9 +26,8 @@
        2. NAVBAR
        ========================================= */
     .navbar {
-      background: rgba(17,17,19,.95);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid #26262a;
+      background: #000000;
+      border-bottom: 1px solid #1f1f1f;
       position: sticky; top: 0; z-index: 1000;
       height: 80px;
       display: flex; align-items: center;
@@ -37,73 +36,78 @@
       display: flex; justify-content: space-between; align-items: center;
       width: 100%;
     }
-    
-    /* Logo Kiri */
     .logo { display: flex; align-items: center; z-index: 1001; }
-    .logo-img {
-      height: 65px; width: auto; object-fit: contain;
+    .logo-img { 
+      height: 65px; width: auto; object-fit: contain; 
       transform: scale(1.1); transform-origin: left center;
+      filter: brightness(0) invert(1); 
     }
-
-    /* Menu Kanan (Desktop) */
+    
     .nav-links { display: flex; gap: 28px; align-items: center; }
     .nav-links a {
-      color: #9a9aa2; font-size: 0.95rem; font-weight: 500;
+      color: #cccccc; font-size: 0.95rem; font-weight: 500;
       transition: color 0.2s;
     }
-    .nav-links a:hover, .nav-links a.active { color: #fff; }
+    .nav-links a:hover, .nav-links a.active { color: #ffffff; }
     
     .btn-nav {
-      background: #fff; color: #0b0b0d;
-      padding: 10px 24px; border-radius: 30px;
+      background: #e81c7a; color: #ffffff;
+      padding: 12px 28px; border-radius: 30px;
       font-weight: 700; font-size: 0.9rem;
       transition: all 0.2s; white-space: nowrap;
     }
-    .btn-nav:hover { background: #d4d4d6; transform: translateY(-1px); }
+    .btn-nav:hover { background: #c91566; transform: translateY(-1px); }
 
-    /* Hamburger Menu (Mobile) */
-    .hamburger {
-      display: none; cursor: pointer; flex-direction: column; gap: 5px; z-index: 1001;
-    }
-    .hamburger span {
-      width: 25px; height: 3px; background: #fff; border-radius: 3px; transition: all 0.3s;
-    }
+    .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; z-index: 1001; }
+    .hamburger span { width: 25px; height: 3px; background: #fff; border-radius: 3px; transition: all 0.3s; }
 
     /* =========================================
-       3. HERO SECTION (Full-Width + Background Hitam Putih)
+       3. HERO SECTION (SLIDER OTOMATIS)
        ========================================= */
-    .hero-full {
+    .hero-slider {
       position: relative;
       width: 100%;
-      min-height: 85vh; 
+      height: 85vh;
+      min-height: 600px;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .slide {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
-      background: #000; /* Fallback jika gambar gagal load */
-      overflow: hidden;
-    }
-
-    /* Background Mobil Supercar + Filter Hitam Putih */
-    .hero-full::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; width: 100%; height: 100%;
-      background-image: url('https://images.unsplash.com/photo-1614200187524-dc4b892acf16?q=80&w=2000&auto=format&fit=crop');
-      background-size: cover;
-      background-position: center;
-      /* INI KUNCI HITAM PUTIHNYA */
-      filter: grayscale(100%) brightness(0.4) contrast(1.2);
       z-index: 1;
     }
+    .slide.active { opacity: 1; z-index: 2; }
 
-    /* Overlay Gradient Gelap */
-    .hero-full::after {
+    .slide::before {
       content: "";
       position: absolute;
       top: 0; left: 0; width: 100%; height: 100%;
-      background: linear-gradient(to bottom, rgba(11,11,13,0.3) 0%, rgba(11,11,13,0.95) 100%);
-      z-index: 2;
+      background-size: cover; background-position: center;
+      filter: grayscale(100%) brightness(0.35) contrast(1.2);
+      z-index: -1;
+    }
+
+    /* Gambar Background */
+    .slide-1::before { background-image: url('https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=80&w=2000&auto=format&fit=crop'); } 
+    .slide-2::before { background-image: url('https://images.unsplash.com/photo-1511895426328-dc8714191300?q=80&w=2000&auto=format&fit=crop'); } 
+    .slide-3::before { background-image: url('https://images.unsplash.com/photo-1459749411175-04bf5292ceea?q=80&w=2000&auto=format&fit=crop'); } 
+    .slide-4::before { background-image: url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=2000&auto=format&fit=crop'); } 
+    .slide-5::before { background-image: url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&w=2000&auto=format&fit=crop'); } 
+
+    .slide::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.9) 100%);
+      z-index: 0;
     }
 
     .hero-content {
@@ -115,97 +119,81 @@
 
     .hero-content h1 {
       font-size: clamp(3rem, 6vw, 5rem); 
-      line-height: 1.1;
-      font-weight: 800;
-      color: #fff;
-      letter-spacing: -2px;
-      text-shadow: 0 4px 15px rgba(0,0,0,0.9);
-      margin-bottom: 20px;
+      line-height: 1.1; font-weight: 800; color: #ffffff;
+      letter-spacing: -2px; text-shadow: 0 4px 15px rgba(0,0,0,0.9);
+      margin-bottom: 10px;
     }
-    .hero-content h1 span { color: #aaa; }
-    .hero-content h1 em {
-      font-family: 'Georgia', serif;
-      font-style: italic;
-      font-weight: 400;
-      color: #ccc;
+    
+    .hero-content .subtitle-en {
+      font-size: clamp(1.5rem, 3vw, 2.5rem);
+      font-family: 'Georgia', serif; font-style: italic;
+      font-weight: 400; color: #e81c7a;
+      margin-bottom: 20px;
+      display: block;
     }
 
     .hero-content p {
-      color: #ddd;
-      font-size: clamp(1.1rem, 2vw, 1.4rem);
-      margin-bottom: 40px;
-      text-shadow: 0 2px 8px rgba(0,0,0,0.9);
-      max-width: 700px;
-      margin-left: auto;
-      margin-right: auto;
+      color: #eeeeee; font-size: clamp(1rem, 1.5vw, 1.2rem);
+      margin-bottom: 40px; text-shadow: 0 2px 8px rgba(0,0,0,0.9);
+      max-width: 700px; margin-left: auto; margin-right: auto;
     }
 
-    /* Tombol Hero */
-    .hero-buttons {
-      display: flex;
-      gap: 16px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
+    .hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
     .btn-hero-primary {
-      background: #ffffff; color: #0b0b0d;
+      background: #e81c7a; color: #ffffff;
       padding: 16px 40px; border-radius: 30px;
-      font-weight: 700; font-size: 1rem;
-      transition: all 0.2s;
+      font-weight: 700; font-size: 1rem; transition: all 0.2s;
+      cursor: pointer; border: none; font-family: inherit;
     }
-    .btn-hero-primary:hover { background: #d4d4d6; transform: scale(1.02); }
+    .btn-hero-primary:hover { background: #c91566; transform: scale(1.02); }
     
     .btn-hero-outline {
       background: transparent; color: #ffffff;
       border: 1px solid #ffffff;
       padding: 16px 40px; border-radius: 30px;
-      font-weight: 700; font-size: 1rem;
-      transition: all 0.2s;
+      font-weight: 700; font-size: 1rem; transition: all 0.2s;
     }
     .btn-hero-outline:hover { background: rgba(255,255,255,0.1); }
+
+    .slider-dots {
+      position: absolute; bottom: 30px; left: 50%;
+      transform: translateX(-50%); display: flex; gap: 10px; z-index: 10;
+    }
+    .dot {
+      width: 10px; height: 10px; background: rgba(255,255,255,0.3);
+      border-radius: 50%; cursor: pointer; transition: background 0.3s;
+    }
+    .dot.active { background: #e81c7a; transform: scale(1.2); }
 
     /* =========================================
        4. QUICK MENU & STATISTIK
        ========================================= */
-    .section-wrapper { padding: 60px 20px; }
     .quick-menu {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      margin-top: -80px; 
-      position: relative;
-      z-index: 10;
-      max-width: 1100px;
-      margin-left: auto;
-      margin-right: auto;
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      gap: 16px; margin-top: -60px; position: relative; z-index: 10;
+      max-width: 1100px; margin-left: auto; margin-right: auto; padding: 0 20px;
     }
+    
     .quick-card {
-      background: #121214;
-      border: 1px solid #26262a;
-      border-radius: 16px;
-      padding: 24px 20px;
-      text-align: center;
-      transition: all 0.3s ease;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      background: #121214; border: 1px solid #26262a;
+      border-radius: 16px; padding: 24px 20px; text-align: center;
+      transition: all 0.3s ease; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
       display: flex; flex-direction: column; align-items: center;
+      cursor: pointer;
     }
-    .quick-card:hover { border-color: #555; transform: translateY(-8px); }
+    .quick-card:hover { border-color: #e81c7a; transform: translateY(-8px); }
     
     .quick-icon {
-      width: 55px; height: 55px;
-      background: #1f1f23; color: #e8e8ea; border-radius: 14px;
-      display: flex; justify-content: center; align-items: center;
+      width: 55px; height: 55px; background: #1f1f23; color: #ffffff;
+      border-radius: 14px; display: flex; justify-content: center; align-items: center;
       margin-bottom: 16px; transition: background 0.3s;
     }
-    .quick-card:hover .quick-icon { background: #333; }
+    .quick-card:hover .quick-icon { background: #e81c7a; }
     
-    .quick-icon svg {
-      width: 26px; height: 26px; stroke: currentColor; stroke-width: 2; fill: none;
-      stroke-linecap: round; stroke-linejoin: round;
-    }
+    .quick-icon svg { width: 26px; height: 26px; stroke: currentColor; stroke-width: 2; fill: none; }
 
-    .quick-card h3 { font-size: 1.05rem; color: #fff; margin-bottom: 6px; }
-    .quick-card p { font-size: 0.85rem; color: #888; line-height: 1.4; }
+    .quick-card h3 { font-size: 1rem; color: #ffffff; margin-bottom: 6px; font-weight: 700; }
+    .quick-card p { font-size: 0.8rem; color: #888888; line-height: 1.4; }
 
     .stats-banner {
       display: flex; justify-content: center; gap: 20px;
@@ -216,16 +204,14 @@
       padding: 12px 40px; border-radius: 30px;
       display: flex; align-items: center; gap: 10px;
     }
-    .stat-pill h2 { font-size: 1.4rem; color: #fff; margin: 0; font-weight: 800; }
-    .stat-pill p { font-size: 0.85rem; color: #888; margin: 0; }
+    .stat-pill h2 { font-size: 1.4rem; color: #e81c7a; margin: 0; font-weight: 800; }
+    .stat-pill p { font-size: 0.85rem; color: #888888; margin: 0; }
 
     /* =========================================
        5. GALERI & KONTEN LAINNYA
        ========================================= */
     .gallery-strip {
-      display: flex; gap: 12px;
-      overflow-x: auto;
-      padding: 10px 0 30px 0;
+      display: flex; gap: 12px; overflow-x: auto; padding: 10px 0 30px 0;
       scrollbar-width: none; scroll-snap-type: x mandatory;
       max-width: 1100px; margin: 0 auto;
     }
@@ -239,20 +225,19 @@
     .gallery-item:hover { filter: grayscale(0%); transform: scale(1.05); }
 
     .grid-3 {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;
     }
     .card {
       background: #121214; border: 1px solid #26262a;
       border-radius: 12px; padding: 30px;
       transition: all 0.3s ease; text-align: center;
     }
-    .card:hover { border-color: #555; transform: translateY(-5px); }
+    .card:hover { border-color: #e81c7a; transform: translateY(-5px); }
 
     .center-title { text-align: center; margin-top: 60px; margin-bottom: 40px; }
-    .center-title h2 { font-size: clamp(2rem, 4vw, 2.5rem); color: #fff; font-weight: 800; }
-    .center-title span { color: #888; }
-    .center-title p { color: #888; font-size: 1rem; margin-top: 10px; }
+    .center-title h2 { font-size: clamp(2rem, 4vw, 2.5rem); color: #ffffff; font-weight: 800; }
+    .center-title span { color: #e81c7a; }
+    .center-title p { color: #888888; font-size: 1rem; margin-top: 10px; }
 
     .faq-container { max-width: 800px; margin: 0 auto 60px auto; }
     .faq-item {
@@ -260,18 +245,79 @@
       border-radius: 12px; margin-bottom: 12px; overflow: hidden;
     }
     .faq-item summary {
-      padding: 20px 24px; font-weight: 600; color: #fff; cursor: pointer;
+      padding: 20px 24px; font-weight: 600; color: #ffffff; cursor: pointer;
       list-style: none; display: flex; justify-content: space-between; align-items: center;
     }
     .faq-item summary::-webkit-details-marker { display: none; }
     .faq-item summary::after {
-      content: '+'; font-size: 1.5rem; color: #888; font-weight: 400; transition: transform 0.3s;
+      content: '+'; font-size: 1.5rem; color: #e81c7a; font-weight: 400; transition: transform 0.3s;
     }
-    .faq-item[open] summary::after { transform: rotate(45deg); color: #fff; }
+    .faq-item[open] summary::after { transform: rotate(45deg); color: #ffffff; }
     .faq-item p { padding: 0 24px 20px 24px; color: #9a9aa2; font-size: 0.95rem; line-height: 1.6; }
 
     /* =========================================
-       6. FOOTER
+       6. MODAL FORM (NEMENIN, TRIP, TRAVEL)
+       ========================================= */
+    .modal-overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.85); backdrop-filter: blur(5px);
+      z-index: 2000; display: none; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity 0.3s ease;
+    }
+    .modal-overlay.active { display: flex; opacity: 1; }
+
+    .modal-content {
+      background: #121214; border: 1px solid #333;
+      border-radius: 16px; padding: 30px; width: 90%; max-width: 450px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+      transform: translateY(20px); transition: transform 0.3s ease;
+      max-height: 90vh; overflow-y: auto;
+    }
+    .modal-overlay.active .modal-content { transform: translateY(0); }
+
+    .modal-content h3 { color: #fff; font-size: 1.5rem; margin-bottom: 5px; text-align: center; }
+    .modal-content p { color: #888; font-size: 0.9rem; text-align: center; margin-bottom: 20px; }
+
+    .form-group { margin-bottom: 16px; text-align: left; }
+    .form-group label {
+      display: block; font-size: 0.85rem; color: #aaa; margin-bottom: 6px; font-weight: 600;
+    }
+    
+    .modal-input, .modal-select {
+      width: 100%; background: #1a1a1c; border: 1px solid #444; color: #fff;
+      padding: 12px 14px; border-radius: 8px; font-family: inherit; font-size: 0.95rem;
+      outline: none; transition: border-color 0.2s;
+    }
+    .modal-input:focus, .modal-select:focus { border-color: #e81c7a; }
+
+    .modal-select {
+      cursor: pointer; appearance: none;
+      background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23FFFFFF%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+      background-repeat: no-repeat; background-position: right 14px top 50%; background-size: 12px auto;
+    }
+
+    .modal-select option:disabled { color: #555; }
+    .input-row { display: flex; gap: 12px; }
+    .input-row > div { flex: 1; }
+
+    .modal-buttons { display: flex; gap: 12px; margin-top: 24px; }
+    .btn-modal-close {
+      flex: 1; padding: 14px; border-radius: 8px; font-weight: 700; font-family: inherit;
+      background: transparent; color: #fff; border: 1px solid #444; cursor: pointer; transition: 0.2s;
+    }
+    .btn-modal-close:hover { background: #26262a; }
+    .btn-modal-submit {
+      flex: 1; padding: 14px; border-radius: 8px; font-weight: 700; font-family: inherit;
+      background: #e81c7a; color: #ffffff; border: none; cursor: pointer; transition: 0.2s;
+    }
+    .btn-modal-submit:hover { background: #c91566; }
+
+    .catatan-text {
+      font-size: 0.75rem; color: #666; margin-top: 8px; line-height: 1.4;
+    }
+
+    /* =========================================
+       7. FOOTER & COVERAGE AREA
        ========================================= */
     .site-footer {
       background-color: #050505; border-top: 1px solid #1f1f1f;
@@ -279,32 +325,58 @@
     }
     .footer-content {
       display: grid; grid-template-columns: 2fr 1fr 1fr;
-      gap: 40px; margin-bottom: 60px;
+      gap: 40px; margin-bottom: 40px;
     }
-    .footer-brand p { color: #888; font-size: 0.95rem; max-width: 320px; margin-top: 12px; }
-    .footer-links h4 { color: #fff; font-size: 0.85rem; font-weight: 700; margin-bottom: 20px; }
+    .footer-brand p { color: #888888; font-size: 0.95rem; max-width: 320px; margin-top: 12px; }
+    .footer-links h4 { color: #ffffff; font-size: 0.85rem; font-weight: 700; margin-bottom: 20px; }
     .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
-    .footer-links a { color: #888; font-size: 0.9rem; transition: color 0.2s; }
-    .footer-links a:hover { color: #fff; }
+    .footer-links a { color: #888888; font-size: 0.9rem; transition: color 0.2s; }
+    .footer-links a:hover { color: #e81c7a; }
+    
+    .coverage-area {
+      border-top: 1px solid #1f1f1f;
+      padding: 30px 0;
+      margin-bottom: 20px;
+    }
+    .coverage-title {
+      color: #ffffff; font-size: 0.85rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 1px;
+      margin-bottom: 20px;
+    }
+    .coverage-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px 20px;
+    }
+    .coverage-item {
+      display: flex; align-items: center; gap: 10px;
+      color: #cccccc; font-size: 0.95rem;
+    }
+    .coverage-item svg {
+      width: 18px; height: 18px; stroke: #e81c7a; stroke-width: 2; fill: none;
+    }
+
     .footer-bottom {
       display: flex; justify-content: space-between; align-items: center;
-      padding-top: 24px; border-top: 1px solid #1f1f1f; color: #666; font-size: 0.85rem;
+      padding-top: 24px; border-top: 1px solid #1f1f1f; color: #666666; font-size: 0.85rem;
     }
     .footer-legal { display: flex; gap: 24px; }
-    .footer-legal a { color: #666; transition: color 0.2s; }
-    .footer-legal a:hover { color: #fff; }
-    .logo-img-footer { height: 70px; width: auto; object-fit: contain; }
+    .footer-legal a { color: #666666; transition: color 0.2s; }
+    .footer-legal a:hover { color: #e81c7a; }
+    .logo-img-footer { 
+      height: 70px; width: auto; object-fit: contain; 
+      filter: brightness(0) invert(1);
+    }
 
     /* =========================================
-       7. MEDIA QUERIES (RESPONSIVE)
+       8. MEDIA QUERIES
        ========================================= */
     @media (max-width: 900px) {
-      .quick-menu { grid-template-columns: repeat(2, 1fr); margin-top: -40px; }
+      .quick-menu { grid-template-columns: repeat(3, 1fr); }
       .grid-3 { grid-template-columns: 1fr; }
+      .footer-content { grid-template-columns: 1fr; gap: 32px; }
     }
 
     @media (max-width: 768px) {
-      /* Hamburger Menu */
       .hamburger { display: flex; }
       .nav-links {
         position: absolute; top: 80px; left: 0; width: 100%;
@@ -316,70 +388,114 @@
       .nav-links.active { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
       .btn-nav { display: none; } 
       
-      .footer-content { grid-template-columns: 1fr; gap: 32px; }
       .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
       .footer-legal { justify-content: center; }
 
-      /* Penyesuaian Hero di HP */
-      .hero-full { min-height: 70vh; }
+      .hero-slider { height: 70vh; min-height: 500px; }
       .hero-content h1 { font-size: 2.8rem; letter-spacing: -1px; }
       .hero-content p { font-size: 1rem; }
       .hero-buttons { flex-direction: column; width: 100%; }
       .btn-hero-primary, .btn-hero-outline { width: 100%; }
-      
-      .quick-menu { margin-top: -30px; padding: 0 20px; }
+      .quick-menu { margin-top: -40px; grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 480px) {
       .quick-menu { grid-template-columns: 1fr; }
       .stat-pill { width: 100%; justify-content: center; }
       .logo-img { height: 50px; }
+      .input-row { flex-direction: column; gap: 16px; }
+      .coverage-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
   <!-- NAVBAR -->
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="/index.html" class="logo">
-        <img src="/img/Pulangjamberapa.png" alt="PulangJamBerapa.id" class="logo-img" />
-      </a>
-      
-      <div class="hamburger" onclick="toggleMenu()">
-        <span></span><span></span><span></span>
-      </div>
-      
-      <nav class="nav-links" id="navLinks">
-        <a href="/index.html" class="active">Beranda</a>
-        <a href="/talents.html">Pilih Talent</a>
-        <a href="/layanan.html">Layanan</a>
-        <a href="/panduan.html">Panduan</a>
-        <a href="#sosial-media">Sosial Media</a>
-      </nav>
-      
-      <a href="/order.html" class="btn-nav">Order Sekarang</a>
-    </div>
-  </header>
+  <script type="module">
+    import { renderNavbar } from '/src/components/navbar.js';
+    renderNavbar();
+  </script>
 
-  <!-- HERO SECTION FULL WIDTH (Background Mobil Hitam Putih) -->
-  <section class="hero-full">
-    <div class="hero-content">
-      <h1>
-        Layanan Partner<br/>
-        <em>Sosial</em> Terbaik.
-      </h1>
-      <p>Jasa Sewa Pacar & Partner Sosial. Kami menyediakan teman cerita, partner kegiatan, dan dukungan positif sesuai kebutuhanmu.</p>
-      
-      <div class="hero-buttons">
-        <a href="/antar-jemput.html" class="btn-hero-primary">Pesan Antar Jemput &rarr;</a>
-        <a href="/talents.html" class="btn-hero-outline">Lihat Talent</a>
+  <!-- HERO SECTION SLIDER -->
+  <section class="hero-slider">
+    
+    <!-- Slide 1: Antar Jemput -->
+    <div class="slide slide-1 active">
+      <div class="hero-content">
+        <h1>Antar Jemput</h1>
+        <span class="subtitle-en">Wherever You're Going.</span>
+        <p>Perjalanan dalam kota maupun luar kota, tersedia pilihan transportasi yang bisa disesuaikan dengan kebutuhanmu.</p>
+        <div class="hero-buttons">
+          <a href="/antar-jemput.html" class="btn-hero-primary">Pesan Antar Jemput &rarr;</a>
+          <a href="/talents.html" class="btn-hero-outline">Lihat Talent</a>
+        </div>
       </div>
+    </div>
+
+    <!-- Slide 2: Nemenin -->
+    <div class="slide slide-2">
+      <div class="hero-content">
+        <h1>Nemenin</h1>
+        <span class="subtitle-en">Anything You Want.</span>
+        <p>Mau ngopi, jalan-jalan, nonton, atau menghabiskan waktu di luar? Temukan teman aktivitasmu bersama PJB.</p>
+        <div class="hero-buttons">
+          <button onclick="openNemeninModal()" class="btn-hero-primary">Cari Partner &rarr;</button>
+          <a href="/layanan.html" class="btn-hero-outline">Lihat Layanan</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3: Antar Jemput Konser -->
+    <div class="slide slide-3">
+      <div class="hero-content">
+        <h1>Antar Jemput Konser</h1>
+        <span class="subtitle-en">Ready for the Concert.</span>
+        <p>Nikmati konser tanpa perlu repot memikirkan perjalanan. Tersedia pilihan antar jemput dengan sharing seat maupun private.</p>
+        <div class="hero-buttons">
+          <a href="/konser.html" class="btn-hero-primary">Lihat Jadwal Konser &rarr;</a>
+          <a href="/talents.html" class="btn-hero-outline">Pilih Partner</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 4: Trip -->
+    <div class="slide slide-4">
+      <div class="hero-content">
+        <h1>Trip</h1>
+        <span class="subtitle-en">Time to Explore.</span>
+        <p>Jelajahi berbagai destinasi bersama PJB. Tersedia perjalanan menuju Jakarta, Bandung, Banyuwangi, hingga Bali.</p>
+        <div class="hero-buttons">
+          <button onclick="openTripModal()" class="btn-hero-primary">Pesan Trip &rarr;</button>
+          <a href="/layanan.html" class="btn-hero-outline">Detail Layanan</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 5: Travel Antar Kota -->
+    <div class="slide slide-5">
+      <div class="hero-content">
+        <h1>Travel Antar Kota</h1>
+        <span class="subtitle-en">Let's Travel Together.</span>
+        <p>Nikmati perjalanan antar kota dengan layanan travel city car PJB. Tersedia rute Banyuwangi–Bali, Malang, Surabaya, dan sebaliknya, termasuk titik jemput dan tujuan di sepanjang jalur perjalanan.</p>
+        <div class="hero-buttons">
+          <button onclick="openTravelModal()" class="btn-hero-primary">Pesan Travel &rarr;</button>
+          <a href="/layanan.html" class="btn-hero-outline">Detail Layanan</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Indikator Slider (Dots) -->
+    <div class="slider-dots">
+      <div class="dot active" onclick="currentSlide(0)"></div>
+      <div class="dot" onclick="currentSlide(1)"></div>
+      <div class="dot" onclick="currentSlide(2)"></div>
+      <div class="dot" onclick="currentSlide(3)"></div>
+      <div class="dot" onclick="currentSlide(4)"></div>
     </div>
   </section>
 
   <main>
-    <!-- 4 QUICK MENU (Ditarik ke atas) -->
+    <!-- 5 QUICK MENU -->
     <section class="quick-menu">
       <a href="/antar-jemput.html" class="quick-card">
         <div class="quick-icon">
@@ -388,27 +504,38 @@
         <h3>Antar Jemput</h3>
         <p>Kota / Luar Kota</p>
       </a>
-      <a href="/layanan.html" class="quick-card">
+      
+      <button onclick="openNemeninModal()" class="quick-card" style="font-family: inherit;">
         <div class="quick-icon">
           <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
         </div>
         <h3>Nemenin</h3>
         <p>Teman kegiatan & nongkrong</p>
-      </a>
-      <a href="/panduan.html" class="quick-card">
+      </button>
+
+      <a href="/konser.html" class="quick-card">
         <div class="quick-icon">
           <svg viewBox="0 0 24 24"><path d="M15 5v2m0 4v2m0 4v2M5 5h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7a2 2 0 0 1 2-2z"></path></svg>
         </div>
         <h3>Konser</h3>
         <p>Teman nonton event musik</p>
       </a>
-      <a href="/join.html" class="quick-card">
+      
+      <button onclick="openTripModal()" class="quick-card" style="font-family: inherit;">
         <div class="quick-icon">
           <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
         </div>
         <h3>Trip</h3>
         <p>Jalan-jalan & healing bareng</p>
-      </a>
+      </button>
+
+      <button onclick="openTravelModal()" class="quick-card" style="font-family: inherit;">
+        <div class="quick-icon">
+          <svg viewBox="0 0 24 24"><path d="M5 17h14v-5l-2-4H7l-2 4v5z"></path><path d="M5 17v2"></path><path d="M19 17v2"></path><circle cx="7" cy="17" r="2"></circle><circle cx="17" cy="17" r="2"></circle></svg>
+        </div>
+        <h3>Travel Kota</h3>
+        <p>Antar kota / provinsi</p>
+      </button>
     </section>
 
     <div class="container">
@@ -447,22 +574,22 @@
             <div class="quick-icon" style="margin: 0 auto 16px auto;">
               <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
             </div>
-            <h3 style="margin-bottom:8px; color:#fff;">Pilih partner yang cocok</h3>
-            <p style="color:#888; font-size:0.9rem;">Pilih talent berdasarkan personality, karakter, vibe, dan layanan yang tersedia.</p>
+            <h3 style="margin-bottom:8px; color:#ffffff;">Pilih partner yang cocok</h3>
+            <p style="color:#888888; font-size:0.9rem;">Pilih talent berdasarkan personality, karakter, vibe, dan layanan yang tersedia.</p>
           </div>
           <div class="card">
             <div class="quick-icon" style="margin: 0 auto 16px auto;">
               <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
             </div>
-            <h3 style="margin-bottom:8px; color:#fff;">Pilih sesi sesuai kebutuhan</h3>
-            <p style="color:#888; font-size:0.9rem;">Melalui chatting, voice call, video call atau waktu bersama secara langsung.</p>
+            <h3 style="margin-bottom:8px; color:#ffffff;">Pilih sesi sesuai kebutuhan</h3>
+            <p style="color:#888888; font-size:0.9rem;">Melalui chatting, voice call, video call atau waktu bersama secara langsung.</p>
           </div>
           <div class="card">
             <div class="quick-icon" style="margin: 0 auto 16px auto;">
               <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
             </div>
-            <h3 style="margin-bottom:8px; color:#fff;">Dipandu oleh Admin</h3>
-            <p style="color:#888; font-size:0.9rem;">Mulai dari memilih talent sampai proses order, Admin siap membantu.</p>
+            <h3 style="margin-bottom:8px; color:#ffffff;">Dipandu oleh Admin</h3>
+            <p style="color:#888888; font-size:0.9rem;">Mulai dari memilih talent sampai proses order, Admin siap membantu.</p>
           </div>
         </div>
       </section>
@@ -500,6 +627,191 @@
     </div>
   </main>
 
+  <!-- MODAL NEMENIN -->
+  <div class="modal-overlay" id="modalNemenin">
+    <div class="modal-content">
+      <h3>Form Nemenin</h3>
+      <p>Isi detail untuk menemani kegiatanmu.</p>
+      
+      <div class="form-group">
+        <label>Nama Kamu</label>
+        <input type="text" class="modal-input" id="namaNemenin" placeholder="Masukkan nama..." required>
+      </div>
+
+      <div class="form-group">
+        <label>Lokasi Jemput</label>
+        <input type="text" class="modal-input" id="lokasiNemenin" placeholder="Contoh: Stasiun Sudirman" required>
+      </div>
+
+      <div class="input-row">
+        <div class="form-group">
+          <label>Tanggal Jemput</label>
+          <input type="date" class="modal-input" id="tanggalNemenin" required>
+        </div>
+        <div class="form-group">
+          <label>Jam Jemput</label>
+          <input type="time" class="modal-input" id="jamJemputNemenin" required>
+        </div>
+      </div>
+
+      <div class="input-row">
+        <div class="form-group">
+          <label>Jam Pulang</label>
+          <input type="time" class="modal-input" id="jamPulangNemenin" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Mau Kemana? (Opsional)</label>
+        <input type="text" class="modal-input" id="tujuanNemenin" placeholder="Kosongkan jika bingung">
+      </div>
+
+      <div class="modal-buttons">
+        <button class="btn-modal-close" onclick="closeNemeninModal()">Batal</button>
+        <button class="btn-modal-submit" onclick="kirimNemeninWA()">Pesan Sekarang</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL TRIP -->
+  <div class="modal-overlay" id="modalTrip">
+    <div class="modal-content">
+      <h3>Form Trip</h3>
+      <p>Rencanakan perjalanan impianmu.</p>
+      
+      <div class="form-group">
+        <label>Nama Kamu</label>
+        <input type="text" class="modal-input" id="namaTrip" placeholder="Masukkan nama..." required>
+      </div>
+
+      <div class="form-group">
+        <label>Pilih Destinasi Utama</label>
+        <select class="modal-select" id="destinasiTrip" required>
+          <option value="" disabled selected>-- Pilih Kota --</option>
+          <option value="Jakarta">Jakarta</option>
+          <option value="Bandung">Bandung</option>
+          <option value="Yogyakarta">Yogyakarta</option>
+          <option value="Surabaya">Surabaya</option>
+          <option value="Malang">Malang</option>
+          <option value="Banyuwangi">Banyuwangi</option>
+          <option value="Bali">Bali</option>
+          <option value="Lombok">Lombok</option>
+          <option value="Purwokerto">Purwokerto</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Tipe Trip</label>
+        <select class="modal-select" id="tipeTrip" required>
+          <option value="Private Trip" selected>Private Trip</option>
+          <option value="Open Trip (Coming Soon)" disabled>Open Trip (Coming Soon)</option>
+        </select>
+      </div>
+
+      <div class="input-row">
+        <div class="form-group">
+          <label>Tanggal Mulai</label>
+          <input type="date" class="modal-input" id="tanggalMulaiTrip" required>
+        </div>
+        <div class="form-group">
+          <label>Tanggal Berakhir</label>
+          <input type="date" class="modal-input" id="tanggalAkhirTrip" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Jumlah Orang</label>
+        <input type="number" class="modal-input" id="jumlahOrangTrip" min="1" max="20" placeholder="Contoh: 2" required>
+      </div>
+
+      <div class="form-group">
+        <label>Detail Destinasi (Opsional)</label>
+        <textarea class="modal-input" id="detailDestinasiTrip" rows="2" placeholder="Contoh: Lembang, Dago, Braga..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Rencana / Itinerary (Opsional)</label>
+        <textarea class="modal-input" id="itineraryTrip" rows="3" placeholder="Contoh: Jalan-jalan ke Dago, Lembang, dll..."></textarea>
+      </div>
+
+      <div class="modal-buttons">
+        <button class="btn-modal-close" onclick="closeTripModal()">Batal</button>
+        <button class="btn-modal-submit" onclick="kirimTripWA()">Info Lebih Lanjut</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL TRAVEL ANTAR KOTA -->
+  <div class="modal-overlay" id="modalTravel">
+    <div class="modal-content">
+      <h3>Form Travel Antar Kota</h3>
+      <p>Isi detail perjalanan antar kotamu.</p>
+      
+      <div class="form-group">
+        <label>Nama Kamu</label>
+        <input type="text" class="modal-input" id="namaTravel" placeholder="Masukkan nama..." required>
+      </div>
+
+      <div class="form-group">
+        <label>Pilih Rute Perjalanan</label>
+        <select class="modal-select" id="ruteTravel" onchange="updateWaktuTravel()" required>
+          <option value="" disabled selected>-- Pilih Rute --</option>
+          <option value="Banyuwangi - Bali">Banyuwangi &rarr; Bali</option>
+          <option value="Bali - Banyuwangi">Bali &rarr; Banyuwangi</option>
+          <option value="Banyuwangi - Malang">Banyuwangi &rarr; Malang</option>
+          <option value="Malang - Banyuwangi">Malang &rarr; Banyuwangi</option>
+          <option value="Banyuwangi - Surabaya">Banyuwangi &rarr; Surabaya</option>
+          <option value="Surabaya - Banyuwangi">Surabaya &rarr; Banyuwangi</option>
+        </select>
+      </div>
+
+      <div class="input-row">
+        <div class="form-group">
+          <label>Tanggal Jemput</label>
+          <input type="date" class="modal-input" id="tanggalTravel" required>
+        </div>
+        <div class="form-group">
+          <label>Waktu Jemput</label>
+          <!-- Dropdown Waktu Jemput -->
+          <select class="modal-select" id="waktuTravel" required>
+            <option value="" disabled selected>-- Pilih Waktu --</option>
+            <option value="Pagi">Pagi</option>
+            <option value="Malam">Malam</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Catatan Waktu -->
+      <div class="catatan-text" id="catatanWaktu">
+        *Untuk rute Malang & Surabaya, hanya tersedia waktu **Malam**.
+      </div>
+
+      <div class="form-group" style="margin-top: 16px;">
+        <label>Jumlah Orang</label>
+        <input type="number" class="modal-input" id="jumlahOrangTravel" min="1" max="10" placeholder="Contoh: 4" required>
+      </div>
+
+      <div class="form-group">
+        <label>Titik Jemput</label>
+        <input type="text" class="modal-input" id="titikJemputTravel" placeholder="Contoh: Stasiun Banyuwangi" required>
+        <!-- Catatan Titik Jemput -->
+        <div class="catatan-text" id="catatanJemput">
+          *Penjemputan bisa dari seluruh kota/kabupaten yang dilewati (khusus rute Malang & Surabaya).
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Titik Antar</label>
+        <input type="text" class="modal-input" id="titikAntarTravel" placeholder="Contoh: Bandara Ngurah Rai" required>
+      </div>
+
+      <div class="modal-buttons">
+        <button class="btn-modal-close" onclick="closeTravelModal()">Batal</button>
+        <button class="btn-modal-submit" onclick="kirimTravelWA()">Pesan Travel</button>
+      </div>
+    </div>
+  </div>
+
   <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container footer-content">
@@ -529,6 +841,42 @@
         </ul>
       </div>
     </div>
+
+    <!-- COVERAGE AREA -->
+    <div class="container coverage-area">
+      <div class="coverage-title">OUR SERVICE COVERAGE</div>
+      <div class="coverage-grid">
+        <div class="coverage-item">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          Jabodetabek
+        </div>
+        <div class="coverage-item">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          Bandung
+        </div>
+        <div class="coverage-item">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          Yogyakarta
+        </div>
+        <div class="coverage-item">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          Surabaya
+        </div>
+        <div class="coverage-item">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          Banyuwangi
+        </div>
+        <div class="coverage-item">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          Bali
+        </div>
+        <div class="coverage-item">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          Lombok
+        </div>
+      </div>
+    </div>
+
     <div class="container footer-bottom">
       <p>© 2026 PulangJamBerapa.id. All rights reserved.</p>
       <div class="footer-legal">
@@ -540,10 +888,222 @@
   </footer>
 
   <script>
-    function toggleMenu() {
-      const navLinks = document.getElementById('navLinks');
-      navLinks.classList.toggle('active');
+    // =========================================
+    // LOGIKA SLIDER
+    // =========================================
+    let slideIndex = 0;
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+    const totalSlides = slides.length;
+
+    function showSlide(index) {
+      slides.forEach(slide => slide.classList.remove('active'));
+      dots.forEach(dot => dot.classList.remove('active'));
+      slides[index].classList.add('active');
+      dots[index].classList.add('active');
     }
+
+    function nextSlide() {
+      slideIndex = (slideIndex + 1) % totalSlides;
+      showSlide(slideIndex);
+    }
+
+    function currentSlide(index) {
+      slideIndex = index;
+      showSlide(slideIndex);
+      resetTimer();
+    }
+
+    let slideInterval = setInterval(nextSlide, 5000);
+
+    function resetTimer() {
+      clearInterval(slideInterval);
+      slideInterval = setInterval(nextSlide, 5000);
+    }
+
+    // =========================================
+    // LOGIKA MODAL NEMENIN
+    // =========================================
+    function openNemeninModal() {
+      document.getElementById('modalNemenin').classList.add('active');
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('tanggalNemenin').min = today;
+    }
+
+    function closeNemeninModal() {
+      document.getElementById('modalNemenin').classList.remove('active');
+    }
+
+    function kirimNemeninWA() {
+      const nama = document.getElementById('namaNemenin').value;
+      const lokasi = document.getElementById('lokasiNemenin').value;
+      const tanggal = document.getElementById('tanggalNemenin').value;
+      const jamJemput = document.getElementById('jamJemputNemenin').value;
+      const jamPulang = document.getElementById('jamPulangNemenin').value;
+      let tujuan = document.getElementById('tujuanNemenin').value;
+
+      if (!nama || !lokasi || !tanggal || !jamJemput || !jamPulang) {
+        alert("Harap isi semua kolom yang wajib!");
+        return;
+      }
+
+      if (tujuan.trim() === "") {
+        tujuan = "Ada tempat recommended ga kak?";
+      } else {
+        tujuan = `Mau ke: *${tujuan}*`;
+      }
+
+      const pesan = `Halo Kak, nama saya *${nama}*. Aku mau order layanan *Nemenin* nih.\n\n📍 *Lokasi Jemput:* ${lokasi}\n📅 *Tanggal:* ${tanggal}\n⏰ *Jam Jemput:* ${jamJemput}\n⏰ *Jam Pulang:* ${jamPulang}\n🗺️ ${tujuan}\n\nMohon info selanjutnya ya kak.`;
+      
+      const nomorWA = "6285196907574";
+      const urlWA = `https://wa.me/${nomorWA}?text=${encodeURIComponent(pesan)}`;
+      window.open(urlWA, '_blank');
+      
+      closeNemeninModal();
+      document.getElementById('namaNemenin').value = '';
+      document.getElementById('lokasiNemenin').value = '';
+      document.getElementById('tanggalNemenin').value = '';
+      document.getElementById('jamJemputNemenin').value = '';
+      document.getElementById('jamPulangNemenin').value = '';
+      document.getElementById('tujuanNemenin').value = '';
+    }
+
+    // =========================================
+    // LOGIKA MODAL TRIP
+    // =========================================
+    function openTripModal() {
+      document.getElementById('modalTrip').classList.add('active');
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('tanggalMulaiTrip').min = today;
+      document.getElementById('tanggalAkhirTrip').min = today;
+    }
+
+    function closeTripModal() {
+      document.getElementById('modalTrip').classList.remove('active');
+    }
+
+    function kirimTripWA() {
+      const nama = document.getElementById('namaTrip').value;
+      const destinasiUtama = document.getElementById('destinasiTrip').value;
+      const tipeTrip = document.getElementById('tipeTrip').value;
+      const tglMulai = document.getElementById('tanggalMulaiTrip').value;
+      const tglAkhir = document.getElementById('tanggalAkhirTrip').value;
+      const jumlahOrang = document.getElementById('jumlahOrangTrip').value;
+      let detailDestinasi = document.getElementById('detailDestinasiTrip').value;
+      let itinerary = document.getElementById('itineraryTrip').value;
+
+      if (!nama || !destinasiUtama || !tglMulai || !tglAkhir || !jumlahOrang) {
+        alert("Harap isi Nama, Destinasi Utama, Tanggal Trip, dan Jumlah Orang!");
+        return;
+      }
+
+      if (detailDestinasi.trim() === "") {
+        detailDestinasi = "-";
+      }
+      if (itinerary.trim() === "") {
+        itinerary = "Terserah Admin / Minta rekomendasi";
+      }
+
+      const pesan = `Halo Kak, nama saya *${nama}*. Aku mau tanya-tanya tentang paket *Trip* nih.\n\n📍 *Destinasi Utama:* ${destinasiUtama}\n🗺️ *Detail Destinasi:* ${detailDestinasi}\n🗓️ *Tipe Trip:* ${tipeTrip}\n📅 *Tanggal Mulai:* ${tglMulai}\n📅 *Tanggal Berakhir:* ${tglAkhir}\n👥 *Jumlah Orang:* ${jumlahOrang} orang\n📝 *Rencana/Itinerary:* ${itinerary}\n\nMohon info lebih lanjut ya kak.`;
+      
+      const nomorWA = "6285196907574";
+      const urlWA = `https://wa.me/${nomorWA}?text=${encodeURIComponent(pesan)}`;
+      window.open(urlWA, '_blank');
+      
+      closeTripModal();
+      document.getElementById('namaTrip').value = '';
+      document.getElementById('destinasiTrip').value = '';
+      document.getElementById('tipeTrip').value = 'Private Trip';
+      document.getElementById('tanggalMulaiTrip').value = '';
+      document.getElementById('tanggalAkhirTrip').value = '';
+      document.getElementById('jumlahOrangTrip').value = '';
+      document.getElementById('detailDestinasiTrip').value = '';
+      document.getElementById('itineraryTrip').value = '';
+    }
+
+    // =========================================
+    // LOGIKA MODAL TRAVEL ANTAR KOTA
+    // =========================================
+    function openTravelModal() {
+      document.getElementById('modalTravel').classList.add('active');
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('tanggalTravel').min = today;
+    }
+
+    function closeTravelModal() {
+      document.getElementById('modalTravel').classList.remove('active');
+    }
+
+    // Logika Dropdown Waktu
+    function updateWaktuTravel() {
+      const rute = document.getElementById('ruteTravel').value;
+      const selectWaktu = document.getElementById('waktuTravel');
+      const catatan = document.getElementById('catatanWaktu');
+
+      if (rute === 'Banyuwangi - Malang' || rute === 'Malang - Banyuwangi' || rute === 'Banyuwangi - Surabaya' || rute === 'Surabaya - Banyuwangi') {
+        // Rute Malang/Surabaya: Hanya Malam
+        selectWaktu.innerHTML = '<option value="Malam" selected>Malam</option>';
+        catatan.innerText = "*Untuk rute Malang & Surabaya, hanya tersedia waktu Malam.";
+      } else {
+        // Rute Bali: Pagi atau Malam
+        selectWaktu.innerHTML = `
+          <option value="" disabled selected>-- Pilih Waktu --</option>
+          <option value="Pagi">Pagi</option>
+          <option value="Malam">Malam</option>
+        `;
+        catatan.innerText = "*Untuk rute Banyuwangi - Bali (dan sebaliknya), tersedia waktu Pagi dan Malam.";
+      }
+    }
+
+    function kirimTravelWA() {
+      const nama = document.getElementById('namaTravel').value;
+      const rute = document.getElementById('ruteTravel').value;
+      const tanggal = document.getElementById('tanggalTravel').value;
+      const waktu = document.getElementById('waktuTravel').value;
+      const jumlahOrang = document.getElementById('jumlahOrangTravel').value;
+      const jemput = document.getElementById('titikJemputTravel').value;
+      const antar = document.getElementById('titikAntarTravel').value;
+
+      if (!nama || !rute || !tanggal || !waktu || !jumlahOrang || !jemput || !antar) {
+        alert("Harap isi semua kolom yang wajib!");
+        return;
+      }
+
+      // Link Google Maps
+      const linkGmaps = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(jemput)}&destination=${encodeURIComponent(antar)}&travelmode=driving`;
+
+      let catatanTambahan = "";
+      if (rute.includes("Malang") || rute.includes("Surabaya")) {
+        catatanTambahan = "\n\n*Catatan:* Penjemputan bisa dari seluruh kota/kabupaten yang dilewati (khusus rute Malang & Surabaya).";
+      }
+
+      const pesan = `Halo Kak, nama saya *${nama}*. Aku mau order layanan *Travel Antar Kota* nih.\n\n🛣️ *Rute:* ${rute}\n📅 *Tanggal Jemput:* ${tanggal}\n⏰ *Waktu Jemput:* ${waktu}\n👥 *Jumlah Orang:* ${jumlahOrang} orang\n📍 *Titik Jemput:* ${jemput}\n🏁 *Titik Antar:* ${antar}\n\n🗺️ *Rute Google Maps:*\n${linkGmaps}${catatanTambahan}\n\nMohon info selanjutnya ya kak.`;
+      
+      const nomorWA = "6285196907574";
+      const urlWA = `https://wa.me/${nomorWA}?text=${encodeURIComponent(pesan)}`;
+      window.open(urlWA, '_blank');
+      
+      closeTravelModal();
+      document.getElementById('namaTravel').value = '';
+      document.getElementById('ruteTravel').value = '';
+      document.getElementById('tanggalTravel').value = '';
+      document.getElementById('jumlahOrangTravel').value = '';
+      document.getElementById('titikJemputTravel').value = '';
+      document.getElementById('titikAntarTravel').value = '';
+      // Reset waktu form ke default
+      document.getElementById('waktuTravel').innerHTML = '<option value="" disabled selected>-- Pilih Waktu --</option>';
+    }
+
+    // Menutup modal jika klik di luar kotak
+    document.getElementById('modalNemenin').addEventListener('click', function(e) {
+      if (e.target === this) closeNemeninModal();
+    });
+    document.getElementById('modalTrip').addEventListener('click', function(e) {
+      if (e.target === this) closeTripModal();
+    });
+    document.getElementById('modalTravel').addEventListener('click', function(e) {
+      if (e.target === this) closeTravelModal();
+    });
   </script>
 </body>
 </html>

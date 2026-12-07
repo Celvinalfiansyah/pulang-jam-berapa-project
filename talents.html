@@ -3,52 +3,137 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pilih Talent — Pulang Jam Berapa ID</title>
-  <link rel="stylesheet" href="/src/style.css" />
+  <title>Pilih Talent — PulangJamBerapa.id</title>
+  
+  <style>
+    /* RESET & BASE */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #0b0b0d;
+      color: #e8e8ea;
+      display: flex;
+      flex-direction: column;
+      /* overflow dihilangkan agar aman jika ada navbar */
+    }
+
+    /* =========================================
+       NAVBAR (Diambil dari CSS Global, pastikan class-nya sama)
+       ========================================= */
+    .navbar {
+      background: #000000;
+      border-bottom: 1px solid #1f1f1f;
+      position: sticky; top: 0; z-index: 1000;
+      height: 80px;
+      display: flex; align-items: center;
+      flex-shrink: 0;
+    }
+    .nav-inner {
+      display: flex; justify-content: space-between; align-items: center;
+      width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 20px;
+    }
+    .logo { display: flex; align-items: center; z-index: 1001; }
+    .logo-img { 
+      height: 65px; width: auto; object-fit: contain; 
+      transform: scale(1.1); transform-origin: left center;
+      filter: brightness(0) invert(1); 
+    }
+    
+    .nav-links { display: flex; gap: 28px; align-items: center; }
+    .nav-links a {
+      color: #cccccc; font-size: 0.95rem; font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: #ffffff; }
+    
+    .btn-nav {
+      background: #e81c7a; color: #ffffff;
+      padding: 12px 28px; border-radius: 30px;
+      font-weight: 700; font-size: 0.9rem;
+      transition: all 0.2s; white-space: nowrap;
+    }
+    .btn-nav:hover { background: #c91566; transform: translateY(-1px); }
+
+    .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; z-index: 1001; }
+    .hamburger span { width: 25px; height: 3px; background: #fff; border-radius: 3px; transition: all 0.3s; }
+
+    /* =========================================
+       KONTEN MAINTENANCE (Ditengah Layar)
+       ========================================= */
+    .main-content {
+      flex: 1; /* Mengisi sisa tinggi layar di bawah navbar */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Background Pattern Halus */
+    .bg-pattern {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      background-image: radial-gradient(#1f1f23 1px, transparent 1px);
+      background-size: 30px 30px;
+      z-index: -1;
+      opacity: 0.5;
+    }
+
+    .maintenance-content { position: relative; z-index: 1; }
+    
+    .maintenance-content h1 {
+      font-size: clamp(3rem, 10vw, 8rem);
+      font-weight: 900;
+      letter-spacing: -2px;
+      color: #e81c7a;
+      line-height: 1;
+      margin-bottom: 20px;
+      text-shadow: 0 0 30px rgba(232, 28, 122, 0.3);
+    }
+    
+    .maintenance-content p {
+      font-size: clamp(1rem, 3vw, 1.5rem);
+      color: #888;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* =========================================
+       MEDIA QUERIES (Untuk Navbar Mobile)
+       ========================================= */
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      .nav-links {
+        position: absolute; top: 80px; left: 0; width: 100%;
+        background: #121214; flex-direction: column; padding: 20px 0;
+        gap: 16px; border-bottom: 1px solid #333;
+        clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); 
+        transition: clip-path 0.3s ease-in-out;
+      }
+      .nav-links.active { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+      .btn-nav { display: none; }
+    }
+  </style>
 </head>
 <body>
-  <!-- NAVBAR -->
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="/index.html" class="logo">
-        <div class="logo-icon">🤍</div>
-        PulangJamBerapa
-      </a>
-      <nav>
-        <a href="/index.html">Beranda</a>
-        <a href="/talents.html" class="active">Pilih Talent</a>
-        <a href="/layanan.html">Layanan</a>
-        <a href="/panduan.html">Panduan</a>
-        <a href="#sosial-media">Sosial Media</a>
-      </nav>
-      <a href="/order.html" class="btn-nav">Order Sekarang</a>
+
+  <!-- SCRIPT NAVBAR OTOMATIS -->
+  <script type="module">
+    import { renderNavbar } from '/src/components/navbar.js';
+    renderNavbar();
+  </script>
+
+  <!-- KONTEN MAINTENANCE -->
+  <main class="main-content">
+    <div class="bg-pattern"></div>
+    <div class="maintenance-content">
+      <h1>COMING SOON</h1>
+      <p>Halaman Pilih Talent sedang dalam perbaikan. Kami akan segera kembali dengan fitur yang lebih baik!</p>
     </div>
-  </header>
+  </main>
 
-  <!-- KONTEN UTAMA -->
-  <section class="container page-section" style="padding-top: 60px; min-height: 70vh;">
-    <h1 class="section-title">Pilih Talent</h1>
-    <p class="subtitle">Temukan partner sesuai personality dan vibe-mu.</p>
-
-    <!-- Filter & Search -->
-    <div class="filters" style="display: flex; gap: 16px; margin-bottom: 32px; flex-wrap: wrap;">
-      <select id="filterLayanan" class="input-filter">
-        <option value="">Semua Layanan</option>
-        <option value="Online">Online</option>
-        <option value="Offline">Offline</option>
-      </select>
-      <input type="text" id="searchTalent" class="input-filter" placeholder="Cari nama talent..." />
-    </div>
-
-    <!-- Grid Talent -->
-    <div id="talentGrid" class="grid-3"></div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="container"><p>© 2026 Pulang Jam Berapa ID. All rights reserved.</p></div>
-  </footer>
-
-  <script type="module" src="/src/talents.js"></script>
 </body>
 </html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panduan — PulangJamBerapa.id</title>
+  
+  <style>
+    /* RESET & BASE */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #0b0b0d;
+      color: #e8e8ea;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+    /* NAVBAR */
+    .navbar { background: #000000; border-bottom: 1px solid #1f1f1f; position: sticky; top: 0; z-index: 1000; height: 80px; display: flex; align-items: center; }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+    .logo { display: flex; align-items: center; z-index: 1001; }
+    .logo-img { height: 65px; width: auto; object-fit: contain; transform: scale(1.1); transform-origin: left center; filter: brightness(0) invert(1); }
+    .nav-links { display: flex; gap: 20px; align-items: center; }
+    .nav-links a { color: #cccccc; font-size: 0.95rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: #ffffff; }
+    .btn-nav { background: #e81c7a; color: #ffffff; padding: 12px 28px; border-radius: 30px; font-weight: 700; font-size: 0.9rem; transition: all 0.2s; white-space: nowrap; }
+    .btn-nav:hover { background: #c91566; transform: translateY(-1px); }
+    .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; z-index: 1001; }
+    .hamburger span { width: 25px; height: 3px; background: #fff; border-radius: 3px; transition: all 0.3s; }
+
+    /* PAGE HEADER */
+    .page-header { text-align: center; padding: 60px 20px 40px; background: radial-gradient(ellipse at top, #1a1a1a 0%, #0b0b0d 70%); border-bottom: 1px solid #1a1a1a; }
+    .page-header h1 { font-size: clamp(2rem, 5vw, 3rem); color: #fff; font-weight: 800; margin-bottom: 10px; }
+    .page-header p { color: #888; font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+
+    /* CONTENT */
+    .content-section { padding: 50px 0; max-width: 800px; margin: 0 auto; }
+    
+    .panduan-list { display: flex; flex-direction: column; gap: 20px; }
+    
+    .panduan-item {
+      background: #121214; border: 1px solid #26262a;
+      border-radius: 12px; padding: 24px;
+      transition: all 0.3s ease;
+    }
+    .panduan-item:hover { border-color: #555; }
+    
+    .panduan-item h3 { color: #fff; font-size: 1.1rem; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+    .panduan-item h3::before { content: '•'; color: #e81c7a; font-size: 1.5rem; line-height: 1; }
+    .panduan-item p { color: #aaa; font-size: 0.95rem; padding-left: 18px; }
+
+    /* =========================================
+       FOOTER (DIPERBARUI: Discover dihapus, Quick Links dibagi 2)
+       ========================================= */
+    .site-footer {
+      background-color: #050505; border-top: 1px solid #1f1f1f;
+      padding: 60px 0 20px 0; margin-top: 60px;
+    }
+    .footer-content {
+      display: grid; 
+      grid-template-columns: 1.5fr 2fr; /* Kiri untuk brand, Kanan untuk link */
+      gap: 40px; 
+      margin-bottom: 40px;
+    }
+    .footer-brand p { color: #888888; font-size: 0.95rem; max-width: 320px; margin-top: 12px; }
+    
+    /* Bagian Quick Links yang dibagi 2 */
+    .footer-links-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr; /* Bagi 2 kolom kiri-kanan */
+      gap: 20px;
+    }
+    
+    .footer-links h4 { color: #ffffff; font-size: 0.85rem; font-weight: 700; margin-bottom: 20px; }
+    .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-links a { color: #888888; font-size: 0.9rem; transition: color 0.2s; }
+    .footer-links a:hover { color: #e81c7a; }
+    
+    .coverage-area { border-top: 1px solid #1f1f1f; padding: 30px 0; margin-bottom: 20px; }
+    .coverage-title { color: #ffffff; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; }
+    .coverage-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px 20px; }
+    .coverage-item { display: flex; align-items: center; gap: 10px; color: #cccccc; font-size: 0.95rem; }
+    .coverage-item svg { width: 18px; height: 18px; stroke: #e81c7a; stroke-width: 2; fill: none; }
+
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 24px; border-top: 1px solid #1f1f1f; color: #666666; font-size: 0.85rem;
+    }
+    .footer-legal { display: flex; gap: 24px; }
+    .footer-legal a { color: #666666; transition: color 0.2s; }
+    .footer-legal a:hover { color: #e81c7a; }
+    .logo-img-footer { height: 70px; width: auto; object-fit: contain; filter: brightness(0) invert(1); }
+
+
+    @media (max-width: 900px) {
+      .footer-content { grid-template-columns: 1fr; gap: 32px; }
+    }
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      .nav-links { position: absolute; top: 80px; left: 0; width: 100%; background: #121214; flex-direction: column; padding: 20px 0; gap: 16px; border-bottom: 1px solid #333; clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); transition: clip-path 0.3s ease-in-out; }
+      .nav-links.active { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+      .btn-nav { display: none; }
+      .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+      .footer-legal { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SCRIPT NAVBAR OTOMATIS -->
+  <script type="module">
+    import { renderNavbar } from '/src/components/navbar.js';
+    renderNavbar();
+  </script>
+
+  <section class="page-header">
+    <div class="container">
+      <h1>Panduan</h1>
+      <p>A Few Things to Know. Halaman ini menjelaskan cara menggunakan layanan PJB.</p>
+    </div>
+  </section>
+
+  <main class="container content-section">
+    <div class="panduan-list">
+      
+      <div class="panduan-item">
+        <h3>Cara Pemesanan</h3>
+        <p>Langkah memilih layanan, menghubungi admin, dan melakukan booking.</p>
+      </div>
+
+      <div class="panduan-item">
+        <h3>Cara Pembayaran</h3>
+        <p>Informasi DP, pelunasan, dan metode pembayaran.</p>
+      </div>
+
+      <div class="panduan-item">
+        <h3>Ketentuan Layanan</h3>
+        <p>Aturan penggunaan layanan, perubahan jadwal, dan pembatalan.</p>
+      </div>
+
+      <div class="panduan-item">
+        <h3>Informasi Booking</h3>
+        <p>Detail yang perlu disiapkan sebelum memesan.</p>
+      </div>
+
+      <div class="panduan-item">
+        <h3>FAQ</h3>
+        <p>Pertanyaan yang sering ditanyakan pelanggan.</p>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER BARU -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <!-- Kiri: Brand -->
+      <div class="footer-brand">
+        <a href="/index.html" class="logo" style="margin-bottom: 16px;">
+          <img src="/img/Pulangjamberapa.png" alt="PulangJamBerapa.id" class="logo-img-footer" />
+        </a>
+        <p>Temukan Teman Cerita, Partner Sosial & Dukungan Positif Sesuai Kebutuhanmu.</p>
+      </div>
+      
+      <!-- Kanan: Quick Links (Dibagi 2) -->
+      <div class="footer-links-wrapper">
+        <!-- Kolom Kiri -->
+        <div class="footer-links">
+          <h4>QUICK LINKS</h4>
+          <ul>
+            <li><a href="/index.html">Beranda</a></li>
+            <li><a href="/talents.html">Pilih Talent</a></li>
+            <li><a href="/layanan.html">Layanan</a></li>
+            <li><a href="/konser.html">Konser</a></li>
+          </ul>
+        </div>
+        <!-- Kolom Kanan -->
+        <div class="footer-links">
+          <h4>&nbsp;</h4> <!-- Spasi kosong agar sejajar -->
+          <ul>
+            <li><a href="/antar-jemput.html">Antar Jemput</a></li>
+            <li><a href="/panduan.html">Panduan</a></li>
+            <li><a href="/tentang.html">Tentang Kami</a></li>
+            <li><a href="/join.html">Join Talent</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- COVERAGE AREA (Tanpa Jabodetabek) -->
+    <div class="container coverage-area">
+      <div class="coverage-title">OUR SERVICE COVERAGE</div>
+      <div class="coverage-grid">
+        <div class="coverage-item">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          Bandung
+        </div>
+        <div class="coverage-item">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          Yogyakarta
+        </div>
+        <div class="coverage-item">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          Surabaya
+        </div>
+        <div class="coverage-item">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          Banyuwangi
+        </div>
+        <div class="coverage-item">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          Bali
+        </div>
+        <div class="coverage-item">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          Lombok
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© 2026 PulangJamBerapa.id. All rights reserved.</p>
+      <div class="footer-legal">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Teman • Partner • Pacar</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
