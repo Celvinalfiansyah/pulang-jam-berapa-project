@@ -697,6 +697,7 @@
         <button type="button" class="btn-add-titik" onclick="addTitikAntarJemput()">+ Tambah Titik Antar</button>
       </div>
 
+      <!-- TANGGAL, JAM, DAN JUMLAH ORANG -->
       <div class="input-row">
         <div class="form-group">
           <label>Tanggal Jemput</label>
@@ -709,9 +710,18 @@
       </div>
 
       <div class="form-group">
+        <label>Jumlah Orang</label>
+        <input type="number" class="modal-input" id="jumlahOrangAntarJemput" min="1" max="15" placeholder="Contoh: 2" required>
+      </div>
+
+      <div class="form-group">
         <label>Pilih Kendaraan</label>
         <select class="modal-select" id="mobilAntarJemput" required>
           <option value="" disabled selected>-- Pilih Mobil --</option>
+          
+          <!-- OPSI MOBIL BEBAS DITAMBAHKAN DI SINI -->
+          <option value="Mobil Bebas">Mobil Bebas (Terserah)</option>
+          
           <optgroup label="Unit 2">
             <option value="BMW M3 (Only Jakarta)">BMW M3 (Only Jakarta)</option>
             <option value="BMW F30 (Only Yogya)">BMW F30 (Only Yogya)</option>
@@ -1136,6 +1146,8 @@
       const tanggal = document.getElementById('tanggalAntarJemput').value;
       const jam = document.getElementById('jamAntarJemput').value;
       const mobil = document.getElementById('mobilAntarJemput').value;
+      // AMBIL NILAI JUMLAH ORANG
+      const jumlahOrang = document.getElementById('jumlahOrangAntarJemput').value;
 
       const antarInputs = document.querySelectorAll('.titik-antar-jemput');
       let listAntar = [];
@@ -1144,8 +1156,8 @@
         if (input.value.trim() !== '') listAntar.push(input.value.trim());
       });
 
-      if (!nama || !jemput || listAntar.length === 0 || !tanggal || !jam || !mobil) {
-        alert("Harap isi semua kolom yang wajib (Nama, Titik Jemput, Minimal 1 Titik Antar, Tanggal, Jam, dan Mobil)!");
+      if (!nama || !jemput || listAntar.length === 0 || !tanggal || !jam || !mobil || !jumlahOrang) {
+        alert("Harap isi semua kolom yang wajib (Nama, Titik Jemput, Minimal 1 Titik Antar, Tanggal, Jam, Jumlah Orang, dan Mobil)!");
         return;
       }
 
@@ -1164,7 +1176,8 @@
 
       let pesanAntar = listAntar.map((loc, i) => `  ${i+1}. ${loc}`).join('\n');
 
-      const pesan = `Halo Kak, nama saya *${nama}*. Aku mau order layanan *Antar Jemput* nih.\n\n📍 *Titik Jemput:* ${jemput}\n🏁 *Titik Antar:*\n${pesanAntar}\n📅 *Tanggal:* ${tanggal}\n⏰ *Jam Jemput:* ${jam}\n🚗 *Mobil:* ${mobil}\n\n🗺️ *Rute Google Maps:*\n${linkGmaps}\n\nMohon info selanjutnya ya kak.`;
+      // PESAN DIPERBARUI DENGAN JUMLAH ORANG
+      const pesan = `Halo Kak, nama saya *${nama}*. Aku mau order layanan *Antar Jemput* nih.\n\n📍 *Titik Jemput:* ${jemput}\n🏁 *Titik Antar:*\n${pesanAntar}\n📅 *Tanggal:* ${tanggal}\n⏰ *Jam Jemput:* ${jam}\n👥 *Jumlah Orang:* ${jumlahOrang} orang\n🚗 *Mobil:* ${mobil}\n\n🗺️ *Rute Google Maps:*\n${linkGmaps}\n\nMohon info selanjutnya ya kak.`;
 
       bukaWhatsApp(pesan);
 
@@ -1173,6 +1186,7 @@
       document.getElementById('jemputAntarJemput').value = '';
       document.getElementById('tanggalAntarJemput').value = '';
       document.getElementById('jamAntarJemput').value = '';
+      document.getElementById('jumlahOrangAntarJemput').value = ''; // Reset jumlah orang
       document.getElementById('mobilAntarJemput').value = '';
 
       document.getElementById('antarAntarJemputContainer').innerHTML = `
