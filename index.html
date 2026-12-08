@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PulangJamBerapa.id — Partner Sosial, Personal & Transportasi</title>
-  
+
   <style>
     /* =========================================
        1. RESET & BASE STYLES (Tema Gelap Harmony)
@@ -37,19 +37,19 @@
       width: 100%;
     }
     .logo { display: flex; align-items: center; z-index: 1001; }
-    .logo-img { 
-      height: 65px; width: auto; object-fit: contain; 
+    .logo-img {
+      height: 65px; width: auto; object-fit: contain;
       transform: scale(1.1); transform-origin: left center;
-      filter: brightness(0) invert(1); 
+      filter: brightness(0) invert(1);
     }
-    
+
     .nav-links { display: flex; gap: 28px; align-items: center; }
     .nav-links a {
       color: #cccccc; font-size: 0.95rem; font-weight: 500;
       transition: color 0.2s;
     }
     .nav-links a:hover, .nav-links a.active { color: #ffffff; }
-    
+
     .btn-nav {
       background: #e81c7a; color: #ffffff;
       padding: 12px 28px; border-radius: 30px;
@@ -96,12 +96,12 @@
     }
 
     /* Gambar Background */
-    .slide-1::before { background-image: url('https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=80&w=2000&auto=format&fit=crop'); } 
-    .slide-2::before { background-image: url('https://images.unsplash.com/photo-1511895426328-dc8714191300?q=80&w=2000&auto=format&fit=crop'); } 
-    .slide-3::before { background-image: url('https://images.unsplash.com/photo-1459749411175-04bf5292ceea?q=80&w=2000&auto=format&fit=crop'); } 
-    .slide-4::before { background-image: url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=2000&auto=format&fit=crop'); } 
-    .slide-5::before { background-image: url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&w=2000&auto=format&fit=crop'); } 
-    .slide-6::before { background-image: url('https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=2000&auto=format&fit=crop'); } 
+    .slide-1::before { background-image: url('https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=80&w=2000&auto=format&fit=crop'); }
+    .slide-2::before { background-image: url('https://images.unsplash.com/photo-1511895426328-dc8714191300?q=80&w=2000&auto=format&fit=crop'); }
+    .slide-3::before { background-image: url('https://images.unsplash.com/photo-1459749411175-04bf5292ceea?q=80&w=2000&auto=format&fit=crop'); }
+    .slide-4::before { background-image: url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=2000&auto=format&fit=crop'); }
+    .slide-5::before { background-image: url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&w=2000&auto=format&fit=crop'); }
+    .slide-6::before { background-image: url('https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=2000&auto=format&fit=crop'); }
 
     .slide::after {
       content: "";
@@ -119,12 +119,12 @@
     }
 
     .hero-content h1 {
-      font-size: clamp(3rem, 6vw, 5rem); 
+      font-size: clamp(3rem, 6vw, 5rem);
       line-height: 1.1; font-weight: 800; color: #ffffff;
       letter-spacing: -2px; text-shadow: 0 4px 15px rgba(0,0,0,0.9);
       margin-bottom: 10px;
     }
-    
+
     .hero-content .subtitle-en {
       font-size: clamp(1.5rem, 3vw, 2.5rem);
       font-family: 'Georgia', serif; font-style: italic;
@@ -147,7 +147,7 @@
       cursor: pointer; border: none; font-family: inherit;
     }
     .btn-hero-primary:hover { background: #c91566; transform: scale(1.02); }
-    
+
     .btn-hero-outline {
       background: transparent; color: #ffffff;
       border: 1px solid #ffffff;
@@ -174,7 +174,7 @@
       gap: 16px; margin-top: -60px; position: relative; z-index: 10;
       max-width: 1100px; margin-left: auto; margin-right: auto; padding: 0 20px;
     }
-    
+
     .quick-card {
       background: #121214; border: 1px solid #26262a;
       border-radius: 16px; padding: 24px 20px; text-align: center;
@@ -183,14 +183,14 @@
       cursor: pointer;
     }
     .quick-card:hover { border-color: #e81c7a; transform: translateY(-8px); }
-    
+
     .quick-icon {
       width: 55px; height: 55px; background: #1f1f23; color: #ffffff;
       border-radius: 14px; display: flex; justify-content: center; align-items: center;
       margin-bottom: 16px; transition: background 0.3s;
     }
     .quick-card:hover .quick-icon { background: #e81c7a; }
-    
+
     .quick-icon svg { width: 26px; height: 26px; stroke: currentColor; stroke-width: 2; fill: none; }
 
     .quick-card h3 { font-size: 1rem; color: #ffffff; margin-bottom: 6px; font-weight: 700; }
@@ -283,14 +283,14 @@
     .form-group label {
       display: block; font-size: 0.85rem; color: #aaa; margin-bottom: 6px; font-weight: 600;
     }
-    
+
     .modal-input, .modal-select, .modal-textarea {
       width: 100%; background: #1a1a1c; border: 1px solid #444; color: #fff;
       padding: 12px 14px; border-radius: 8px; font-family: inherit; font-size: 0.95rem;
       outline: none; transition: border-color 0.2s;
     }
     .modal-input:focus, .modal-select:focus, .modal-textarea:focus { border-color: #e81c7a; }
-    
+
     .modal-textarea { resize: vertical; min-height: 80px; }
 
     .modal-select {
@@ -351,7 +351,7 @@
     .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
     .footer-links a { color: #888888; font-size: 0.9rem; transition: color 0.2s; }
     .footer-links a:hover { color: #e81c7a; }
-    
+
     .coverage-area {
       border-top: 1px solid #1f1f1f;
       padding: 30px 0;
@@ -381,8 +381,8 @@
     .footer-legal { display: flex; gap: 24px; }
     .footer-legal a { color: #666666; transition: color 0.2s; }
     .footer-legal a:hover { color: #e81c7a; }
-    .logo-img-footer { 
-      height: 70px; width: auto; object-fit: contain; 
+    .logo-img-footer {
+      height: 70px; width: auto; object-fit: contain;
       filter: brightness(0) invert(1);
     }
 
@@ -403,12 +403,12 @@
         position: absolute; top: 80px; left: 0; width: 100%;
         background: #121214; flex-direction: column; padding: 20px 0;
         gap: 16px; border-bottom: 1px solid #333;
-        clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); 
+        clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
         transition: clip-path 0.3s ease-in-out;
       }
       .nav-links.active { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
-      .btn-nav { display: none; } 
-      
+      .btn-nav { display: none; }
+
       .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
       .footer-legal { justify-content: center; }
 
@@ -439,7 +439,7 @@
 
   <!-- HERO SECTION SLIDER -->
   <section class="hero-slider">
-    
+
     <!-- Slide 1: Antar Jemput -->
     <div class="slide slide-1 active">
       <div class="hero-content">
@@ -539,7 +539,7 @@
         <h3>Antar Jemput</h3>
         <p>Kota / Luar Kota</p>
       </button>
-      
+
       <button onclick="openNemeninModal()" class="quick-card" style="font-family: inherit;">
         <div class="quick-icon">
           <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
@@ -555,7 +555,7 @@
         <h3>Konser</h3>
         <p>Teman nonton event musik</p>
       </a>
-      
+
       <button onclick="openTripModal()" class="quick-card" style="font-family: inherit;">
         <div class="quick-icon">
           <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
@@ -611,7 +611,7 @@
           <h2>Partner Sosial, Personal dan<br><span>Transportasi</span></h2>
           <p>Jasa kami sesuai kebutuhanmu.</p>
         </div>
-        
+
         <div class="grid-3" style="margin-bottom: 60px;">
           <div class="card">
             <div class="quick-icon" style="margin: 0 auto 16px auto;">
@@ -675,7 +675,7 @@
     <div class="modal-content">
       <h3>Form Antar Jemput</h3>
       <p>Isi detail perjalananmu.</p>
-      
+
       <div class="form-group">
         <label>Nama Customer</label>
         <input type="text" class="modal-input" id="namaAntarJemput" placeholder="Masukkan nama..." required>
@@ -751,7 +751,7 @@
     <div class="modal-content">
       <h3>Form Nemenin</h3>
       <p>Isi detail untuk menemani kegiatanmu.</p>
-      
+
       <div class="form-group">
         <label>Nama Kamu</label>
         <input type="text" class="modal-input" id="namaNemenin" placeholder="Masukkan nama..." required>
@@ -809,7 +809,7 @@
     <div class="modal-content">
       <h3>Form Trip</h3>
       <p>Rencanakan perjalanan impianmu.</p>
-      
+
       <div class="form-group">
         <label>Nama Kamu</label>
         <input type="text" class="modal-input" id="namaTrip" placeholder="Masukkan nama..." required>
@@ -877,7 +877,7 @@
     <div class="modal-content">
       <h3>Form Travel Antar Kota</h3>
       <p>Isi detail perjalanan antar kotamu.</p>
-      
+
       <div class="form-group">
         <label>Nama Kamu</label>
         <input type="text" class="modal-input" id="namaTravel" placeholder="Masukkan nama..." required>
@@ -945,7 +945,7 @@
     <div class="modal-content">
       <h3>Jasa Minta Tolong</h3>
       <p>Punya request khusus? Sampaikan di sini.</p>
-      
+
       <div class="form-group">
         <label>Nama Kamu</label>
         <input type="text" class="modal-input" id="namaMintaTolong" placeholder="Masukkan nama..." required>
@@ -972,7 +972,7 @@
         </a>
         <p>Temukan Teman Cerita, Partner Sosial & Dukungan Positif Sesuai Kebutuhanmu.</p>
       </div>
-      
+
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
         <div class="footer-links">
           <h4>QUICK LINKS</h4>
@@ -1071,6 +1071,42 @@
     }
 
     // =========================================
+    // HELPER: BUKA WHATSAPP LANGSUNG (BYPASS TIKTOK)
+    // =========================================
+    const NOMOR_WA = "6285196907574";
+
+    function bukaWhatsApp(pesan) {
+      const pesanEncoded = encodeURIComponent(pesan);
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+      // URL WhatsApp standar
+      const waUrl = `https://wa.me/${NOMOR_WA}?text=${pesanEncoded}`;
+      
+      if (isMobile) {
+        // TRIK ANTI-BLANK TIKTOK: 
+        // Membuat elemen <a> secara dinamis lalu memaksa klik pada elemen tersebut.
+        // Browser in-app (terutama TikTok) menganggap ini sebagai klik pengguna asli,
+        // sehingga tidak memicu halaman kosong (about:blank).
+        const a = document.createElement('a');
+        a.href = waUrl;
+        a.target = '_blank'; // Buka di tab baru agar tidak meninggalkan halaman form
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        
+        // Simulasi klik
+        a.click();
+        
+        // Bersihkan elemen setelah beberapa saat
+        setTimeout(() => {
+          document.body.removeChild(a);
+        }, 1000);
+      } else {
+        // Desktop
+        window.open(waUrl, '_blank');
+      }
+    }
+
+    // =========================================
     // LOGIKA MODAL ANTAR JEMPUT (MULTI-TITIK)
     // =========================================
     function openAntarJemputModal() {
@@ -1129,18 +1165,16 @@
       let pesanAntar = listAntar.map((loc, i) => `  ${i+1}. ${loc}`).join('\n');
 
       const pesan = `Halo Kak, nama saya *${nama}*. Aku mau order layanan *Antar Jemput* nih.\n\n📍 *Titik Jemput:* ${jemput}\n🏁 *Titik Antar:*\n${pesanAntar}\n📅 *Tanggal:* ${tanggal}\n⏰ *Jam Jemput:* ${jam}\n🚗 *Mobil:* ${mobil}\n\n🗺️ *Rute Google Maps:*\n${linkGmaps}\n\nMohon info selanjutnya ya kak.`;
-      
-      const nomorWA = "6285196907574";
-      const urlWA = `https://wa.me/${nomorWA}?text=${encodeURIComponent(pesan)}`;
-      window.open(urlWA, '_blank');
-      
+
+      bukaWhatsApp(pesan);
+
       closeAntarJemputModal();
       document.getElementById('namaAntarJemput').value = '';
       document.getElementById('jemputAntarJemput').value = '';
       document.getElementById('tanggalAntarJemput').value = '';
       document.getElementById('jamAntarJemput').value = '';
       document.getElementById('mobilAntarJemput').value = '';
-      
+
       document.getElementById('antarAntarJemputContainer').innerHTML = `
         <div class="titik-group">
           <input type="text" class="modal-input titik-antar-jemput" placeholder="Contoh: Bandara Ngurah Rai" required>
@@ -1180,14 +1214,14 @@
 
       const jemputInputs = document.querySelectorAll('.titik-jemput');
       const antarInputs = document.querySelectorAll('.titik-antar');
-      
+
       let listJemput = [];
       let listAntar = [];
 
       jemputInputs.forEach(input => {
         if (input.value.trim() !== '') listJemput.push(input.value.trim());
       });
-      
+
       antarInputs.forEach(input => {
         if (input.value.trim() !== '') listAntar.push(input.value.trim());
       });
@@ -1217,17 +1251,15 @@
       let pesanAntar = listAntar.map((loc, i) => `  ${i+1}. ${loc}`).join('\n');
 
       const pesan = `Halo Kak, nama saya *${nama}*. Aku mau order layanan *Nemenin* nih.\n\n📍 *Titik Jemput:*\n${pesanJemput}\n\n🏁 *Titik Antar:*\n${pesanAntar}\n\n📅 *Tanggal:* ${tanggal}\n⏰ *Jam Jemput:* ${jamJemput}\n⏰ *Jam Pulang:* ${jamPulang}\n\n🗺️ *Rute Google Maps:*\n${linkGmaps}\n\nMohon info selanjutnya ya kak.`;
-      
-      const nomorWA = "6285196907574";
-      const urlWA = `https://wa.me/${nomorWA}?text=${encodeURIComponent(pesan)}`;
-      window.open(urlWA, '_blank');
-      
+
+      bukaWhatsApp(pesan);
+
       closeNemeninModal();
       document.getElementById('namaNemenin').value = '';
       document.getElementById('tanggalNemenin').value = '';
       document.getElementById('jamJemputNemenin').value = '';
       document.getElementById('jamPulangNemenin').value = '';
-      
+
       document.getElementById('jemputContainer').innerHTML = `
         <div class="titik-group">
           <input type="text" class="modal-input titik-jemput" placeholder="Contoh: Stasiun Sudirman" required>
@@ -1277,11 +1309,9 @@
       }
 
       const pesan = `Halo Kak, nama saya *${nama}*. Aku mau tanya-tanya tentang paket *Trip* nih.\n\n📍 *Destinasi Utama:* ${destinasiUtama}\n🗺️ *Detail Destinasi:* ${detailDestinasi}\n🗓️ *Tipe Trip:* ${tipeTrip}\n📅 *Tanggal Mulai:* ${tglMulai}\n📅 *Tanggal Berakhir:* ${tglAkhir}\n👥 *Jumlah Orang:* ${jumlahOrang} orang\n📝 *Rencana/Itinerary:* ${itinerary}\n\nMohon info lebih lanjut ya kak.`;
-      
-      const nomorWA = "6285196907574";
-      const urlWA = `https://wa.me/${nomorWA}?text=${encodeURIComponent(pesan)}`;
-      window.open(urlWA, '_blank');
-      
+
+      bukaWhatsApp(pesan);
+
       closeTripModal();
       document.getElementById('namaTrip').value = '';
       document.getElementById('destinasiTrip').value = '';
@@ -1346,11 +1376,9 @@
       }
 
       const pesan = `Halo Kak, nama saya *${nama}*. Aku mau order layanan *Travel Antar Kota* nih.\n\n🛣️ *Rute:* ${rute}\n📅 *Tanggal Jemput:* ${tanggal}\n⏰ *Waktu Jemput:* ${waktu}\n👥 *Jumlah Orang:* ${jumlahOrang} orang\n📍 *Titik Jemput:* ${jemput}\n🏁 *Titik Antar:* ${antar}\n\n🗺️ *Rute Google Maps:*\n${linkGmaps}${catatanTambahan}\n\nMohon info selanjutnya ya kak.`;
-      
-      const nomorWA = "6285196907574";
-      const urlWA = `https://wa.me/${nomorWA}?text=${encodeURIComponent(pesan)}`;
-      window.open(urlWA, '_blank');
-      
+
+      bukaWhatsApp(pesan);
+
       closeTravelModal();
       document.getElementById('namaTravel').value = '';
       document.getElementById('ruteTravel').value = '';
@@ -1382,11 +1410,9 @@
       }
 
       const pesan = `Halo Kak, nama saya *${nama}*. Aku mau request *Jasa Minta Tolong* nih.\n\n📝 *Request:* ${request}\n\nMohon info lebih lanjut ya kak.`;
-      
-      const nomorWA = "6285196907574";
-      const urlWA = `https://wa.me/${nomorWA}?text=${encodeURIComponent(pesan)}`;
-      window.open(urlWA, '_blank');
-      
+
+      bukaWhatsApp(pesan);
+
       closeMintaTolongModal();
       document.getElementById('namaMintaTolong').value = '';
       document.getElementById('requestMintaTolong').value = '';
