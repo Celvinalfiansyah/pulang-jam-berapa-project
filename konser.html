@@ -576,6 +576,7 @@
 
   <script>
     let currentConcert = {};
+    const NOMOR_WA = "6285196907574";
 
     function openModal(namaKonser, tanggal, lokasi) {
       currentConcert = { namaKonser, tanggal, lokasi };
@@ -587,6 +588,31 @@
 
     function closeModal() {
       document.getElementById('modalPilihan').classList.remove('active');
+    }
+
+    // =========================================
+    // HELPER: BUKA WHATSAPP LANGSUNG (BYPASS TIKTOK)
+    // =========================================
+    function bukaWhatsApp(pesan) {
+      const pesanEncoded = encodeURIComponent(pesan);
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+      const waUrl = `https://wa.me/${NOMOR_WA}?text=${pesanEncoded}`;
+      
+      if (isMobile) {
+        // Trik Anti-Blank TikTok: Buat elemen <a> dinamis & klik otomatis
+        const a = document.createElement('a');
+        a.href = waUrl;
+        a.target = '_blank';
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        
+        setTimeout(() => {
+          document.body.removeChild(a);
+        }, 1000);
+      } else {
+        window.open(waUrl, '_blank');
+      }
     }
 
     function kirimKeWA() {
@@ -601,9 +627,9 @@
 
       const pesan = `Halo Kak, aku mau order antar jemput konser untuk:\n\n🎤 *Konser:* ${currentConcert.namaKonser}\n📅 *Tanggal:* ${currentConcert.tanggal}\n📍 *Lokasi:* ${currentConcert.lokasi}\n\n🎟️ *Tipe Tiket:* ${tipe}\n🚗 *Lokasi Jemput:* ${lokasiJemput}\n👥 *Jumlah Orang:* ${jumlahOrang} orang\n\nMohon info lanjut dan pricenya ya kak.`;
       
-      const nomorWA = "6285196907574";
-      const urlWA = `https://wa.me/${nomorWA}?text=${encodeURIComponent(pesan)}`;
-      window.open(urlWA, '_blank');
+      // Panggil helper yang baru
+      bukaWhatsApp(pesan);
+      
       closeModal();
     }
 
