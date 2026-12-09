@@ -222,17 +222,20 @@
     .btn-modal-submit:active { transform: scale(0.95); }
 
     /* =========================================
-       6. FOOTER
+       6. FOOTER (DIPERBAIKI UNTUK MOBILE)
        ========================================= */
     .site-footer {
       background-color: #050505; border-top: 1px solid #1f1f1f;
       padding: 60px 0 20px 0; margin-top: 40px;
     }
+    
+    /* Layout Default Desktop */
     .footer-content {
       display: grid; 
       grid-template-columns: 1.5fr 2fr; 
       gap: 40px; 
       margin-bottom: 40px;
+      align-items: start;
     }
     .footer-brand p { color: #888888; font-size: 0.95rem; max-width: 320px; margin-top: 12px; }
     
@@ -260,7 +263,7 @@
     .footer-legal { display: flex; gap: 24px; }
     .footer-legal a { color: #666666; transition: color 0.2s; }
     .footer-legal a:hover { color: #e81c7a; }
-    .logo-img-footer { height: 70px; width: auto; object-fit: contain; filter: brightness(0) invert(1); }
+    .logo-img-footer { height: 60px; width: auto; object-fit: contain; filter: brightness(0) invert(1); }
 
     /* =========================================
        7. ANIMASI SCROLL REVEAL
@@ -284,8 +287,25 @@
        8. MEDIA QUERIES
        ========================================= */
     @media (max-width: 900px) {
-      .footer-content { grid-template-columns: 1fr; gap: 32px; }
+      /* PERBAIKAN FOOTER DI TABLET & HP */
+      .footer-content { 
+        grid-template-columns: 1fr; /* Ubah jadi 1 kolom ke bawah */
+        gap: 32px; 
+      }
+      .footer-brand { 
+        display: block; /* Kembalikan ke block agar teks tidak menabrak */
+      }
+      .footer-brand p {
+        margin-top: 16px;
+        max-width: 100%;
+      }
+      .footer-links-wrapper {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        width: 100%;
+      }
     }
+
     @media (max-width: 768px) {
       .hamburger { display: flex; }
       .nav-links {
