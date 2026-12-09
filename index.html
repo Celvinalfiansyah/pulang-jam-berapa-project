@@ -279,7 +279,6 @@
       transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
       max-height: 90vh; overflow-y: auto;
     }
-    /* Animasi saat modal aktif */
     .modal-overlay.active .modal-content { 
       transform: translateY(0); 
       opacity: 1; 
@@ -351,37 +350,33 @@
       background-color: #050505; border-top: 1px solid #1f1f1f;
       padding: 60px 0 20px 0; margin-top: 60px;
     }
+    
+    /* Layout Default Desktop */
     .footer-content {
-      display: grid; grid-template-columns: 2fr 1fr 1fr;
-      gap: 40px; margin-bottom: 40px;
+      display: grid; 
+      grid-template-columns: 1.5fr 2fr; /* Kiri 1.5 porsi, Kanan 2 porsi */
+      gap: 40px; 
+      margin-bottom: 40px;
+      align-items: start;
     }
     .footer-brand p { color: #888888; font-size: 0.95rem; max-width: 320px; margin-top: 12px; }
+    
+    .footer-links-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr; /* Dibagi jadi 2 kolom link */
+      gap: 20px;
+    }
+    
     .footer-links h4 { color: #ffffff; font-size: 0.85rem; font-weight: 700; margin-bottom: 20px; }
     .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
     .footer-links a { color: #888888; font-size: 0.9rem; transition: color 0.2s; }
     .footer-links a:hover { color: #e81c7a; }
-
-    .coverage-area {
-      border-top: 1px solid #1f1f1f;
-      padding: 30px 0;
-      margin-bottom: 20px;
-    }
-    .coverage-title {
-      color: #ffffff; font-size: 0.85rem; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 1px;
-      margin-bottom: 20px;
-    }
-    .coverage-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 12px 20px;
-    }
-    .coverage-item {
-      display: flex; align-items: center; gap: 10px;
-      color: #cccccc; font-size: 0.95rem;
-    }
-    .coverage-item svg {
-      width: 18px; height: 18px; stroke: #e81c7a; stroke-width: 2; fill: none;
-    }
+    
+    .coverage-area { border-top: 1px solid #1f1f1f; padding: 30px 0; margin-bottom: 20px; }
+    .coverage-title { color: #ffffff; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; }
+    .coverage-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px 20px; }
+    .coverage-item { display: flex; align-items: center; gap: 10px; color: #cccccc; font-size: 0.95rem; }
+    .coverage-item svg { width: 18px; height: 18px; stroke: #e81c7a; stroke-width: 2; fill: none; }
 
     .footer-bottom {
       display: flex; justify-content: space-between; align-items: center;
@@ -391,7 +386,7 @@
     .footer-legal a { color: #666666; transition: color 0.2s; }
     .footer-legal a:hover { color: #e81c7a; }
     .logo-img-footer {
-      height: 70px; width: auto; object-fit: contain;
+      height: 60px; width: auto; object-fit: contain;
       filter: brightness(0) invert(1);
     }
 
@@ -407,7 +402,6 @@
       opacity: 1;
       transform: translateY(0);
     }
-    /* Delay untuk efek berurutan */
     .reveal-delay-1 { transition-delay: 0.1s; }
     .reveal-delay-2 { transition-delay: 0.2s; }
     .reveal-delay-3 { transition-delay: 0.3s; }
@@ -421,9 +415,32 @@
     @media (max-width: 1024px) {
       .quick-menu { grid-template-columns: repeat(3, 1fr); }
     }
+    
+    /* --- LAYOUT TABLET & HP --- */
     @media (max-width: 900px) {
       .grid-3 { grid-template-columns: 1fr; }
-      .footer-content { grid-template-columns: 1fr; gap: 32px; }
+      
+      /* PERBAIKAN FOOTER DI HP/TABLET */
+      .footer-content { 
+        grid-template-columns: 1fr; /* Ubah jadi 1 kolom (bertumpuk ke bawah) */
+        gap: 32px; 
+      }
+      
+      /* Kembalikan .footer-brand ke display normal (bukan flex) agar tidak tabrakan */
+      .footer-brand {
+        display: block; 
+      }
+      .footer-brand p {
+        margin-top: 16px; /* Jarak teks dari logo */
+        max-width: 100%;
+      }
+
+      /* Link di footer tetap 2 kolom agar rapi di HP */
+      .footer-links-wrapper {
+        grid-template-columns: 1fr 1fr; 
+        gap: 20px;
+        width: 100%;
+      }
     }
 
     @media (max-width: 768px) {
@@ -455,6 +472,9 @@
       .logo-img { height: 50px; }
       .input-row { flex-direction: column; gap: 16px; }
       .coverage-grid { grid-template-columns: 1fr; }
+      
+      .logo-img-footer { height: 45px; } /* Logo footer lebih kecil di HP */
+      .footer-links ul { gap: 10px; } /* Jarak link footer lebih rapat */
     }
   </style>
 </head>
@@ -998,6 +1018,8 @@
   <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container footer-content">
+      
+      <!-- Kiri: Brand -->
       <div class="footer-brand">
         <a href="/index.html" class="logo" style="margin-bottom: 16px;">
           <img src="/img/Pulangjamberapa.png" alt="PulangJamBerapa.id" class="logo-img-footer" />
@@ -1005,7 +1027,8 @@
         <p>Temukan Teman Cerita, Partner Sosial & Dukungan Positif Sesuai Kebutuhanmu.</p>
       </div>
 
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
+      <!-- Kanan: Quick Links -->
+      <div class="footer-links-wrapper">
         <div class="footer-links">
           <h4>QUICK LINKS</h4>
           <ul>
@@ -1027,6 +1050,7 @@
       </div>
     </div>
 
+    <!-- COVERAGE AREA -->
     <div class="container coverage-area">
       <div class="coverage-title">OUR SERVICE COVERAGE</div>
       <div class="coverage-grid">
@@ -1111,12 +1135,11 @@
         entries.forEach(entry => {
           if (entry.isIntersecting) {
             entry.target.classList.add('active');
-            // Hapus observer setelah muncul agar tidak berulang
             observer.unobserve(entry.target);
           }
         });
       }, {
-        threshold: 0.15 // Muncul saat 15% elemen terlihat
+        threshold: 0.15
       });
 
       reveals.forEach(reveal => {
