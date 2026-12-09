@@ -257,24 +257,33 @@
     .faq-item p { padding: 0 24px 20px 24px; color: #9a9aa2; font-size: 0.95rem; line-height: 1.6; }
 
     /* =========================================
-       6. MODAL FORM
+       6. MODAL FORM (Animasi Slide In/Out)
        ========================================= */
     .modal-overlay {
       position: fixed; top: 0; left: 0; width: 100%; height: 100%;
       background: rgba(0,0,0,0.85); backdrop-filter: blur(5px);
       z-index: 2000; display: none; align-items: center; justify-content: center;
-      opacity: 0; transition: opacity 0.3s ease;
+      opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease;
     }
-    .modal-overlay.active { display: flex; opacity: 1; }
+    .modal-overlay.active { 
+      display: flex; 
+      opacity: 1; 
+      visibility: visible; 
+    }
 
     .modal-content {
       background: #121214; border: 1px solid #333;
       border-radius: 16px; padding: 30px; width: 90%; max-width: 450px;
       box-shadow: 0 20px 50px rgba(0,0,0,0.8);
-      transform: translateY(20px); transition: transform 0.3s ease;
+      transform: translateY(50px); opacity: 0;
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
       max-height: 90vh; overflow-y: auto;
     }
-    .modal-overlay.active .modal-content { transform: translateY(0); }
+    /* Animasi saat modal aktif */
+    .modal-overlay.active .modal-content { 
+      transform: translateY(0); 
+      opacity: 1; 
+    }
 
     .modal-content h3 { color: #fff; font-size: 1.5rem; margin-bottom: 5px; text-align: center; }
     .modal-content p { color: #888; font-size: 0.9rem; text-align: center; margin-bottom: 20px; }
@@ -387,7 +396,27 @@
     }
 
     /* =========================================
-       8. MEDIA QUERIES
+       8. ANIMASI SCROLL (REVEAL)
+       ========================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* Delay untuk efek berurutan */
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+    .reveal-delay-6 { transition-delay: 0.6s; }
+
+    /* =========================================
+       9. MEDIA QUERIES
        ========================================= */
     @media (max-width: 1024px) {
       .quick-menu { grid-template-columns: repeat(3, 1fr); }
@@ -531,7 +560,7 @@
 
   <main>
     <!-- 6 QUICK MENU -->
-    <section class="quick-menu">
+    <section class="quick-menu reveal">
       <button onclick="openAntarJemputModal()" class="quick-card" style="font-family: inherit;">
         <div class="quick-icon">
           <svg viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"></path><circle cx="7" cy="17" r="2"></circle><path d="M9 17h6"></path><circle cx="17" cy="17" r="2"></circle></svg>
@@ -583,7 +612,7 @@
 
     <div class="container">
       <!-- STATISTIK -->
-      <section class="stats-banner">
+      <section class="stats-banner reveal">
         <div class="stat-pill">
           <h2>2.484+</h2>
           <p>Pengunjung</p>
@@ -595,39 +624,39 @@
       </section>
 
       <!-- GALERI FOTO -->
-      <section class="gallery-strip">
-        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=300&q=80" class="gallery-item" alt="Talent 1" />
-        <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=300&q=80" class="gallery-item" alt="Talent 2" />
-        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&q=80" class="gallery-item" alt="Talent 3" />
-        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&q=80" class="gallery-item" alt="Talent 4" />
-        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=300&q=80" class="gallery-item" alt="Talent 5" />
-        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=300&q=80" class="gallery-item" alt="Talent 6" />
-        <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=300&q=80" class="gallery-item" alt="Talent 7" />
+      <section class="gallery-strip reveal">
+        <img src="/img/talent1.jpeg" class="gallery-item" alt="Talent 1" />
+        <img src="/img/talent2.jpeg" class="gallery-item" alt="Talent 2" />
+        <img src="/img/talent3.jpeg" class="gallery-item" alt="Talent 3" />
+        <img src="/img/talent4.jpg" class="gallery-item" alt="Talent 4" />
+        <img src="/img/talent5.jpg" class="gallery-item" alt="Talent 5" />
+        <img src="/img/talent6.jpg" class="gallery-item" alt="Talent 6" />
+        <img src="/img/talent7.jpg" class="gallery-item" alt="Talent 7" />
       </section>
 
       <!-- CARA SEWA (3 LANGKAH) -->
-      <section>
+      <section class="reveal">
         <div class="center-title">
           <h2>Partner Sosial, Personal dan<br><span>Transportasi</span></h2>
           <p>Jasa kami sesuai kebutuhanmu.</p>
         </div>
 
         <div class="grid-3" style="margin-bottom: 60px;">
-          <div class="card">
+          <div class="card reveal-delay-1">
             <div class="quick-icon" style="margin: 0 auto 16px auto;">
               <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
             </div>
             <h3 style="margin-bottom:8px; color:#ffffff;">Pilih partner yang cocok</h3>
             <p style="color:#888888; font-size:0.9rem;">Pilih talent berdasarkan personality, karakter, vibe, dan layanan yang tersedia.</p>
           </div>
-          <div class="card">
+          <div class="card reveal-delay-2">
             <div class="quick-icon" style="margin: 0 auto 16px auto;">
               <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
             </div>
             <h3 style="margin-bottom:8px; color:#ffffff;">Pilih sesi sesuai kebutuhan</h3>
             <p style="color:#888888; font-size:0.9rem;">Melalui chatting, voice call, video call atau waktu bersama secara langsung.</p>
           </div>
-          <div class="card">
+          <div class="card reveal-delay-3">
             <div class="quick-icon" style="margin: 0 auto 16px auto;">
               <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
             </div>
@@ -638,30 +667,30 @@
       </section>
 
       <!-- FAQ SECTION -->
-      <section>
+      <section class="reveal">
         <div class="center-title">
           <h2>Masih bingung?</h2>
           <p>Beberapa hal yang sering ditanyakan.</p>
         </div>
 
         <div class="faq-container">
-          <details class="faq-item" open>
+          <details class="faq-item reveal-delay-1" open>
             <summary>Apa itu PulangJamBerapa.id?</summary>
             <p>Kami adalah layanan jasa profesional yang menyediakan sesi online dan offline dengan fokus pada emotional support sebagai teman & partner sosial untuk kebutuhan tertentu.</p>
           </details>
-          <details class="faq-item">
+          <details class="faq-item reveal-delay-2">
             <summary>Apa perbedaan layanan Online dan Offline?</summary>
             <p>Layanan Online dilakukan tanpa pertemuan langsung (chat, voice, video call). Layanan Offline dilakukan melalui pertemuan langsung sesuai area dan ketersediaan talent.</p>
           </details>
-          <details class="faq-item">
+          <details class="faq-item reveal-delay-3">
             <summary>Bagaimana cara order?</summary>
             <p>Pilih talent dan layanan yang kamu inginkan, lalu hubungi Admin kami untuk melanjutkan pemesanan.</p>
           </details>
-          <details class="faq-item">
+          <details class="faq-item reveal-delay-4">
             <summary>Bagaimana pembayaran dilakukan?</summary>
             <p>Setelah sesi dikonfirmasi oleh Admin dan talent, pembayaran dilakukan melalui QRIS resmi sesuai total tarif.</p>
           </details>
-          <details class="faq-item">
+          <details class="faq-item reveal-delay-5">
             <summary>Apakah saya bisa memilih talent sendiri?</summary>
             <p>Ya. Kamu bisa melihat profil talent dan memilih berdasarkan personality, vibe, serta layanan yang tersedia.</p>
           </details>
@@ -686,7 +715,6 @@
         <input type="text" class="modal-input" id="jemputAntarJemput" placeholder="Contoh: Stasiun Banyuwangi" required>
       </div>
 
-      <!-- TITIK ANTAR (MULTI-TITIK) -->
       <div class="form-group">
         <label>Titik Antar (Tujuan)</label>
         <div id="antarAntarJemputContainer">
@@ -697,7 +725,6 @@
         <button type="button" class="btn-add-titik" onclick="addTitikAntarJemput()">+ Tambah Titik Antar</button>
       </div>
 
-      <!-- TANGGAL, JAM, DAN JUMLAH ORANG -->
       <div class="input-row">
         <div class="form-group">
           <label>Tanggal Jemput</label>
@@ -718,10 +745,7 @@
         <label>Pilih Kendaraan</label>
         <select class="modal-select" id="mobilAntarJemput" required>
           <option value="" disabled selected>-- Pilih Mobil --</option>
-          
-          <!-- OPSI MOBIL BEBAS DITAMBAHKAN DI SINI -->
-          <option value="Mobil Bebas">Mobil Bebas (Terserah)</option>
-          
+          <option value="Mobil Bebas">Mobil Bebas (Terserah Admin)</option>
           <optgroup label="Unit 2">
             <option value="BMW M3 (Only Jakarta)">BMW M3 (Only Jakarta)</option>
             <option value="BMW F30 (Only Yogya)">BMW F30 (Only Yogya)</option>
@@ -756,7 +780,7 @@
     </div>
   </div>
 
-  <!-- MODAL NEMENIN (Dengan Fitur Multi-Titik & Gmaps) -->
+  <!-- MODAL NEMENIN -->
   <div class="modal-overlay" id="modalNemenin">
     <div class="modal-content">
       <h3>Form Nemenin</h3>
@@ -767,7 +791,6 @@
         <input type="text" class="modal-input" id="namaNemenin" placeholder="Masukkan nama..." required>
       </div>
 
-      <!-- TITIK JEMPUT -->
       <div class="form-group">
         <label>Titik Jemput (Bisa lebih dari 1)</label>
         <div id="jemputContainer">
@@ -778,7 +801,6 @@
         <button type="button" class="btn-add-titik" onclick="addTitik('jemput')">+ Tambah Titik Jemput</button>
       </div>
 
-      <!-- TITIK ANTAR -->
       <div class="form-group">
         <label>Titik Antar (Bisa lebih dari 1)</label>
         <div id="antarContainer">
@@ -1005,7 +1027,6 @@
       </div>
     </div>
 
-    <!-- COVERAGE AREA -->
     <div class="container coverage-area">
       <div class="coverage-title">OUR SERVICE COVERAGE</div>
       <div class="coverage-grid">
@@ -1081,6 +1102,29 @@
     }
 
     // =========================================
+    // ANIMASI SCROLL REVEAL (Intersection Observer)
+    // =========================================
+    document.addEventListener('DOMContentLoaded', () => {
+      const reveals = document.querySelectorAll('.reveal');
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            // Hapus observer setelah muncul agar tidak berulang
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.15 // Muncul saat 15% elemen terlihat
+      });
+
+      reveals.forEach(reveal => {
+        observer.observe(reveal);
+      });
+    });
+
+    // =========================================
     // HELPER: BUKA WHATSAPP LANGSUNG (BYPASS TIKTOK)
     // =========================================
     const NOMOR_WA = "6285196907574";
@@ -1088,36 +1132,23 @@
     function bukaWhatsApp(pesan) {
       const pesanEncoded = encodeURIComponent(pesan);
       const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-
-      // URL WhatsApp standar
       const waUrl = `https://wa.me/${NOMOR_WA}?text=${pesanEncoded}`;
       
       if (isMobile) {
-        // TRIK ANTI-BLANK TIKTOK: 
-        // Membuat elemen <a> secara dinamis lalu memaksa klik pada elemen tersebut.
-        // Browser in-app (terutama TikTok) menganggap ini sebagai klik pengguna asli,
-        // sehingga tidak memicu halaman kosong (about:blank).
         const a = document.createElement('a');
         a.href = waUrl;
-        a.target = '_blank'; // Buka di tab baru agar tidak meninggalkan halaman form
+        a.target = '_blank';
         a.style.display = 'none';
         document.body.appendChild(a);
-        
-        // Simulasi klik
         a.click();
-        
-        // Bersihkan elemen setelah beberapa saat
-        setTimeout(() => {
-          document.body.removeChild(a);
-        }, 1000);
+        setTimeout(() => document.body.removeChild(a), 1000);
       } else {
-        // Desktop
         window.open(waUrl, '_blank');
       }
     }
 
     // =========================================
-    // LOGIKA MODAL ANTAR JEMPUT (MULTI-TITIK)
+    // LOGIKA MODAL ANTAR JEMPUT
     // =========================================
     function openAntarJemputModal() {
       document.getElementById('modalAntarJemput').classList.add('active');
@@ -1146,7 +1177,6 @@
       const tanggal = document.getElementById('tanggalAntarJemput').value;
       const jam = document.getElementById('jamAntarJemput').value;
       const mobil = document.getElementById('mobilAntarJemput').value;
-      // AMBIL NILAI JUMLAH ORANG
       const jumlahOrang = document.getElementById('jumlahOrangAntarJemput').value;
 
       const antarInputs = document.querySelectorAll('.titik-antar-jemput');
@@ -1176,7 +1206,6 @@
 
       let pesanAntar = listAntar.map((loc, i) => `  ${i+1}. ${loc}`).join('\n');
 
-      // PESAN DIPERBARUI DENGAN JUMLAH ORANG
       const pesan = `Halo Kak, nama saya *${nama}*. Aku mau order layanan *Antar Jemput* nih.\n\n📍 *Titik Jemput:* ${jemput}\n🏁 *Titik Antar:*\n${pesanAntar}\n📅 *Tanggal:* ${tanggal}\n⏰ *Jam Jemput:* ${jam}\n👥 *Jumlah Orang:* ${jumlahOrang} orang\n🚗 *Mobil:* ${mobil}\n\n🗺️ *Rute Google Maps:*\n${linkGmaps}\n\nMohon info selanjutnya ya kak.`;
 
       bukaWhatsApp(pesan);
@@ -1186,7 +1215,7 @@
       document.getElementById('jemputAntarJemput').value = '';
       document.getElementById('tanggalAntarJemput').value = '';
       document.getElementById('jamAntarJemput').value = '';
-      document.getElementById('jumlahOrangAntarJemput').value = ''; // Reset jumlah orang
+      document.getElementById('jumlahOrangAntarJemput').value = '';
       document.getElementById('mobilAntarJemput').value = '';
 
       document.getElementById('antarAntarJemputContainer').innerHTML = `
@@ -1197,7 +1226,7 @@
     }
 
     // =========================================
-    // LOGIKA MODAL NEMENIN & MULTI-TITIK
+    // LOGIKA MODAL NEMENIN
     // =========================================
     function openNemeninModal() {
       document.getElementById('modalNemenin').classList.add('active');

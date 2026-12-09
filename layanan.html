@@ -6,18 +6,25 @@
   <title>Layanan — PulangJamBerapa.id</title>
   
   <style>
-    /* RESET & BASE */
+    /* =========================================
+       1. RESET & BASE
+       ========================================= */
     * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: 'Segoe UI', system-ui, sans-serif;
       background: #0b0b0d;
       color: #e8e8ea;
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
     a { color: inherit; text-decoration: none; }
     .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
 
-    /* NAVBAR */
+    /* =========================================
+       2. NAVBAR
+       ========================================= */
     .navbar { background: #000000; border-bottom: 1px solid #1f1f1f; position: sticky; top: 0; z-index: 1000; height: 80px; display: flex; align-items: center; }
     .nav-inner { display: flex; justify-content: space-between; align-items: center; width: 100%; }
     .logo { display: flex; align-items: center; z-index: 1001; }
@@ -27,55 +34,95 @@
     .nav-links a:hover, .nav-links a.active { color: #ffffff; }
     .btn-nav { background: #e81c7a; color: #ffffff; padding: 12px 28px; border-radius: 30px; font-weight: 700; font-size: 0.9rem; transition: all 0.2s; white-space: nowrap; }
     .btn-nav:hover { background: #c91566; transform: translateY(-1px); }
+    .btn-nav:active { transform: scale(0.95); }
     .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; z-index: 1001; }
     .hamburger span { width: 25px; height: 3px; background: #fff; border-radius: 3px; transition: all 0.3s; }
 
-    /* PAGE HEADER */
-    .page-header { text-align: center; padding: 60px 20px 40px; background: radial-gradient(ellipse at top, #1a1a1a 0%, #0b0b0d 70%); border-bottom: 1px solid #1a1a1a; }
-    .page-header h1 { font-size: clamp(2rem, 5vw, 3rem); color: #fff; font-weight: 800; margin-bottom: 10px; }
-    .page-header p { color: #888; font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+    /* =========================================
+       3. HERO SECTION (HEADER DENGAN GAMBAR)
+       ========================================= */
+    .hero-section {
+      position: relative;
+      width: 100%;
+      padding: 100px 20px 80px;
+      text-align: center;
+      background: #000;
+      overflow: hidden;
+    }
+    .hero-section::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-image: url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&w=2000&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+      filter: grayscale(100%) brightness(0.3) contrast(1.2);
+      z-index: 1;
+    }
+    .hero-section::after {
+      content: "";
+      position: absolute;
+      bottom: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(11,11,13,1) 100%);
+      z-index: 2;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .hero-content h1 { font-size: clamp(2.5rem, 6vw, 4rem); color: #fff; font-weight: 800; margin-bottom: 15px; letter-spacing: -1px; }
+    .hero-content p { color: #cccccc; font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
 
-    /* CONTENT */
-    .content-section { padding: 50px 0; }
+    /* =========================================
+       4. KONTEN LAYANAN
+       ========================================= */
+    .content-section { padding: 40px 0 80px; position: relative; z-index: 10; margin-top: -30px; }
     
-    .service-list { display: flex; flex-direction: column; gap: 24px; }
+    .service-list { display: flex; flex-direction: column; gap: 20px; }
     
     .service-item {
       display: flex; gap: 24px; background: #121214; border: 1px solid #26262a;
       border-radius: 16px; overflow: hidden; padding: 20px;
-      transition: all 0.3s ease; cursor: pointer;
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s, box-shadow 0.3s; 
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
     }
-    .service-item:hover { border-color: #e81c7a; transform: translateX(5px); }
+    .service-item:hover { border-color: #e81c7a; transform: translateX(8px); box-shadow: 0 15px 30px rgba(232, 28, 122, 0.1); }
+    .service-item:active { transform: scale(0.98); }
     
     .service-image {
-      width: 200px; height: 150px; flex-shrink: 0;
+      width: 220px; height: 150px; flex-shrink: 0;
       border-radius: 12px; background-size: cover; background-position: center;
-      filter: grayscale(100%); transition: filter 0.3s;
+      filter: grayscale(100%); transition: filter 0.3s, transform 0.3s;
     }
-    .service-item:hover .service-image { filter: grayscale(0%); }
+    .service-item:hover .service-image { filter: grayscale(0%); transform: scale(1.02); }
 
-    .service-info h3 { color: #fff; font-size: 1.3rem; margin-bottom: 8px; }
-    .service-info p { color: #aaa; font-size: 0.95rem; line-height: 1.6; }
+    .service-info { display: flex; flex-direction: column; justify-content: center; }
+    .service-info h3 { color: #fff; font-size: 1.4rem; margin-bottom: 8px; font-weight: 700; }
+    .service-info p { color: #aaa; font-size: 0.95rem; line-height: 1.6; max-width: 600px; }
 
     /* =========================================
-       MODAL FORM
+       5. MODAL FORM (Animasi Slide In/Out)
        ========================================= */
     .modal-overlay {
       position: fixed; top: 0; left: 0; width: 100%; height: 100%;
       background: rgba(0,0,0,0.85); backdrop-filter: blur(5px);
       z-index: 2000; display: none; align-items: center; justify-content: center;
-      opacity: 0; transition: opacity 0.3s ease;
+      opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease;
     }
-    .modal-overlay.active { display: flex; opacity: 1; }
+    .modal-overlay.active { display: flex; opacity: 1; visibility: visible; }
 
     .modal-content {
       background: #121214; border: 1px solid #333;
       border-radius: 16px; padding: 30px; width: 90%; max-width: 450px;
       box-shadow: 0 20px 50px rgba(0,0,0,0.8);
-      transform: translateY(20px); transition: transform 0.3s ease;
+      transform: translateY(50px); opacity: 0;
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
       max-height: 90vh; overflow-y: auto;
     }
-    .modal-overlay.active .modal-content { transform: translateY(0); }
+    .modal-overlay.active .modal-content { transform: translateY(0); opacity: 1; }
 
     .modal-content h3 { color: #fff; font-size: 1.5rem; margin-bottom: 5px; text-align: center; }
     .modal-content p { color: #888; font-size: 0.9rem; text-align: center; margin-bottom: 20px; }
@@ -106,11 +153,13 @@
       background: transparent; color: #fff; border: 1px solid #444; cursor: pointer; transition: 0.2s;
     }
     .btn-modal-close:hover { background: #26262a; }
+    .btn-modal-close:active { transform: scale(0.95); }
     .btn-modal-submit {
       flex: 1; padding: 14px; border-radius: 8px; font-weight: 700; font-family: inherit;
       background: #e81c7a; color: #ffffff; border: none; cursor: pointer; transition: 0.2s;
     }
     .btn-modal-submit:hover { background: #c91566; }
+    .btn-modal-submit:active { transform: scale(0.95); }
 
     .catatan-text { font-size: 0.75rem; color: #666; margin-top: 8px; line-height: 1.4; }
 
@@ -123,7 +172,9 @@
     }
     .btn-add-titik:hover { border-color: #fff; color: #fff; }
 
-    /* FOOTER */
+    /* =========================================
+       6. FOOTER
+       ========================================= */
     .site-footer { background-color: #050505; border-top: 1px solid #1f1f1f; padding: 60px 0 20px 0; margin-top: 60px; }
     .footer-content { display: grid; grid-template-columns: 1.5fr 2fr; gap: 40px; margin-bottom: 40px; }
     .footer-brand p { color: #888888; font-size: 0.95rem; max-width: 320px; margin-top: 12px; }
@@ -143,6 +194,28 @@
     .footer-legal a:hover { color: #e81c7a; }
     .logo-img-footer { height: 70px; width: auto; object-fit: contain; filter: brightness(0) invert(1); }
 
+    /* =========================================
+       7. ANIMASI SCROLL REVEAL
+       ========================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+    .reveal-delay-6 { transition-delay: 0.6s; }
+
+    /* =========================================
+       8. MEDIA QUERIES
+       ========================================= */
     @media (max-width: 900px) {
       .footer-content { grid-template-columns: 1fr; gap: 32px; }
     }
@@ -151,8 +224,9 @@
       .nav-links { position: absolute; top: 80px; left: 0; width: 100%; background: #121214; flex-direction: column; padding: 20px 0; gap: 16px; border-bottom: 1px solid #333; clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); transition: clip-path 0.3s ease-in-out; }
       .nav-links.active { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
       .btn-nav { display: none; }
-      .service-item { flex-direction: column; }
+      .service-item { flex-direction: column; text-align: center; gap: 16px; }
       .service-image { width: 100%; height: 200px; }
+      .service-info p { margin: 0 auto; }
       .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
       .footer-legal { justify-content: center; }
       .input-row { flex-direction: column; gap: 16px; }
@@ -166,67 +240,68 @@
     renderNavbar();
   </script>
 
-  <section class="page-header">
-    <div class="container">
+  <!-- HERO SECTION DENGAN BACKGROUND GAMBAR -->
+  <section class="hero-section">
+    <div class="container hero-content">
       <h1>Layanan</h1>
-      <p>Find What You Need. Menampilkan 6 kategori layanan utama PJB.</p>
+      <p>Find What You Need. Menampilkan 6 kategori layanan utama PJB yang siap menemani perjalanan dan aktivitasmu.</p>
     </div>
   </section>
 
   <main class="container content-section">
     <div class="service-list">
       
-      <!-- Layanan 1: Antar Jemput (Membuka Modal) -->
-      <a href="#" onclick="event.preventDefault(); openAntarJemputModal();" class="service-item">
+      <!-- Layanan 1: Antar Jemput -->
+      <a href="#" onclick="event.preventDefault(); openAntarJemputModal();" class="service-item reveal">
         <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=80&w=600&auto=format&fit=crop');"></div>
         <div class="service-info">
           <h3>Antar Jemput</h3>
-          <p>Layanan perjalanan dalam dan luar kota dengan pilihan sharing seat maupun private.</p>
+          <p>Layanan perjalanan dalam dan luar kota dengan pilihan sharing seat maupun private. Nyaman, aman, dan tepat waktu.</p>
         </div>
       </a>
 
-      <!-- Layanan 2: Nemenin (Membuka Modal) -->
-      <a href="#" onclick="event.preventDefault(); openNemeninModal();" class="service-item">
+      <!-- Layanan 2: Nemenin -->
+      <a href="#" onclick="event.preventDefault(); openNemeninModal();" class="service-item reveal reveal-delay-1">
         <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1511895426328-dc8714191300?q=80&w=600&auto=format&fit=crop');"></div>
         <div class="service-info">
           <h3>Nemenin</h3>
-          <p>Cari teman untuk ngopi, makan, nonton, jalan-jalan, atau aktivitas lainnya.</p>
+          <p>Cari teman untuk ngopi, makan, nonton, jalan-jalan, atau sekadar menghabiskan waktu luang bersama partner aktivitas pilihanmu.</p>
         </div>
       </a>
 
-      <!-- Layanan 3: Antar Jemput Konser (Mengarah ke halaman konser.html) -->
-      <a href="/konser.html" class="service-item">
+      <!-- Layanan 3: Antar Jemput Konser -->
+      <a href="/konser.html" class="service-item reveal reveal-delay-2">
         <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1459749411175-04bf5292ceea?q=80&w=600&auto=format&fit=crop');"></div>
         <div class="service-info">
           <h3>Antar Jemput Konser</h3>
-          <p>Pilihan perjalanan menuju venue konser dengan sharing seat maupun private.</p>
+          <p>Pilihan perjalanan menuju venue konser dengan sharing seat maupun private. Nikmati konser tanpa pusing memikirkan transportasi.</p>
         </div>
       </a>
 
-      <!-- Layanan 4: Trip (Membuka Modal) -->
-      <a href="#" onclick="event.preventDefault(); openTripModal();" class="service-item">
+      <!-- Layanan 4: Trip -->
+      <a href="#" onclick="event.preventDefault(); openTripModal();" class="service-item reveal reveal-delay-3">
         <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=600&auto=format&fit=crop');"></div>
         <div class="service-info">
           <h3>Trip</h3>
-          <p>Pilihan perjalanan ke berbagai destinasi seperti Jakarta, Bandung, Banyuwangi, dan Bali.</p>
+          <p>Pilihan perjalanan ke berbagai destinasi menarik seperti Jakarta, Bandung, Banyuwangi, hingga Bali. Rencanakan liburanmu sekarang.</p>
         </div>
       </a>
 
-      <!-- Layanan 5: Travel Kota (Membuka Modal) -->
-      <a href="#" onclick="event.preventDefault(); openTravelModal();" class="service-item">
+      <!-- Layanan 5: Travel Kota -->
+      <a href="#" onclick="event.preventDefault(); openTravelModal();" class="service-item reveal reveal-delay-4">
         <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&w=600&auto=format&fit=crop');"></div>
         <div class="service-info">
           <h3>Travel Kota</h3>
-          <p>Layanan perjalanan antar kota/provinsi dengan rute tertentu dan waktu yang terjadwal.</p>
+          <p>Layanan perjalanan antar kota/provinsi dengan rute tertentu dan waktu yang terjadwal. Praktis dan efisien untuk mobilitasmu.</p>
         </div>
       </a>
 
-      <!-- Layanan 6: Jasa Minta Tolong (Membuka Modal) -->
-      <a href="#" onclick="event.preventDefault(); openMintaTolongModal();" class="service-item">
+      <!-- Layanan 6: Jasa Minta Tolong -->
+      <a href="#" onclick="event.preventDefault(); openMintaTolongModal();" class="service-item reveal reveal-delay-5">
         <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=600&auto=format&fit=crop');"></div>
         <div class="service-info">
           <h3>Jasa Minta Tolong</h3>
-          <p>Punya request khusus atau butuh bantuan di luar layanan yang tersedia? Sampaikan di sini.</p>
+          <p>Punya request khusus atau butuh bantuan di luar layanan yang tersedia? Sampaikan keinginanmu, kami akan bantu mencarikan solusinya.</p>
         </div>
       </a>
 
@@ -234,7 +309,7 @@
   </main>
 
   <!-- =========================================
-       MODAL ANTAR JEMPUT (Disalin dari Index)
+       MODAL ANTAR JEMPUT
        ========================================= -->
   <div class="modal-overlay" id="modalAntarJemput">
     <div class="modal-content">
@@ -611,14 +686,43 @@
   </footer>
 
   <!-- =========================================
-       SCRIPT MODAL & WHATSAPP
+       SCRIPT LOGIKA
        ========================================= -->
   <script>
-    const NOMOR_WA = "6285196907574";
+    // =========================================
+    // ANIMASI SCROLL REVEAL
+    // =========================================
+    document.addEventListener('DOMContentLoaded', () => {
+      const reveals = document.querySelectorAll('.reveal');
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px"
+      });
+
+      reveals.forEach(reveal => {
+        if(reveal.getBoundingClientRect().top < window.innerHeight) {
+            setTimeout(() => {
+                reveal.classList.add('active');
+            }, 100);
+        } else {
+            observer.observe(reveal);
+        }
+      });
+    });
 
     // =========================================
-    // HELPER: BUKA WHATSAPP LANGSUNG (BYPASS TIKTOK)
+    // HELPER: BUKA WHATSAPP (BYPASS TIKTOK)
     // =========================================
+    const NOMOR_WA = "6285196907574";
+
     function bukaWhatsApp(pesan) {
       const pesanEncoded = encodeURIComponent(pesan);
       const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);

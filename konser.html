@@ -57,26 +57,52 @@
       transition: all 0.2s; white-space: nowrap;
     }
     .btn-nav:hover { background: #c91566; transform: translateY(-1px); }
+    .btn-nav:active { transform: scale(0.95); }
 
     .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; z-index: 1001; }
     .hamburger span { width: 25px; height: 3px; background: #fff; border-radius: 3px; transition: all 0.3s; }
 
     /* =========================================
-       3. PAGE HEADER
+       3. HERO SECTION (HEADER DENGAN GAMBAR)
        ========================================= */
-    .page-header {
+    .hero-section {
+      position: relative;
+      width: 100%;
+      padding: 100px 20px 80px;
       text-align: center;
-      padding: 60px 20px 40px;
-      background: radial-gradient(ellipse at top, #1a1a1a 0%, #0b0b0d 70%);
-      border-bottom: 1px solid #1a1a1a;
+      background: #000;
+      overflow: hidden;
     }
-    .page-header h1 { font-size: clamp(2rem, 5vw, 3rem); color: #fff; font-weight: 800; margin-bottom: 10px; }
-    .page-header p { color: #888; font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+    .hero-section::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-image: url('https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?q=80&w=2000&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center 30%;
+      filter: grayscale(100%) brightness(0.35) contrast(1.2);
+      z-index: 1;
+    }
+    .hero-section::after {
+      content: "";
+      position: absolute;
+      bottom: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(11,11,13,1) 100%);
+      z-index: 2;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .hero-content h1 { font-size: clamp(2.5rem, 6vw, 4rem); color: #fff; font-weight: 800; margin-bottom: 15px; letter-spacing: -1px; text-shadow: 0 4px 15px rgba(0,0,0,0.9); }
+    .hero-content p { color: #eeeeee; font-size: 1.1rem; max-width: 600px; margin: 0 auto; text-shadow: 0 2px 8px rgba(0,0,0,0.9); }
 
     /* =========================================
        4. CONCERT SECTIONS
        ========================================= */
-    .concert-section { padding: 40px 0; }
+    .concert-section { padding: 20px 0 40px; position: relative; z-index: 10; margin-top: -20px; }
     
     .month-title {
       font-size: 1.8rem; color: #fff; font-weight: 800;
@@ -95,13 +121,16 @@
     .concert-card {
       background: #121214; border: 1px solid #26262a;
       border-radius: 16px; overflow: hidden;
-      transition: all 0.3s ease; display: flex; flex-direction: column;
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s, box-shadow 0.3s; 
+      display: flex; flex-direction: column;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
     }
     .concert-card:hover {
       border-color: #e81c7a;
       transform: translateY(-8px);
       box-shadow: 0 15px 30px rgba(232, 28, 122, 0.15);
     }
+    .concert-card:active { transform: scale(0.98); }
 
     .concert-image {
       position: relative; height: 180px;
@@ -135,6 +164,7 @@
       transition: all 0.2s; cursor: pointer; width: 100%; font-family: inherit;
     }
     .concert-action:hover { background: #e81c7a; color: #ffffff; border-color: #e81c7a; }
+    .concert-action:active { transform: scale(0.95); }
 
     /* =========================================
        5. MODAL (POP-UP PILIHAN)
@@ -143,17 +173,18 @@
       position: fixed; top: 0; left: 0; width: 100%; height: 100%;
       background: rgba(0,0,0,0.85); backdrop-filter: blur(5px);
       z-index: 2000; display: none; align-items: center; justify-content: center;
-      opacity: 0; transition: opacity 0.3s ease;
+      opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease;
     }
-    .modal-overlay.active { display: flex; opacity: 1; }
+    .modal-overlay.active { display: flex; opacity: 1; visibility: visible; }
 
     .modal-content {
       background: #121214; border: 1px solid #333;
       border-radius: 16px; padding: 30px; width: 90%; max-width: 420px;
       box-shadow: 0 20px 50px rgba(0,0,0,0.8);
-      transform: translateY(20px); transition: transform 0.3s ease;
+      transform: translateY(50px); opacity: 0;
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
     }
-    .modal-overlay.active .modal-content { transform: translateY(0); }
+    .modal-overlay.active .modal-content { transform: translateY(0); opacity: 1; }
 
     .modal-content h3 { color: #fff; font-size: 1.4rem; margin-bottom: 10px; text-align: center; }
     .modal-content p { color: #888; font-size: 0.95rem; text-align: center; margin-bottom: 20px; }
@@ -182,14 +213,16 @@
       background: transparent; color: #fff; border: 1px solid #444; cursor: pointer; transition: 0.2s;
     }
     .btn-modal-close:hover { background: #26262a; }
+    .btn-modal-close:active { transform: scale(0.95); }
     .btn-modal-submit {
       flex: 1; padding: 14px; border-radius: 8px; font-weight: 700; font-family: inherit;
       background: #e81c7a; color: #ffffff; border: none; cursor: pointer; transition: 0.2s;
     }
     .btn-modal-submit:hover { background: #c91566; }
+    .btn-modal-submit:active { transform: scale(0.95); }
 
     /* =========================================
-       6. FOOTER (DIPERBARUI)
+       6. FOOTER
        ========================================= */
     .site-footer {
       background-color: #050505; border-top: 1px solid #1f1f1f;
@@ -230,7 +263,25 @@
     .logo-img-footer { height: 70px; width: auto; object-fit: contain; filter: brightness(0) invert(1); }
 
     /* =========================================
-       7. MEDIA QUERIES
+       7. ANIMASI SCROLL REVEAL
+       ========================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* =========================================
+       8. MEDIA QUERIES
        ========================================= */
     @media (max-width: 900px) {
       .footer-content { grid-template-columns: 1fr; gap: 32px; }
@@ -259,10 +310,11 @@
     renderNavbar();
   </script>
 
-  <section class="page-header">
-    <div class="container">
+  <!-- HERO HEADER KONSER -->
+  <section class="hero-section">
+    <div class="container hero-content">
       <h1>Concert Season is Coming!</h1>
-      <p>Nonton konser bareng, biar kita! Cek jadwal terbaru di bawah ini.</p>
+      <p>Nonton konser bareng, biar kita! Cek jadwal terbaru di bawah ini dan pesan antar jemputmu sekarang.</p>
     </div>
   </section>
 
@@ -270,9 +322,9 @@
     
     <!-- BULAN OKTOBER -->
     <section class="concert-section">
-      <h2 class="month-title">October <span>(Expired)</span></h2>
+      <h2 class="month-title reveal">October <span>(Expired)</span></h2>
       <div class="concert-grid">
-        <div class="concert-card">
+        <div class="concert-card reveal">
           <div class="concert-image" style="background-image: url('https://images.unsplash.com/photo-1540039155732-684736882207?w=600&q=80');">
             <div class="date-badge"><span>Okt</span><strong>03</strong></div>
           </div>
@@ -283,7 +335,7 @@
           </div>
         </div>
 
-        <div class="concert-card">
+        <div class="concert-card reveal reveal-delay-1">
           <div class="concert-image" style="background-image: url('https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=600&q=80');">
             <div class="date-badge"><span>Okt</span><strong>10</strong></div>
           </div>
@@ -294,7 +346,7 @@
           </div>
         </div>
 
-        <div class="concert-card">
+        <div class="concert-card reveal reveal-delay-2">
           <div class="concert-image" style="background-image: url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=600&q=80');">
             <div class="date-badge"><span>Okt</span><strong>17</strong></div>
           </div>
@@ -305,7 +357,7 @@
           </div>
         </div>
 
-        <div class="concert-card">
+        <div class="concert-card reveal reveal-delay-3">
           <div class="concert-image" style="background-image: url('https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=600&q=80');">
             <div class="date-badge"><span>Okt</span><strong>24</strong></div>
           </div>
@@ -316,7 +368,7 @@
           </div>
         </div>
 
-        <div class="concert-card">
+        <div class="concert-card reveal reveal-delay-4">
           <div class="concert-image" style="background-image: url('https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=600&q=80');">
             <div class="date-badge"><span>Okt</span><strong>29-30</strong></div>
           </div>
@@ -331,9 +383,9 @@
 
     <!-- BULAN NOVEMBER -->
     <section class="concert-section">
-      <h2 class="month-title">November <span>(Expired)</span></h2>
+      <h2 class="month-title reveal">November <span>(Expired)</span></h2>
       <div class="concert-grid">
-        <div class="concert-card">
+        <div class="concert-card reveal">
           <div class="concert-image" style="background-image: url('https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=600&q=80');">
             <div class="date-badge"><span>Nov</span><strong>07</strong></div>
           </div>
@@ -344,7 +396,7 @@
           </div>
         </div>
 
-        <div class="concert-card">
+        <div class="concert-card reveal reveal-delay-1">
           <div class="concert-image" style="background-image: url('https://images.unsplash.com/photo-1506157788481-5a52a97e3063?w=600&q=80');">
             <div class="date-badge"><span>Nov</span><strong>14</strong></div>
           </div>
@@ -355,7 +407,7 @@
           </div>
         </div>
 
-        <div class="concert-card">
+        <div class="concert-card reveal reveal-delay-2">
           <div class="concert-image" style="background-image: url('https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?w=600&q=80');">
             <div class="date-badge"><span>Nov</span><strong>21</strong></div>
           </div>
@@ -366,7 +418,7 @@
           </div>
         </div>
 
-        <div class="concert-card">
+        <div class="concert-card reveal reveal-delay-3">
           <div class="concert-image" style="background-image: url('https://images.unsplash.com/photo-1493225457124-a1a2a5f5646a?w=600&q=80');">
             <div class="date-badge"><span>Nov</span><strong>22</strong></div>
           </div>
@@ -377,7 +429,7 @@
           </div>
         </div>
 
-        <div class="concert-card">
+        <div class="concert-card reveal reveal-delay-4">
           <div class="concert-image" style="background-image: url('https://images.unsplash.com/photo-1453090927415-5f45085b65c0?w=600&q=80');">
             <div class="date-badge"><span>Nov</span><strong>28-29</strong></div>
           </div>
@@ -392,9 +444,9 @@
 
     <!-- BULAN DESEMBER -->
     <section class="concert-section">
-      <h2 class="month-title">December</h2>
+      <h2 class="month-title reveal">December</h2>
       <div class="concert-grid">
-        <div class="concert-card">
+        <div class="concert-card reveal">
           <div class="concert-image" style="background-image: url('https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=600&q=80');">
             <div class="date-badge"><span>Des</span><strong>06</strong></div>
           </div>
@@ -405,7 +457,7 @@
           </div>
         </div>
 
-        <div class="concert-card">
+        <div class="concert-card reveal reveal-delay-1">
           <div class="concert-image" style="background-image: url('https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=600&q=80');">
             <div class="date-badge"><span>Des</span><strong>09</strong></div>
           </div>
@@ -416,7 +468,7 @@
           </div>
         </div>
 
-        <div class="concert-card">
+        <div class="concert-card reveal reveal-delay-2">
           <div class="concert-image" style="background-image: url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=600&q=80');">
             <div class="date-badge"><span>Des</span><strong>11-13</strong></div>
           </div>
@@ -427,7 +479,7 @@
           </div>
         </div>
 
-        <div class="concert-card">
+        <div class="concert-card reveal reveal-delay-3">
           <div class="concert-image" style="background-image: url('https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=600&q=80');">
             <div class="date-badge"><span>Des</span><strong>26-29</strong></div>
           </div>
@@ -442,9 +494,9 @@
 
     <!-- BULAN JANUARI 2027 -->
     <section class="concert-section">
-      <h2 class="month-title">January 2027</h2>
+      <h2 class="month-title reveal">January 2027</h2>
       <div class="concert-grid">
-        <div class="concert-card">
+        <div class="concert-card reveal">
           <div class="concert-image" style="background-image: url('https://images.unsplash.com/photo-1540039155732-684736882207?w=600&q=80');">
             <div class="date-badge"><span>Jan</span><strong>16-17</strong></div>
           </div>
@@ -455,7 +507,7 @@
           </div>
         </div>
 
-        <div class="concert-card">
+        <div class="concert-card reveal reveal-delay-1">
           <div class="concert-image" style="background-image: url('https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=600&q=80');">
             <div class="date-badge"><span>Jan</span><strong>23</strong></div>
           </div>
@@ -500,10 +552,9 @@
     </div>
   </div>
 
-  <!-- FOOTER BARU -->
+  <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container footer-content">
-      <!-- Kiri: Brand -->
       <div class="footer-brand">
         <a href="/index.html" class="logo" style="margin-bottom: 16px;">
           <img src="/img/Pulangjamberapa.png" alt="PulangJamBerapa.id" class="logo-img-footer" />
@@ -511,7 +562,6 @@
         <p>Temukan Teman Cerita, Partner Sosial & Dukungan Positif Sesuai Kebutuhanmu.</p>
       </div>
       
-      <!-- Kanan: Quick Links (Dibagi 2) -->
       <div class="footer-links-wrapper">
         <div class="footer-links">
           <h4>QUICK LINKS</h4>
@@ -533,7 +583,6 @@
       </div>
     </div>
 
-    <!-- COVERAGE AREA -->
     <div class="container coverage-area">
       <div class="coverage-title">OUR SERVICE COVERAGE</div>
       <div class="coverage-grid">
@@ -578,6 +627,39 @@
     let currentConcert = {};
     const NOMOR_WA = "6285196907574";
 
+    // =========================================
+    // ANIMASI SCROLL REVEAL
+    // =========================================
+    document.addEventListener('DOMContentLoaded', () => {
+      const reveals = document.querySelectorAll('.reveal');
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px"
+      });
+
+      reveals.forEach(reveal => {
+        // Cek jika elemen berada di viewport saat halaman dimuat
+        if(reveal.getBoundingClientRect().top < window.innerHeight) {
+            setTimeout(() => {
+                reveal.classList.add('active');
+            }, 100);
+        } else {
+            observer.observe(reveal);
+        }
+      });
+    });
+
+    // =========================================
+    // LOGIKA MODAL
+    // =========================================
     function openModal(namaKonser, tanggal, lokasi) {
       currentConcert = { namaKonser, tanggal, lokasi };
       document.getElementById('modalConcertInfo').innerText = `${namaKonser} (${tanggal})`;
@@ -591,7 +673,7 @@
     }
 
     // =========================================
-    // HELPER: BUKA WHATSAPP LANGSUNG (BYPASS TIKTOK)
+    // HELPER: BUKA WHATSAPP (BYPASS TIKTOK)
     // =========================================
     function bukaWhatsApp(pesan) {
       const pesanEncoded = encodeURIComponent(pesan);
@@ -627,7 +709,6 @@
 
       const pesan = `Halo Kak, aku mau order antar jemput konser untuk:\n\n🎤 *Konser:* ${currentConcert.namaKonser}\n📅 *Tanggal:* ${currentConcert.tanggal}\n📍 *Lokasi:* ${currentConcert.lokasi}\n\n🎟️ *Tipe Tiket:* ${tipe}\n🚗 *Lokasi Jemput:* ${lokasiJemput}\n👥 *Jumlah Orang:* ${jumlahOrang} orang\n\nMohon info lanjut dan pricenya ya kak.`;
       
-      // Panggil helper yang baru
       bukaWhatsApp(pesan);
       
       closeModal();

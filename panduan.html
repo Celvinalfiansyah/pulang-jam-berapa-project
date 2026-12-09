@@ -6,18 +6,25 @@
   <title>Panduan — PulangJamBerapa.id</title>
   
   <style>
-    /* RESET & BASE */
+    /* =========================================
+       1. RESET & BASE STYLES
+       ========================================= */
     * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       background: #0b0b0d;
       color: #e8e8ea;
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
     a { color: inherit; text-decoration: none; }
     .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
 
-    /* NAVBAR */
+    /* =========================================
+       2. NAVBAR
+       ========================================= */
     .navbar { background: #000000; border-bottom: 1px solid #1f1f1f; position: sticky; top: 0; z-index: 1000; height: 80px; display: flex; align-items: center; }
     .nav-inner { display: flex; justify-content: space-between; align-items: center; width: 100%; }
     .logo { display: flex; align-items: center; z-index: 1001; }
@@ -27,32 +34,80 @@
     .nav-links a:hover, .nav-links a.active { color: #ffffff; }
     .btn-nav { background: #e81c7a; color: #ffffff; padding: 12px 28px; border-radius: 30px; font-weight: 700; font-size: 0.9rem; transition: all 0.2s; white-space: nowrap; }
     .btn-nav:hover { background: #c91566; transform: translateY(-1px); }
+    .btn-nav:active { transform: scale(0.95); }
     .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; z-index: 1001; }
     .hamburger span { width: 25px; height: 3px; background: #fff; border-radius: 3px; transition: all 0.3s; }
 
-    /* PAGE HEADER */
-    .page-header { text-align: center; padding: 60px 20px 40px; background: radial-gradient(ellipse at top, #1a1a1a 0%, #0b0b0d 70%); border-bottom: 1px solid #1a1a1a; }
-    .page-header h1 { font-size: clamp(2rem, 5vw, 3rem); color: #fff; font-weight: 800; margin-bottom: 10px; }
-    .page-header p { color: #888; font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+    /* =========================================
+       3. HERO SECTION (HEADER DENGAN GAMBAR)
+       ========================================= */
+    .hero-section {
+      position: relative;
+      width: 100%;
+      padding: 100px 20px 80px;
+      text-align: center;
+      background: #000;
+      overflow: hidden;
+    }
+    .hero-section::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-image: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2000&auto=format&fit=crop'); /* Gambar orang sedang merencanakan */
+      background-size: cover;
+      background-position: center 30%;
+      filter: grayscale(100%) brightness(0.3) contrast(1.2);
+      z-index: 1;
+    }
+    .hero-section::after {
+      content: "";
+      position: absolute;
+      bottom: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(11,11,13,1) 100%);
+      z-index: 2;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .hero-content h1 { font-size: clamp(2.5rem, 6vw, 4rem); color: #fff; font-weight: 800; margin-bottom: 15px; letter-spacing: -1px; text-shadow: 0 4px 15px rgba(0,0,0,0.9); }
+    .hero-content p { color: #eeeeee; font-size: 1.1rem; max-width: 600px; margin: 0 auto; text-shadow: 0 2px 8px rgba(0,0,0,0.9); }
 
-    /* CONTENT */
-    .content-section { padding: 50px 0; max-width: 800px; margin: 0 auto; }
+    /* =========================================
+       4. CONTENT SECTION
+       ========================================= */
+    .content-section { padding: 40px 0 80px; position: relative; z-index: 10; margin-top: -30px; max-width: 800px; margin-left: auto; margin-right: auto; }
     
     .panduan-list { display: flex; flex-direction: column; gap: 20px; }
     
     .panduan-item {
       background: #121214; border: 1px solid #26262a;
-      border-radius: 12px; padding: 24px;
-      transition: all 0.3s ease;
+      border-radius: 16px; padding: 30px;
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s, box-shadow 0.3s;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      cursor: default;
     }
-    .panduan-item:hover { border-color: #555; }
+    .panduan-item:hover { 
+      border-color: #e81c7a; 
+      transform: translateY(-5px); 
+      box-shadow: 0 15px 30px rgba(232, 28, 122, 0.1); 
+    }
+    .panduan-item:active { transform: scale(0.98); }
     
-    .panduan-item h3 { color: #fff; font-size: 1.1rem; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
-    .panduan-item h3::before { content: '•'; color: #e81c7a; font-size: 1.5rem; line-height: 1; }
-    .panduan-item p { color: #aaa; font-size: 0.95rem; padding-left: 18px; }
+    .panduan-item h3 { 
+      color: #fff; font-size: 1.3rem; margin-bottom: 12px; 
+      display: flex; align-items: center; gap: 12px; font-weight: 700;
+    }
+    .panduan-item h3::before { 
+      content: ''; display: block; width: 8px; height: 24px; 
+      background: #e81c7a; border-radius: 4px; 
+    }
+    .panduan-item p { color: #aaa; font-size: 1rem; padding-left: 20px; line-height: 1.7; }
 
     /* =========================================
-       FOOTER (DIPERBARUI: Discover dihapus, Quick Links dibagi 2)
+       5. FOOTER
        ========================================= */
     .site-footer {
       background-color: #050505; border-top: 1px solid #1f1f1f;
@@ -60,16 +115,15 @@
     }
     .footer-content {
       display: grid; 
-      grid-template-columns: 1.5fr 2fr; /* Kiri untuk brand, Kanan untuk link */
+      grid-template-columns: 1.5fr 2fr; 
       gap: 40px; 
       margin-bottom: 40px;
     }
     .footer-brand p { color: #888888; font-size: 0.95rem; max-width: 320px; margin-top: 12px; }
     
-    /* Bagian Quick Links yang dibagi 2 */
     .footer-links-wrapper {
       display: grid;
-      grid-template-columns: 1fr 1fr; /* Bagi 2 kolom kiri-kanan */
+      grid-template-columns: 1fr 1fr; 
       gap: 20px;
     }
     
@@ -93,7 +147,27 @@
     .footer-legal a:hover { color: #e81c7a; }
     .logo-img-footer { height: 70px; width: auto; object-fit: contain; filter: brightness(0) invert(1); }
 
+    /* =========================================
+       6. ANIMASI SCROLL REVEAL
+       ========================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
 
+    /* =========================================
+       7. MEDIA QUERIES
+       ========================================= */
     @media (max-width: 900px) {
       .footer-content { grid-template-columns: 1fr; gap: 32px; }
     }
@@ -115,8 +189,9 @@
     renderNavbar();
   </script>
 
-  <section class="page-header">
-    <div class="container">
+  <!-- HERO HEADER -->
+  <section class="hero-section">
+    <div class="container hero-content">
       <h1>Panduan</h1>
       <p>A Few Things to Know. Halaman ini menjelaskan cara menggunakan layanan PJB.</p>
     </div>
@@ -125,38 +200,37 @@
   <main class="container content-section">
     <div class="panduan-list">
       
-      <div class="panduan-item">
+      <div class="panduan-item reveal">
         <h3>Cara Pemesanan</h3>
-        <p>Langkah memilih layanan, menghubungi admin, dan melakukan booking.</p>
+        <p>Pilih layanan yang Anda butuhkan, isi formulir pemesanan dengan lengkap, lalu klik tombol pesan untuk terhubung langsung dengan Admin kami via WhatsApp.</p>
       </div>
 
-      <div class="panduan-item">
+      <div class="panduan-item reveal reveal-delay-1">
         <h3>Cara Pembayaran</h3>
-        <p>Informasi DP, pelunasan, dan metode pembayaran.</p>
+        <p>Setelah jadwal dan harga disepakati, Anda akan menerima rincian pembayaran. Pembayaran dapat dilakukan melalui transfer bank atau QRIS resmi kami.</p>
       </div>
 
-      <div class="panduan-item">
+      <div class="panduan-item reveal reveal-delay-2">
         <h3>Ketentuan Layanan</h3>
-        <p>Aturan penggunaan layanan, perubahan jadwal, dan pembatalan.</p>
+        <p>Pastikan untuk membaca aturan penggunaan layanan, kebijakan perubahan jadwal, serta syarat pembatalan sebelum melakukan konfirmasi pemesanan.</p>
       </div>
 
-      <div class="panduan-item">
+      <div class="panduan-item reveal reveal-delay-3">
         <h3>Informasi Booking</h3>
-        <p>Detail yang perlu disiapkan sebelum memesan.</p>
+        <p>Siapkan detail perjalanan atau kegiatan Anda (seperti titik jemput, waktu, jumlah orang, dan tujuan) agar proses pemesanan berjalan lancar.</p>
       </div>
 
-      <div class="panduan-item">
+      <div class="panduan-item reveal reveal-delay-4">
         <h3>FAQ</h3>
-        <p>Pertanyaan yang sering ditanyakan pelanggan.</p>
+        <p>Masih ada pertanyaan? Silakan cek bagian FAQ di halaman beranda atau langsung tanyakan kepada Admin kami. Kami siap membantu!</p>
       </div>
 
     </div>
   </main>
 
-  <!-- FOOTER BARU -->
+  <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container footer-content">
-      <!-- Kiri: Brand -->
       <div class="footer-brand">
         <a href="/index.html" class="logo" style="margin-bottom: 16px;">
           <img src="/img/Pulangjamberapa.png" alt="PulangJamBerapa.id" class="logo-img-footer" />
@@ -164,9 +238,7 @@
         <p>Temukan Teman Cerita, Partner Sosial & Dukungan Positif Sesuai Kebutuhanmu.</p>
       </div>
       
-      <!-- Kanan: Quick Links (Dibagi 2) -->
       <div class="footer-links-wrapper">
-        <!-- Kolom Kiri -->
         <div class="footer-links">
           <h4>QUICK LINKS</h4>
           <ul>
@@ -176,9 +248,8 @@
             <li><a href="/konser.html">Konser</a></li>
           </ul>
         </div>
-        <!-- Kolom Kanan -->
         <div class="footer-links">
-          <h4>&nbsp;</h4> <!-- Spasi kosong agar sejajar -->
+          <h4>&nbsp;</h4>
           <ul>
             <li><a href="/panduan.html">Panduan</a></li>
             <li><a href="/tentang.html">Tentang Kami</a></li>
@@ -188,7 +259,6 @@
       </div>
     </div>
 
-    <!-- COVERAGE AREA (Tanpa Jabodetabek) -->
     <div class="container coverage-area">
       <div class="coverage-title">OUR SERVICE COVERAGE</div>
       <div class="coverage-grid">
@@ -229,5 +299,35 @@
     </div>
   </footer>
 
+  <!-- =========================================
+       SCRIPT ANIMASI SCROLL REVEAL
+       ========================================= -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const reveals = document.querySelectorAll('.reveal');
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px"
+      });
+
+      reveals.forEach(reveal => {
+        if(reveal.getBoundingClientRect().top < window.innerHeight) {
+            setTimeout(() => {
+                reveal.classList.add('active');
+            }, 100);
+        } else {
+            observer.observe(reveal);
+        }
+      });
+    });
+  </script>
 </body>
 </html>
