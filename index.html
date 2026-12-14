@@ -62,7 +62,7 @@
     .hamburger span { width: 25px; height: 3px; background: #fff; border-radius: 3px; transition: all 0.3s; }
 
     /* =========================================
-       3. HERO SECTION (SLIDER OTOMATIS)
+       3. HERO SECTION (SLIDER OTOMATIS + VIDEO BG)
        ========================================= */
     .hero-slider {
       position: relative;
@@ -86,29 +86,28 @@
     }
     .slide.active { opacity: 1; z-index: 2; }
 
-    .slide::before {
-      content: "";
+    /* CSS UNTUK BACKGROUND VIDEO */
+    .bg-video {
       position: absolute;
-      top: 0; left: 0; width: 100%; height: 100%;
-      background-size: cover; background-position: center;
-      filter: grayscale(100%) brightness(0.35) contrast(1.2);
-      z-index: -1;
+      top: 50%;
+      left: 50%;
+      min-width: 100%;
+      min-height: 100%;
+      width: auto;
+      height: auto;
+      transform: translate(-50%, -50%);
+      object-fit: cover;
+      z-index: -2;
+      filter: grayscale(100%) brightness(0.35) contrast(1.2); /* Efek gelap & hitam putih */
     }
 
-    /* Gambar Background */
-    .slide-1::before { background-image: url('https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=80&w=2000&auto=format&fit=crop'); }
-    .slide-2::before { background-image: url('https://images.unsplash.com/photo-1511895426328-dc8714191300?q=80&w=2000&auto=format&fit=crop'); }
-    .slide-3::before { background-image: url('https://images.unsplash.com/photo-1459749411175-04bf5292ceea?q=80&w=2000&auto=format&fit=crop'); }
-    .slide-4::before { background-image: url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=2000&auto=format&fit=crop'); }
-    .slide-5::before { background-image: url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&w=2000&auto=format&fit=crop'); }
-    .slide-6::before { background-image: url('https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=2000&auto=format&fit=crop'); }
-
+    /* Overlay gradien dipindahkan ke sini agar video bisa berjalan di background */
     .slide::after {
       content: "";
       position: absolute;
       top: 0; left: 0; width: 100%; height: 100%;
       background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.9) 100%);
-      z-index: 0;
+      z-index: -1;
     }
 
     .hero-content {
@@ -351,10 +350,9 @@
       padding: 60px 0 20px 0; margin-top: 60px;
     }
     
-    /* Layout Default Desktop */
     .footer-content {
       display: grid; 
-      grid-template-columns: 1.5fr 2fr; /* Kiri 1.5 porsi, Kanan 2 porsi */
+      grid-template-columns: 1.5fr 2fr;
       gap: 40px; 
       margin-bottom: 40px;
       align-items: start;
@@ -363,7 +361,7 @@
     
     .footer-links-wrapper {
       display: grid;
-      grid-template-columns: 1fr 1fr; /* Dibagi jadi 2 kolom link */
+      grid-template-columns: 1fr 1fr;
       gap: 20px;
     }
     
@@ -416,31 +414,12 @@
       .quick-menu { grid-template-columns: repeat(3, 1fr); }
     }
     
-    /* --- LAYOUT TABLET & HP --- */
     @media (max-width: 900px) {
       .grid-3 { grid-template-columns: 1fr; }
-      
-      /* PERBAIKAN FOOTER DI HP/TABLET */
-      .footer-content { 
-        grid-template-columns: 1fr; /* Ubah jadi 1 kolom (bertumpuk ke bawah) */
-        gap: 32px; 
-      }
-      
-      /* Kembalikan .footer-brand ke display normal (bukan flex) agar tidak tabrakan */
-      .footer-brand {
-        display: block; 
-      }
-      .footer-brand p {
-        margin-top: 16px; /* Jarak teks dari logo */
-        max-width: 100%;
-      }
-
-      /* Link di footer tetap 2 kolom agar rapi di HP */
-      .footer-links-wrapper {
-        grid-template-columns: 1fr 1fr; 
-        gap: 20px;
-        width: 100%;
-      }
+      .footer-content { grid-template-columns: 1fr; gap: 32px; }
+      .footer-brand { display: block; }
+      .footer-brand p { margin-top: 16px; max-width: 100%; }
+      .footer-links-wrapper { grid-template-columns: 1fr 1fr; gap: 20px; width: 100%; }
     }
 
     @media (max-width: 768px) {
@@ -472,9 +451,8 @@
       .logo-img { height: 50px; }
       .input-row { flex-direction: column; gap: 16px; }
       .coverage-grid { grid-template-columns: 1fr; }
-      
-      .logo-img-footer { height: 45px; } /* Logo footer lebih kecil di HP */
-      .footer-links ul { gap: 10px; } /* Jarak link footer lebih rapat */
+      .logo-img-footer { height: 45px; }
+      .footer-links ul { gap: 10px; }
     }
   </style>
 </head>
@@ -491,6 +469,10 @@
 
     <!-- Slide 1: Antar Jemput -->
     <div class="slide slide-1 active">
+      <!-- VIDEO 1 -->
+      <video autoplay loop muted playsinline class="bg-video">
+        <source src="/backgroundvid.mp4" type="video/mp4">
+      </video>
       <div class="hero-content">
         <h1>Antar Jemput</h1>
         <span class="subtitle-en">Wherever You're Going.</span>
@@ -504,6 +486,10 @@
 
     <!-- Slide 2: Nemenin -->
     <div class="slide slide-2">
+      <!-- VIDEO 2 -->
+      <video autoplay loop muted playsinline class="bg-video">
+        <source src="/backgroundvid.mp4" type="video/mp4">
+      </video>
       <div class="hero-content">
         <h1>Nemenin</h1>
         <span class="subtitle-en">Anything You Want.</span>
@@ -517,6 +503,10 @@
 
     <!-- Slide 3: Antar Jemput Konser -->
     <div class="slide slide-3">
+      <!-- VIDEO 3 -->
+      <video autoplay loop muted playsinline class="bg-video">
+        <source src="/backgroundvid.mp4" type="video/mp4">
+      </video>
       <div class="hero-content">
         <h1>Antar Jemput Konser</h1>
         <span class="subtitle-en">Ready for the Concert.</span>
@@ -530,6 +520,10 @@
 
     <!-- Slide 4: Trip -->
     <div class="slide slide-4">
+      <!-- VIDEO 4 -->
+      <video autoplay loop muted playsinline class="bg-video">
+        <source src="/backgroundvid.mp4" type="video/mp4">
+      </video>
       <div class="hero-content">
         <h1>Trip</h1>
         <span class="subtitle-en">Time to Explore.</span>
@@ -543,6 +537,10 @@
 
     <!-- Slide 5: Travel Antar Kota -->
     <div class="slide slide-5">
+      <!-- VIDEO 5 -->
+      <video autoplay loop muted playsinline class="bg-video">
+        <source src="/backgroundvid.mp4" type="video/mp4">
+      </video>
       <div class="hero-content">
         <h1>Travel Antar Kota</h1>
         <span class="subtitle-en">Let's Travel Together.</span>
@@ -556,6 +554,10 @@
 
     <!-- Slide 6: Jasa Minta Tolong -->
     <div class="slide slide-6">
+      <!-- VIDEO 6 -->
+      <video autoplay loop muted playsinline class="bg-video">
+        <source src="/backgroundvid.mp4" type="video/mp4">
+      </video>
       <div class="hero-content">
         <h1>Jasa Minta Tolong</h1>
         <span class="subtitle-en">Need a Hand?</span>
