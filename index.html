@@ -98,10 +98,9 @@
       transform: translate(-50%, -50%);
       object-fit: cover;
       z-index: -2;
-      filter: grayscale(100%) brightness(0.35) contrast(1.2); /* Efek gelap & hitam putih */
+      filter: grayscale(100%) brightness(0.35) contrast(1.2);
     }
 
-    /* Overlay gradien dipindahkan ke sini agar video bisa berjalan di background */
     .slide::after {
       content: "";
       position: absolute;
@@ -469,7 +468,6 @@
 
     <!-- Slide 1: Antar Jemput -->
     <div class="slide slide-1 active">
-      <!-- VIDEO 1 -->
       <video autoplay loop muted playsinline class="bg-video">
         <source src="/backgroundvid.mp4" type="video/mp4">
       </video>
@@ -486,7 +484,6 @@
 
     <!-- Slide 2: Nemenin -->
     <div class="slide slide-2">
-      <!-- VIDEO 2 -->
       <video autoplay loop muted playsinline class="bg-video">
         <source src="/backgroundvid.mp4" type="video/mp4">
       </video>
@@ -503,7 +500,6 @@
 
     <!-- Slide 3: Antar Jemput Konser -->
     <div class="slide slide-3">
-      <!-- VIDEO 3 -->
       <video autoplay loop muted playsinline class="bg-video">
         <source src="/backgroundvid.mp4" type="video/mp4">
       </video>
@@ -520,7 +516,6 @@
 
     <!-- Slide 4: Trip -->
     <div class="slide slide-4">
-      <!-- VIDEO 4 -->
       <video autoplay loop muted playsinline class="bg-video">
         <source src="/backgroundvid.mp4" type="video/mp4">
       </video>
@@ -537,7 +532,6 @@
 
     <!-- Slide 5: Travel Antar Kota -->
     <div class="slide slide-5">
-      <!-- VIDEO 5 -->
       <video autoplay loop muted playsinline class="bg-video">
         <source src="/backgroundvid.mp4" type="video/mp4">
       </video>
@@ -554,7 +548,6 @@
 
     <!-- Slide 6: Jasa Minta Tolong -->
     <div class="slide slide-6">
-      <!-- VIDEO 6 -->
       <video autoplay loop muted playsinline class="bg-video">
         <source src="/backgroundvid.mp4" type="video/mp4">
       </video>
@@ -766,8 +759,9 @@
       <div class="form-group">
         <label>Pilih Kendaraan</label>
         <select class="modal-select" id="mobilAntarJemput" required>
-          <option value="" disabled selected>-- Pilih Mobil --</option>
+          <option value="" disabled selected>Pilih Kendaraan</option>
           <option value="Mobil Bebas">Mobil Bebas (Terserah Admin)</option>
+          <option value="Sepeda Motor">Sepeda Motor</option>
           <optgroup label="Unit 2">
             <option value="BMW M3 (Only Jakarta)">BMW M3 (Only Jakarta)</option>
             <option value="BMW F30 (Only Jabodetabek & Yogya)">BMW F30 (Jabodetabek & Only Yogya)</option>
@@ -848,6 +842,16 @@
           <label>Jam Pulang</label>
           <input type="time" class="modal-input" id="jamPulangNemenin" required>
         </div>
+      </div>
+
+      <!-- TAMBAHAN: PILIH KENDARAAN -->
+      <div class="form-group">
+        <label>Pilih Kendaraan</label>
+        <select class="modal-select" id="kendaraanNemenin" required>
+          <option value="" disabled selected>-- Pilih Kendaraan --</option>
+          <option value="Mobil">Mobil</option>
+          <option value="Motor">Motor</option>
+        </select>
       </div>
 
       <div class="modal-buttons">
@@ -1020,7 +1024,6 @@
   <footer class="site-footer">
     <div class="container footer-content">
       
-      <!-- Kiri: Brand -->
       <div class="footer-brand">
         <a href="/index.html" class="logo" style="margin-bottom: 16px;">
           <img src="/img/Pulangjamberapa.png" alt="PulangJamBerapa.id" class="logo-img-footer" />
@@ -1028,7 +1031,6 @@
         <p>Temukan Teman Cerita, Partner Sosial & Dukungan Positif Sesuai Kebutuhanmu.</p>
       </div>
 
-      <!-- Kanan: Quick Links -->
       <div class="footer-links-wrapper">
         <div class="footer-links">
           <h4>QUICK LINKS</h4>
@@ -1057,11 +1059,19 @@
       <div class="coverage-grid">
         <div class="coverage-item">
           <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          Jabodetabek
+        </div>
+        <div class="coverage-item">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
           Bandung
         </div>
         <div class="coverage-item">
           <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
           Yogyakarta
+        </div>
+        <div class="coverage-item">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          Solo
         </div>
         <div class="coverage-item">
           <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
@@ -1078,6 +1088,10 @@
         <div class="coverage-item">
           <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
           Lombok
+        </div>
+        <div class="coverage-item">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          Purwokerto
         </div>
       </div>
     </div>
@@ -1230,7 +1244,7 @@
 
       let pesanAntar = listAntar.map((loc, i) => `  ${i+1}. ${loc}`).join('\n');
 
-      const pesan = `Halo Kak, nama saya *${nama}*. Aku mau order layanan *Antar Jemput* nih.\n\n📍 *Titik Jemput:* ${jemput}\n🏁 *Titik Antar:*\n${pesanAntar}\n📅 *Tanggal:* ${tanggal}\n⏰ *Jam Jemput:* ${jam}\n👥 *Jumlah Orang:* ${jumlahOrang} orang\n🚗 *Mobil:* ${mobil}\n\n🗺️ *Rute Google Maps:*\n${linkGmaps}\n\nMohon info selanjutnya ya kak.`;
+      const pesan = `Halo Kak, nama saya *${nama}*. Aku mau order layanan *Antar Jemput* nih.\n\n📍 *Titik Jemput:* ${jemput}\n🏁 *Titik Antar:*\n${pesanAntar}\n📅 *Tanggal:* ${tanggal}\n⏰ *Jam Jemput:* ${jam}\n👥 *Jumlah Orang:* ${jumlahOrang} orang\n🚗 *Kendaraan:* ${mobil}\n\n🗺️ *Rute Google Maps:*\n${linkGmaps}\n\nMohon info selanjutnya ya kak.`;
 
       bukaWhatsApp(pesan);
 
@@ -1278,6 +1292,7 @@
       const tanggal = document.getElementById('tanggalNemenin').value;
       const jamJemput = document.getElementById('jamJemputNemenin').value;
       const jamPulang = document.getElementById('jamPulangNemenin').value;
+      const kendaraan = document.getElementById('kendaraanNemenin').value;
 
       const jemputInputs = document.querySelectorAll('.titik-jemput');
       const antarInputs = document.querySelectorAll('.titik-antar');
@@ -1293,8 +1308,8 @@
         if (input.value.trim() !== '') listAntar.push(input.value.trim());
       });
 
-      if (!nama || !tanggal || !jamJemput || !jamPulang || listJemput.length === 0 || listAntar.length === 0) {
-        alert("Harap isi semua kolom yang wajib (Nama, Tanggal, Jam, dan Minimal 1 Titik Jemput & Antar)!");
+      if (!nama || !tanggal || !jamJemput || !jamPulang || !kendaraan || listJemput.length === 0 || listAntar.length === 0) {
+        alert("Harap isi semua kolom yang wajib (Nama, Tanggal, Jam, Kendaraan, dan Minimal 1 Titik Jemput & Antar)!");
         return;
       }
 
@@ -1317,7 +1332,7 @@
       let pesanJemput = listJemput.map((loc, i) => `  ${i+1}. ${loc}`).join('\n');
       let pesanAntar = listAntar.map((loc, i) => `  ${i+1}. ${loc}`).join('\n');
 
-      const pesan = `Halo Kak, nama saya *${nama}*. Aku mau order layanan *Nemenin* nih.\n\n📍 *Titik Jemput:*\n${pesanJemput}\n\n🏁 *Titik Antar:*\n${pesanAntar}\n\n📅 *Tanggal:* ${tanggal}\n⏰ *Jam Jemput:* ${jamJemput}\n⏰ *Jam Pulang:* ${jamPulang}\n\n🗺️ *Rute Google Maps:*\n${linkGmaps}\n\nMohon info selanjutnya ya kak.`;
+      const pesan = `Halo Kak, nama saya *${nama}*. Aku mau order layanan *Nemenin* nih.\n\n📍 *Titik Jemput:*\n${pesanJemput}\n\n🏁 *Titik Antar:*\n${pesanAntar}\n\n📅 *Tanggal:* ${tanggal}\n⏰ *Jam Jemput:* ${jamJemput}\n⏰ *Jam Pulang:* ${jamPulang}\n🚗 *Kendaraan:* ${kendaraan}\n\n🗺️ *Rute Google Maps:*\n${linkGmaps}\n\nMohon info selanjutnya ya kak.`;
 
       bukaWhatsApp(pesan);
 
@@ -1326,6 +1341,7 @@
       document.getElementById('tanggalNemenin').value = '';
       document.getElementById('jamJemputNemenin').value = '';
       document.getElementById('jamPulangNemenin').value = '';
+      document.getElementById('kendaraanNemenin').value = '';
 
       document.getElementById('jemputContainer').innerHTML = `
         <div class="titik-group">
